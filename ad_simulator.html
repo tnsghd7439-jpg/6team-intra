@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연습 광고센터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F4F7;--panel:#FFFFFF;--sub:#F7F8FA;--ink:#1F2329;--muted:#6B7280;--faint:#9AA1AC;--line:#E4E7EC;
+  --pri:#2F6FED;--pri-soft:#EAF1FE;--pri-line:#C9DAFB;--red:#E5483B;--orange:#F29A1F;--green:#2BB673;--warn-soft:#FFF4E0;--violet-soft:#EEF0FD;--violet:#5B55D6;
+  --sans:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181D;--panel:#1D2127;--sub:#23282F;--ink:#E6E9EE;--muted:#A0A7B2;--faint:#7A828E;--line:#2F353E;--pri:#5B8FF5;--pri-soft:#1F2C44;--pri-line:#2F4670;--warn-soft:#3A2F1C;--violet-soft:#262746;--violet:#A9A5F5}}
+:root[data-theme="dark"]{--bg:#15181D;--panel:#1D2127;--sub:#23282F;--ink:#E6E9EE;--muted:#A0A7B2;--faint:#7A828E;--line:#2F353E;--pri:#5B8FF5;--pri-soft:#1F2C44;--pri-line:#2F4670;--warn-soft:#3A2F1C;--violet-soft:#262746;--violet:#A9A5F5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--panel)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.lk{color:var(--pri);cursor:pointer;background:none;border:0;padding:0;text-align:left;font-size:inherit}
+.lk.u{text-decoration:underline dashed;text-underline-offset:3px}
+.lk.ul{text-decoration:underline}
+/* top */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:52px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 16px}
+.logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;min-width:190px}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--panel);font-style:normal;font-size:12px;display:grid;place-items:center}
+.gsearch{display:flex;align-items:center;gap:8px;background:var(--sub);border-radius:18px;padding:5px 14px;min-width:260px}
+.gsearch input{border:0;background:none;outline:0;width:180px;font-size:12.5px}
+.topr{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px;white-space:nowrap}
+.pill{border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:11px;background:var(--panel)}
+.bm b{color:var(--pri);font-weight:500}
+.chg{background:var(--pri-soft);color:var(--pri);border:0;border-radius:4px;padding:3px 8px;font-size:11px}
+.ava{width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;display:inline-grid;place-items:center;margin-right:4px}
+.notice{background:var(--warn-soft);font-size:12px;padding:6px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice button{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:2px 8px;font-size:11.5px}
+/* layout */
+.wrap{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 82px)}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column}
+.mk{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:10px;font-weight:700;width:100%}
+.mk2{margin-top:8px;background:var(--panel);color:var(--pri);border:1px solid var(--pri);border-radius:6px;padding:9px;width:100%;font-weight:500}
+.nav{border:0;background:none;width:100%;text-align:left;padding:7px 12px;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:13px}
+.nav:hover{background:var(--sub)}
+.nav.act{color:var(--pri);font-weight:500}
+.nav .chev{margin-left:auto;color:var(--faint);font-size:11px}
+.nav.subn{padding-left:34px;font-size:12.5px}
+.seg{display:flex;background:var(--sub);border-radius:16px;padding:3px;margin:10px 0}
+.seg button{flex:1;border:0;background:none;border-radius:14px;padding:5px 0;font-size:11.5px;color:var(--muted)}
+.seg button.act{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500}
+.hr{height:1px;background:var(--line);margin:8px 4px}
+.sidefoot{margin-top:auto;display:flex;justify-content:space-around;color:var(--muted);font-size:11.5px;padding-top:20px}
+.ic{width:16px;display:inline-block;text-align:center;color:var(--muted)}
+.main{padding:18px 22px 60px;min-width:0}
+/* common */
+.card{background:var(--panel);border-radius:10px;padding:16px 18px;min-width:0}
+.card h3{margin:0;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h3>span:first-child,.card h3{white-space:nowrap}
+.mselect{flex-wrap:wrap}
+.inf{display:inline-grid;place-items:center;width:13px;height:13px;border:1px solid var(--faint);border-radius:50%;font-size:9px;color:var(--faint);font-weight:400;flex:none}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:6px 11px;font-size:12px;white-space:nowrap}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:500}
+.btn.soft{background:var(--pri-soft);border-color:transparent;color:var(--pri)}
+.btn.red{color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.datebar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px}
+.datebox{background:var(--panel);border-radius:6px;padding:8px 14px;display:flex;gap:14px;font-size:12.5px}
+.navbtn{background:var(--panel);border:0;border-radius:6px;width:34px;color:var(--muted)}
+.ttl{font-size:22px;font-weight:700;margin:4px 0 14px}
+.crumb{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:22px;padding:6px 8px;margin-bottom:12px;flex-wrap:wrap}
+.crumb button{border:0;background:none;border-radius:16px;padding:5px 10px;font-size:13px}
+.crumb button.cur{background:var(--pri-soft);color:var(--pri)}
+.crumb .sep{color:var(--faint)}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.filter{flex:1;min-width:200px;border:1px solid var(--line);border-radius:5px;padding:6px 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tabs button{border:0;background:var(--panel);border-radius:18px;padding:7px 14px;font-size:13px}
+.tabs button.act{background:var(--pri);color:#fff;font-weight:500}
+.tabs .x{margin-left:6px;opacity:.7}
+.tbl-wrap{overflow-x:auto;background:var(--panel);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;vertical-align:middle}
+th{font-weight:500;background:var(--sub);font-size:12px;user-select:none}
+th.s{cursor:pointer}
+th .ar{color:var(--faint);font-size:10px;margin-left:4px}
+td.r,th.r{text-align:right}
+tr.sum td{background:var(--sub)}
+.tg{width:34px;height:18px;border-radius:10px;border:0;background:#C9CED6;position:relative;padding:0;flex:none}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.tg.on{background:var(--pri)}.tg.on::after{left:18px}
+.st-off{color:var(--muted)}
+.good{color:var(--pri)}.bad{color:var(--red)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.emptyic{display:block;margin:0 auto 6px;width:30px;height:30px;border:2px solid var(--faint);border-radius:50%;color:var(--faint);font-weight:700;line-height:26px;text-align:center}
+.dd{position:relative;display:inline-block}
+.dd summary{list-style:none}
+.dd summary::-webkit-details-marker{display:none}
+.dd .menu{position:absolute;top:32px;left:0;z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.12);min-width:160px;padding:4px}
+.dd .menu.rt{left:auto;right:0}
+.dd .menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:4px}
+.dd .menu button:hover{background:var(--sub)}
+.dd .menu label{display:flex;gap:8px;align-items:center;padding:8px 10px}
+.dd.off summary{opacity:.45;pointer-events:none}
+.colsum{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:5px;padding:6px 11px;font-size:12px;background:var(--panel);cursor:pointer;white-space:nowrap}
+.colsum b{font-weight:500}.colsum span{color:var(--pri)}
+/* detail */
+.detail{display:grid;grid-template-columns:1fr 290px;gap:12px}
+.info h3{justify-content:space-between}
+.info dl{margin:12px 0 0;display:grid;grid-template-columns:90px 1fr;font-size:12px}
+.info dt,.info dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted)}
+.info dd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mselect{display:flex;gap:6px}
+.mselect label{display:flex;align-items:center;gap:6px;background:var(--sub);border-radius:6px;padding:4px 8px;font-size:12px}
+.mselect select{border:0;background:none;font-size:12px}
+.cdot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.chart{width:100%;height:auto;display:block;margin-top:6px}
+.prod{display:flex;gap:10px;align-items:flex-start;white-space:normal;min-width:340px}
+.thumb{width:44px;height:44px;border-radius:4px;flex:none}
+.prod small{display:block;color:var(--muted);font-size:11.5px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:2px 8px;font-size:11px;margin-top:6px}
+.boxopt{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:14px;background:var(--panel)}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--violet-soft);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:12px}
+.banner b{color:var(--violet);font-weight:700}
+.banner .bsub{color:var(--muted);font-size:11.5px}
+.banner .br{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--violet)}
+.banner .bx{border:0;background:none;color:var(--violet);font-size:16px}
+/* dashboard */
+.dash{display:grid;grid-template-columns:1fr 290px;gap:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.metric{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.metric select{border:0;background:none;font-weight:500;font-size:12.5px;width:100%}
+.metric .v{font-size:18px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 4px;overflow:hidden}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.alert{border-bottom:1px solid var(--line);padding:8px 0;font-size:12.5px}
+.alert small{color:var(--muted);display:block}
+/* wizard */
+.wz{max-width:860px;margin:0 auto;background:var(--panel);border-radius:12px;padding:22px 28px 0}
+.wzback{border:0;background:none;font-size:13px;padding:0;display:flex;gap:6px;align-items:center}
+.stepper{display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0 26px;flex-wrap:wrap}
+.stp{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.stp i{width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--muted);font-style:normal;display:grid;place-items:center;font-size:12px}
+.stp.cur{color:var(--pri);font-weight:500}.stp.cur i{background:var(--pri);color:#fff}
+.stp.done i{background:var(--panel);border:1.5px solid var(--pri);color:var(--pri)}
+.stp.done{color:var(--ink)}
+.stpsep{color:var(--faint)}
+.wzh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.wzh h2{font-size:20px;margin:0 0 8px}
+.desc{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.f{margin:26px 0}
+.fl{font-weight:700;font-size:13.5px;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.fl .req{color:var(--red)}
+.fd{color:var(--muted);font-size:12px;margin-bottom:8px}
+.inw{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:var(--panel);max-width:100%}
+.inw.err{border-color:var(--red)}
+.inw.dis{background:var(--sub);color:var(--faint)}
+.inw input{flex:1;border:0;outline:0;padding:9px 0;min-width:0;background:transparent}
+.inw input.rt{text-align:right}
+.inw .cnt{color:var(--muted);font-size:12px;white-space:nowrap;margin-left:8px}
+.inw .cnt b{color:var(--ink)}
+.inw .u{margin-left:6px}
+.hint{color:var(--muted);font-size:11.5px}
+.err{color:var(--red);font-size:12px;margin-top:6px}
+.redn{color:var(--red);font-size:12px;margin-top:8px}
+.rad{display:flex;align-items:center;gap:8px;margin:8px 0}
+.rad input{margin:0;accent-color:var(--pri);width:16px;height:16px}
+.chk input{accent-color:var(--pri)}
+.selw{width:100%;border:0;background:var(--sub);border-radius:6px;padding:10px 12px}
+.selw:disabled{color:var(--faint)}
+.sec{border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+.sech{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.sech h3{margin:0;font-size:18px}
+.gbox{background:var(--sub);border-radius:10px;padding:14px 16px;margin-top:8px}
+.tree{margin:6px 0 0 6px}
+.tree label{display:flex;align-items:center;gap:7px;padding:4px 0}
+.tree .t2{padding-left:26px}
+.wzfoot{position:sticky;bottom:0;background:var(--panel);display:flex;gap:8px;padding:14px 0 18px;border-top:1px solid var(--line);margin-top:20px}
+.wzfoot button{flex:1;padding:12px;border-radius:6px;border:0;background:var(--sub)}
+.wzfoot button.pri{background:var(--pri);color:#fff;font-weight:500}
+.wzfoot button:disabled{background:var(--sub);color:var(--faint);cursor:not-allowed}
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tcard{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;background:var(--panel)}
+.tcard.on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.tcard h4{margin:0 0 8px;font-size:13.5px;display:flex;justify-content:center;align-items:center;gap:6px}
+.tcard p{margin:0 0 8px;color:var(--muted);font-size:11.5px;text-align:left}
+.ill{background:var(--pri-soft);border-radius:6px;height:58px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.ill i{display:block;background:var(--panel);border-radius:3px}
+.mlist{border:1px solid var(--line);border-radius:8px;background:var(--panel);max-height:360px;overflow:auto}
+.mrow{display:grid;grid-template-columns:52px 120px 1fr;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.mrow .addb{border:0;background:var(--pri-soft);color:var(--pri);border-radius:4px;font-size:11px;padding:3px 0}
+.mrow .addb.del{background:var(--sub);color:var(--muted)}
+.mrow small{display:block;color:var(--muted)}
+.mrow .url{color:var(--pri)}
+.selbox{border:1px solid var(--line);border-radius:8px;min-height:90px;background:var(--panel);padding:8px}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 6px 3px 10px;margin:3px;font-size:12px;background:var(--sub)}
+.pchip button{border:0;background:none;color:var(--muted)}
+.wrow{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+.searchbox{background:var(--pri-soft);border-radius:10px;padding:16px}
+.searchbox .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.searchbox select,.searchbox input[type=text]{border:0;border-radius:6px;padding:8px 10px}
+.searchbox input[type=text]{width:100%}
+.ptile{display:inline-flex;flex-direction:column;gap:4px;width:74px;margin:4px;font-size:11px;position:relative;vertical-align:top}
+.ptile .thumb{width:74px;height:60px}
+.ptile button{position:absolute;right:-4px;top:-6px;border:0;border-radius:50%;width:18px;height:18px;background:var(--ink);color:var(--panel);font-size:11px;line-height:18px;padding:0}
+.ptile span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kwcols{display:grid;grid-template-columns:280px 1fr;gap:0;border:0}
+.kwl{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-height:330px}
+.kwl .h{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.kwl textarea{flex:1;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;resize:none;outline:0;min-height:240px}
+.kwl .f2{background:var(--sub);padding:8px 12px;font-size:11.5px;color:var(--muted);border-radius:0 0 8px 8px}
+.kwr{border-left:1px dashed var(--line);margin-left:14px;padding-left:14px;min-width:0}
+.pilltab{display:flex;gap:6px;margin-bottom:10px}
+.pilltab button{border:0;background:none;border-radius:18px;padding:8px 14px;font-weight:500}
+.pilltab button.act{background:var(--pri);color:#fff}
+.infob{background:var(--pri-soft);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--pri);margin:8px 0}
+.infob.gray{background:var(--sub);color:var(--muted)}
+.infob ul{margin:0;padding-left:16px}
+.done{text-align:center;padding:40px 0}
+.done .ok{width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;font-size:28px;display:grid;place-items:center;margin:0 auto 14px}
+.done dl{display:grid;grid-template-columns:120px 1fr;max-width:420px;margin:20px auto;text-align:left}
+.done dt,.done dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.done dt{color:var(--muted)}
+/* create modal */
+.ctabs{display:flex;margin:0 4px 14px}
+.ctabs button{flex:1;border:0;background:none;padding:10px;border-bottom:2px solid transparent;color:var(--faint);font-size:14px}
+.ctabs button.act{border-bottom-color:var(--ink);color:var(--ink);font-weight:700}
+.ctype{display:grid;grid-template-columns:24px 140px 1fr;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:16px 14px;margin-bottom:8px}
+.ctype.on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.ctype b{font-weight:700}
+.ctype span:last-child{color:var(--muted);font-size:12.5px}
+.ctype .cic{color:var(--pri);text-align:center}
+/* modal */
+.mbg{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--panel);border-radius:12px;width:min(620px,100%);max-height:92vh;display:flex;flex-direction:column}
+.modal.w{width:min(780px,100%)}
+.modal.xw{width:min(900px,100%)}
+.mh{padding:20px 24px 8px;font-size:17px;font-weight:700;position:relative}
+.mh.c{text-align:center}
+.mh button{position:absolute;right:16px;top:14px;border:0;background:none;font-size:20px;color:var(--muted)}
+.mb{padding:10px 24px;overflow:auto}
+.mf{display:flex;gap:8px;padding:14px 24px;align-items:center}
+.mf>button{flex:1;padding:11px;border-radius:6px;border:0;background:var(--sub)}
+.mf>button.pri{background:var(--pri);color:#fff}
+.mf>button:disabled{color:var(--faint);background:var(--sub);cursor:not-allowed}
+.fld{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin:10px 0}
+.fld>label{color:var(--muted)}
+.fld input[type=text],.fld input[type=number],.fld select{border:1px solid var(--line);border-radius:5px;padding:7px 10px;width:100%;max-width:280px}
+.negbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.negbox textarea{width:100%;height:130px;border:0;background:var(--sub);border-radius:6px;padding:10px;resize:vertical}
+/* time modal */
+.tmw{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:10px}
+.tmbox{border:1px solid var(--line);border-radius:10px;padding:12px;min-height:330px}
+.tmbox .h{display:flex;justify-content:space-between;font-size:12px;font-weight:500;margin-bottom:8px}
+.tmrule{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:6px;background:var(--sub);margin-bottom:4px;font-size:12px}
+.tmrule button{border:0;background:none;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:36px repeat(7,1fr);font-size:10.5px}
+.vgrid span{text-align:center;color:var(--muted)}
+.vgrid .hl{text-align:right;padding-right:6px;font-size:10px;line-height:11px}
+.vgrid button{height:11px;border:0;border-right:1px solid var(--pri-line);border-bottom:1px solid var(--pri-line);background:var(--panel);padding:0}
+.vgrid button.on{background:var(--pri-soft)}
+.vgrid button.on.pk{background:#9DBBF7}
+.tmsel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:24px}
+.tmsel select{border:0;background:var(--sub);border-radius:6px;padding:8px 10px}
+/* col modal */
+.colw{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.colw .l{padding:14px 16px;border-right:1px solid var(--line)}
+.colw .r{padding:14px 16px;background:var(--sub)}
+.colitem{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:6px;padding:8px 10px;margin-bottom:6px;cursor:grab}
+.colitem.drag{opacity:.4}
+.colitem .x{margin-left:auto;border:0;background:none}
+.colitem .gr{color:var(--faint);letter-spacing:-2px}
+.colsearch{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:10px}
+.colsearch input{border:0;outline:0;flex:1}
+.ctree label{display:flex;align-items:center;gap:8px;padding:5px 0}
+.ctree .c2{padding-left:26px}
+/* perm */
+.ptabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:20px 0}
+.ptabs button{border:0;background:none;padding:10px 4px;border-bottom:2px solid transparent;font-size:14px;color:var(--muted)}
+.ptabs button.act{color:var(--pri);border-bottom-color:var(--pri)}
+.pseg{display:inline-flex;background:var(--sub);border-radius:20px;padding:3px}
+.pseg button{border:1px solid transparent;background:none;border-radius:18px;padding:6px 14px;color:var(--muted)}
+.pseg button.act{border-color:var(--pri);color:var(--pri);background:var(--panel)}
+.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));pointer-events:none;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:6px;z-index:60;font-size:12.5px;max-width:90vw}
+.est{display:inline-block;background:var(--warn-soft);color:#9A6414;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:500;margin-left:6px;vertical-align:middle}
+@media (max-width:1100px){.detail,.dash{grid-template-columns:1fr}}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr!important}.gwrap>nav{position:static!important}}
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr}.side{display:none}.side.open{display:flex;position:fixed;z-index:30;top:52px;bottom:0;left:0;width:220px;overflow:auto}
+  .gsearch,.topr .hide-m{display:none}.main{padding:12px}.metrics,.grid2,.tcards,.tmw,.colw,.kwcols{grid-template-columns:1fr}.logo{min-width:0}
+  .wz{padding:16px 16px 0}.kwr{border-left:0;margin:14px 0 0;padding:0}.ctype{grid-template-columns:24px 1fr}.ctype span:last-child{grid-column:2}
+  .mrow{grid-template-columns:48px 1fr}.mrow>div:last-child{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="lk" style="color:var(--ink);font-size:18px" aria-label="메뉴" onclick="document.querySelector('.side').classList.toggle('open')">☰</button>
+  <div class="logo"><i>연</i>연습 광고센터</div>
+  <div class="gsearch"><span style="font-size:12.5px">검색광고 ▾</span><input aria-label="등록한 광고 정보 검색" placeholder="등록한 광고 정보 검색" onkeydown="if(event.key==='Enter'){F.camps=this.value;typeFilter=null;go({p:'camps'})}"></div>
+  <div class="topr">
+    <span class="hide-m">하늘농원_검색광고 <span class="pill">운영 관리</span> ▾</span>
+    <span class="hide-m">파트너사 요청</span>
+    <span class="bm hide-m">비즈머니 <b id="bmTop"></b> ›</span>
+    <button class="chg hide-m" onclick="NA()">충전하기</button>
+    <span><span class="ava">P</span>practice01</span>
+    <span class="hide-m">로그아웃</span>
+  </div>
+</div>
+<div class="notice"><b id="scnTag" style="color:var(--pri)"></b>교육용 가상 광고센터입니다. 실제 네이버 광고시스템이 아니며 광고주·상품·수치는 모두 가상입니다. 설정은 이 브라우저에만 저장됩니다. <span class="est">추정</span> 표시는 캡처가 없어 추정으로 만든 부분입니다.<button onclick="resetAll()">연습 데이터 초기화</button></div>
+<div class="wrap">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"></main>
+</div>
+<div id="modal"></div>
+<script>
+/* ===== 유틸 ===== */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n||0).toLocaleString('ko-KR');
+const pct=(a,b,d=2)=>b?(a/b*100).toFixed(d):(0).toFixed(d);
+const num=v=>Math.round(Number(String(v).replace(/[^\d.-]/g,''))||0);
+const jsq=s=>JSON.stringify(String(s)).replace(/"/g,'&quot;');
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=mulberry(20261125);
+const rr=(a,b)=>a+(b-a)*R();
+const ri=(a,b)=>Math.round(rr(a,b));
+let _id=1;const nid=p=>p+(_id++)+'_'+Math.floor(Math.random()*1e6);
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const Z=()=>({imp:0,clk:0,cost:0,conv:0,sales:0});
+const add=(a,b)=>{for(const k in a)a[k]+=b[k]||0;return a};
+const scale=(m,f)=>({imp:Math.round(m.imp*f),clk:Math.round(m.clk*f),cost:Math.round(m.cost*f),conv:Math.round(m.conv*f),sales:Math.round(m.sales*f)});
+const p2=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}.`;
+const isoD=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const DAYOBJ=Array.from({length:7},(_,i)=>{const d=new Date(TODAY);d.setDate(d.getDate()-7+i);return d});
+const DATES=DAYOBJ.map(d=>`${d.getMonth()+1}.${d.getDate()}.`);
+const RANGE=[dstr(DAYOBJ[0]),dstr(DAYOBJ[6])];
+const R30=(()=>{const d=new Date(TODAY);d.setDate(d.getDate()-30);return dstr(d)})();
+const DAYS=['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+const DSH=['월','화','수','목','금','토','일'];
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
+const NA=()=>toast('연습 광고센터에서는 지원하지 않는 기능입니다.');
+const SOON=n=>toast(`${n} 화면은 캡처를 받으면 추가합니다.`);
+function nowStr(){const d=new Date();return`${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}. ${p2(d.getHours())}:${p2(d.getMinutes())}`}
+const EST='<span class="est">추정</span>';
+
+/* ===== 상품·매체 데이터 ===== */
+const PRODUCTS=[
+ ['하늘농원 수제 생강정과 250g 명절 선물세트',32000,3000,'식품>전통과자>한과',1],
+ ['전통 개성약과 선물세트 20입',28000,3000,'식품>전통과자>약과',1],
+ ['국산 유자청 1kg 선물용 유리병',24000,3000,'식품>음료>과일청',1],
+ ['수제 생강청 500g 2병 세트',26000,0,'식품>음료>과일청',1],
+ ['상견례 전통 한과 선물세트 대',69000,0,'식품>전통과자>한과',1],
+ ['명절 수제 미니약과 30입',19900,3000,'식품>전통과자>약과',1],
+ ['국산 오미자청 1kg',27000,3000,'식품>음료>과일청',1],
+ ['대추정과 고급 선물세트',45000,0,'식품>전통과자>한과',1],
+ ['전통 강정 모듬 선물세트',38000,0,'식품>전통과자>강정',1],
+ ['어린이집 답례품 약과 소포장 50개',39000,3000,'식품>전통과자>약과',1],
+ ['수제 도라지정과 선물세트 소',29000,3000,'식품>전통과자>한과',1],
+ ['찹쌀 유과 선물세트 30입',33000,0,'식품>전통과자>한과',1],
+ ['쌀강정 오색 선물세트',27000,3000,'식품>전통과자>강정',1],
+ ['수제 매실청 1kg',22000,3000,'식품>음료>과일청',1],
+ ['약과 정과 혼합 보자기 선물세트',58000,0,'식품>전통과자>한과',1],
+ ['회사 단체선물 약과 세트 10개 묶음',249000,0,'식품>전통과자>약과',1],
+ ['생강차 티백 50개입',15900,3000,'식품>음료>차',1],
+ ['유자차 스틱 30포',18900,3000,'식품>음료>차',1],
+ ['★특가★ 약과 대용량 1kg',21000,3000,'식품>전통과자>약과',0,'상품명에 특수문자(★)가 포함되어 있습니다.'],
+ ['약과 약과 약과 개성약과 약과 대용량',23000,3000,'식품>전통과자>약과',0,'상품명에 같은 단어가 반복되어 있습니다.'],
+ ['전통 다식 선물세트',31000,0,'식품>전통과자>다식',1],
+ ['수제 배도라지청 500g',25000,3000,'식품>음료>과일청',1],
+ ['한과 미니 답례품 100개',89000,0,'식품>전통과자>한과',1],
+ ['오란다 강정 500g',14900,3000,'식품>전통과자>강정',1]
+].map((p,i)=>({pid:'P'+(i+1),name:p[0],price:p[1],ship:p[2],cat:p[3],ok:!!p[4],why:p[5]||'',shopId:String(85300000000+i*7919),mallId:String(7800000000+i*1013),inflow:24-i+(i%5)*3,hue:(i*37)%360}));
+const P=pid=>PRODUCTS.find(p=>p.pid===pid);
+const thumb=(p,w)=>`<span class="thumb" aria-hidden="true" style="background:linear-gradient(135deg,hsl(${p.hue} 55% 82%),hsl(${(p.hue+30)%360} 45% 62%));${w?`width:${w}px;height:${w}px`:''}"></span>`;
+const MEDIA=[
+ ['네이버 통합검색 - PC','search.naver.com/search.naver','PC','검색 지면,추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 검색탭','search.naver.com/search.naver?where=site','PC','검색 지면','네이버/검색포털'],
+ ['네이버 통합검색 - 모바일','m.search.naver.com/search.naver','모바일','검색 지면,추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 쇼핑 - PC','shopping.naver.com','PC','검색 지면','네이버/검색포털'],
+ ['네이버 쇼핑 - 모바일','shopping.naver.com','모바일','검색 지면','네이버/검색포털'],
+ ['ZUM - PC','zum.com','PC','검색 지면','네이버/검색포털'],
+ ['ZUM - 모바일','m.zum.com','모바일','검색 지면','네이버/검색포털'],
+ ['네이버 블로그','blog.naver.com','PC,모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 지식iN - PC','kin.naver.com','PC','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 지식iN - 모바일','kin.naver.com','모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 카페 - PC','cafe.naver.com','PC','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 카페 - 모바일','cafe.naver.com','모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['Bing - PC','www.bing.com','PC','검색 지면','네이버/검색포털'],
+ ['Bing - 모바일','m.bing.com','모바일','검색 지면','네이버/검색포털'],
+ ['네이버 검색탭 - 모바일','search.naver.com/search.naver?where=site','모바일','검색 지면','네이버/검색포털'],
+ ['네이버 마이 - 모바일','my.naver.com','모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 메인 - PC','naver.com','PC','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 메인 - 모바일','m.naver.com','모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['밴드페이지','band.us/page','모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이버 인플루언서','in.naver.com','모바일','추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['네이트검색 - PC','search.daum.net/nate','PC','검색 지면','네이버/검색포털'],
+ ['네이트검색 - 모바일','m.search.daum.net/nate','모바일','검색 지면','네이버/검색포털'],
+ ['다음 - PC','www.daum.net','PC','검색 지면,추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['다음 - 모바일','m.daum.net','모바일','검색 지면,추천 및 콘텐츠 지면','네이버/검색포털'],
+ ['가상 커뮤니티 A - PC','www.community-a.example','PC','추천 및 콘텐츠 지면','파트너'],
+ ['가상 요리 커뮤니티 - PC','www.cook-b.example','PC','추천 및 콘텐츠 지면,검색 지면','파트너'],
+ ['가상 쇼핑 비교 - PC','www.compare-c.example','PC','검색 지면','파트너'],
+ ['가상 쇼핑 비교 - 모바일','m.compare-c.example','모바일','검색 지면','파트너'],
+ ['가상 중고마켓 - PC','www.used-d.example','PC','검색 지면','파트너'],
+ ['가상 중고마켓 - 모바일','m.used-d.example','모바일','검색 지면','파트너'],
+ ['가상 홈쇼핑 모아 - 모바일','m.hsmoa-e.example','모바일','검색 지면','파트너']
+].map((m,i)=>({mid:'M'+i,n:m[0],url:m[1],dev:m[2],area:m[3],net:m[4]}));
+const MED=id=>MEDIA.find(m=>m.mid===id);
+
+/* ===== 지표 정의 ===== */
+const MGROUPS=[['basic','기본 성과지표'],['conv','전환지표'],['play','재생지표']];
+const MET=[
+ ['imp','노출수','basic','n'],['clk','클릭수','basic','n'],['ctr','클릭률(%)','basic','p'],['cpc','평균 CPC','basic','w'],['cost','총비용','basic','w'],['cpm','평균 CPM','basic','w'],
+ ['tconv','총 전환수','conv','n'],['tcvr','총 전환율(%)','conv','p'],['tsales','총 전환매출액','conv','w'],['troas','총 광고수익률(%)','conv','p'],['tcpa','총 전환당비용','conv','w'],
+ ['pconv','구매완료 전환수','conv','n'],['psales','구매완료 전환매출액','conv','w'],['proas','구매완료 광고수익률(%)','conv','p'],
+ ['aconvL','기여전환수(마지막클릭)','conv','n'],['asalesL','기여전환매출액(마지막클릭)','conv','w'],['aconvD','기여전환수(데이터기반)','conv','n'],['asalesD','기여전환매출액(데이터기반)','conv','w'],
+ ['play','총 재생수','play','n'],['cpv','평균 CPV','play','w']
+].map(([k,label,g,f])=>({k,label,g,f}));
+const MK=k=>MET.find(m=>m.k===k);
+function X(m){const t=m.conv+Math.round(m.conv*.35)+Math.round(m.clk*.01);const ts=Math.round(m.sales*1.1);
+  return{imp:m.imp,clk:m.clk,ctr:m.imp?m.clk/m.imp*100:0,cpc:m.clk?m.cost/m.clk:0,cost:m.cost,cpm:m.imp?m.cost/m.imp*1000:0,tconv:t,tcvr:m.clk?t/m.clk*100:0,tsales:ts,troas:m.cost?ts/m.cost*100:0,tcpa:t?m.cost/t:0,
+    pconv:m.conv,psales:m.sales,proas:m.cost?m.sales/m.cost*100:0,aconvL:m.conv,asalesL:Math.round(m.sales*.96),aconvD:Math.round(m.conv*1.05),asalesD:Math.round(m.sales*1.02),play:0,cpv:0}}
+const mv=(m,k)=>X(m)[k];
+function mh(m,k){const d=MK(k),v=mv(m,k);return d.f==='p'?v.toFixed(2)+' %':d.f==='w'?fmt(v)+'원':fmt(v)}
+const DEFCOLS=['imp','clk','ctr','cpc','cost','tsales','proas','tconv'];
+let COLS;try{COLS=JSON.parse(localStorage.getItem('adsim-cols'))}catch(e){}
+if(!Array.isArray(COLS)||!COLS.every(k=>MK(k)))COLS=[...DEFCOLS];
+
+/* ===== 그룹 공통 설정 ===== */
+const newMedia=()=>({mode:'type',dev:'all',s1:true,s2:true,c1:true,c2:true,restrict:[],pick:[],q:'',open:true,inType:true});
+function baseGroup(kind,name,bid){return{id:nid('g'),kind,name,on:true,bidMode:'manual',bid,budgetMode:'none',budget:0,media:newMedia(),cb:{mode:'none',amt:kind==='pl'?70:50,rate:100},pcW:100,moW:100,
+  gtype:'mall',mall:'haneul',url:'https://www.haneul-farm.example',ext:{mode:'expand',rate:100,max:true},maxGen:true,showMode:'perf',
+  ads:[],kws:[],tads:[],exts:[],neg:[],noQ:false,timeSet:false,grid:Array.from({length:7},()=>Array(24).fill(true)),ageSet:false,age:null,gen:null,day:null,terms:[],share:mkShare(7)}}
+function mkShare(n){const a=Array.from({length:n},()=>rr(.6,1.4));const s=a.reduce((x,y)=>x+y,0);return a.map(x=>x/s)}
+function mkM(bid,sc,price){const imp=Math.round(ri(300,5000)*sc);const clk=Math.round(imp*rr(.004,.03));const cpc=Math.max(10,Math.round(bid*rr(.55,.95)/10)*10);const conv=R()<.25?0:Math.round(clk*rr(.02,.14));return{imp,clk,cost:clk*cpc,conv,sales:Math.round(conv*price*rr(1,1.25))}}
+const AGES=['14세 미만','14세 ~ 18세','19세 ~ 24세','25세 ~ 29세','30세 ~ 34세','35세 ~ 39세','40세 ~ 44세','45세 ~ 49세','50세 ~ 54세','55세 ~ 59세','60세 ~ 99세','알 수 없음'];
+const AGE_SH=[.003,.02,.06,.08,.1,.12,.11,.12,.12,.11,.17,.02];
+const AGE_CV=[0,0,.2,.4,.9,1.3,1.2,.8,1.1,1.2,1.4,.3];
+function finishGroup(g,theme){
+  const tot=gm(g);const ps=tot.conv?tot.sales/tot.conv:0;
+  g.age=AGES.map((k,i)=>{const m=scale(tot,AGE_SH[i]*rr(.85,1.15));m.conv=Math.round(tot.conv*AGE_SH[i]*AGE_CV[i]);m.sales=Math.round(m.conv*ps);return{k,on:i!==0,fixed:i===0,w:100,m}});
+  g.gen=[['남성',.32,.4],['여성',.66,1.3],['알 수 없음',.02,0]].map(([k,s,c])=>{const m=scale(tot,s);m.conv=Math.round(tot.conv*s*c);m.sales=Math.round(m.conv*ps);return{k,on:true,w:100,m}});
+  const dc=[.8,.9,.9,1,1.1,1.3,1.2];g.day=DAYS.map((k,i)=>{const s=g.share[i];const m=scale(tot,s);m.conv=Math.round(tot.conv*s*dc[i]);m.sales=Math.round(m.conv*ps);return m});
+  g.terms=(TERMS[theme]||[]).map(([kw,good])=>{const imp=Math.round(ri(good?800:300,good?15000:4000)*Math.max(.2,tot.imp/8000));const clk=Math.round(imp*rr(.003,.03));return{kw,imp,clk,cost:Math.round(clk*g.bid*rr(.5,.9)),cvr:good?+rr(2,30).toFixed(2):0}}).sort((a,b)=>b.imp-a.imp);
+  g.exts=theme?[{id:nid('ex'),type:'추가홍보문구',t1:'국산 원료 수제',t2:'명절 선물은 하늘농원에서',on:false,m:{...Z(),imp:ri(500,1500)}},{id:nid('ex'),type:'추가홍보문구',t1:'전통 방식 그대로',t2:'국산 원료로 만든 하늘농원 한과',on:true,m:{...Z(),imp:ri(1500,3500)}}]:[];
+  return g;
+}
+const TERMS={
+ gift:[['추석선물',1],['명절선물세트',1],['상견례선물',1],['한과선물세트',1],['약과선물세트',1],['부모님선물',1],['고급추석선물',1],['회사선물',1],['생강정과',1],['전통한과',1],['추석선물추천',1],['어린이집선생님추석',1],['한과 만드는법',0],['약과 칼로리',0],['약과 유통기한',0],['한과 중고',0],['선물세트 반품',0],['무료샘플',0]],
+ fruit:[['유자청',1],['생강청',1],['오미자청',1],['수제청',1],['과일청선물',1],['유자청 1kg',1],['생강차',1],['유자청 만들기',0],['생강청 효능',0],['오미자청 만드는법',0],['생강청 부작용',0]],
+ pl:[['한과',1],['한과선물세트',1],['약과선물',1],['명절선물',1],['하늘농원',1],['전통과자',1],['한과 만들기',0],['약과 레시피',0],['한과 중고',0],['약과 칼로리',0]]
+};
+function mkShopGroup(name,bid,pids,theme,sc,opt={}){const g=Object.assign(baseGroup('shop',name,bid),opt);g.ads=pids.map(pid=>({id:nid('ad'),pid,on:true,bid:null,m:mkM(bid,sc,P(pid).price),mr:+rr(1,7).toFixed(1),pr:+rr(1,6).toFixed(1)}));return finishGroup(g,theme)}
+function mkPLGroup(name,bid,kws,sc,opt={}){const g=Object.assign(baseGroup('pl',name,bid),opt);
+  g.kws=kws.map(k=>({id:nid('k'),kw:k,on:true,bid:null,m:mkM(bid,sc*rr(.3,1.2),33000),rank:+rr(1,8).toFixed(1)}));
+  const t=gm(g);g.tads=[{id:nid('ta'),on:true,type:'단일형',title:'하늘농원 수제 한과',desc:'국산 원료로 만든 전통 한과와 약과, 명절 선물세트 당일 발송',url:g.url,m:scale(t,.62)},{id:nid('ta'),on:true,type:'단일형',title:'{키워드:전통 한과} 선물',desc:'상견례·명절 선물로 좋은 하늘농원 전통 한과 선물세트를 만나보세요',url:g.url,m:scale(t,.38)}];
+  return finishGroup(g,'pl')}
+function gm(g){const list=g.kind==='pl'?g.kws:g.ads;return list.reduce((a,x)=>add(a,x.m),Z())}
+function cm(c){return c.groups.length?c.groups.reduce((a,g)=>add(a,gm(g)),Z()):{...c.m}}
+function jit(m,seed,i){const f=.75+((hash(seed+i)%1000)/1000)*.5;const r={...m};r.clk=Math.round(m.clk*f);r.cost=Math.round(m.cost*f);r.conv=Math.round(m.conv*(.7+((hash(seed+'c'+i)%1000)/1000)*.6));r.sales=m.conv?Math.round(m.sales*r.conv/m.conv):0;return r}
+function gDaily(g){if(g.bd&&g.day&&g.day.length===7)return DAYOBJ.map(d=>({...g.day[(d.getDay()+6)%7]}));const t=gm(g);return g.share.map((s,i)=>jit(scale(t,s),g.id,i))}
+function cDaily(c){if(!c.groups.length)return c.share.map((s,i)=>jit(scale(c.m,s),c.id,i));return c.groups.map(gDaily).reduce((a,d)=>a.map((x,i)=>add(x,d[i])),DATES.map(Z))}
+let cc=10795000;const code=t=>`cmp-a001-0${t}-00000000${cc+=ri(1000,90000)}`;
+function mkCamp(name,type,kind,opt,groups){return{id:nid('c'),code:kind==='디스플레이 광고'?String(ri(1500000,1800000)):code(type==='파워링크'?1:type==='쇼핑검색'?2:4),name,type,kind,on:true,budgetMode:'none',budget:0,even:false,periodMode:'always',start:isoD(TODAY),end:'',groups:groups||[],m:Z(),share:mkShare(7),...opt}}
+function freshState(){
+  R=mulberry(20261125);cc=10795000;
+  const camps=[
+    mkCamp('ADVoost 쇼핑_테스트','ADVoost 쇼핑','디스플레이 광고',{on:false,label:'운영가능 (학습제한)',m:{imp:0,clk:0,cost:0,conv:1,sales:62400}}),
+    mkCamp('[시즌]_명절선물세트','쇼핑검색','검색광고',{budgetMode:'amt',budget:300000},[
+      mkShopGroup('[시즌]_선물세트_선물채널',1500,['P1','P2','P5','P8','P9'],'gift',2.2,{ageSet:true,media:{...newMedia(),s2:false,c2:false}}),
+      mkShopGroup('[시즌]_선물세트_추천',1500,['P5','P8'],'gift',.6),
+      mkShopGroup('[시즌]_선물세트_통검',700,['P1','P2','P9'],'gift',1.2,{ageSet:true}),
+      mkShopGroup('[시즌]_약과_선물채널',500,['P2','P6','P10'],'gift',1),
+      mkShopGroup('[시즌]_약과_추천',500,['P6'],'gift',.3),
+      mkShopGroup('[시즌]_답례품',50,['P10'],'gift',.2)]),
+    mkCamp('비시즌_상시_과일청','쇼핑검색','검색광고',{budgetMode:'amt',budget:25000},[
+      mkShopGroup('과일청_메인',800,['P3','P4','P7'],'fruit',1.3,{ageSet:true}),
+      mkShopGroup('생강청_단독',600,['P4'],'fruit',.7)]),
+    mkCamp('[주말]_메인상품_통합운영','쇼핑검색','검색광고',{budgetMode:'amt',budget:20000},[mkShopGroup('주말_메인',400,['P1','P3'],'gift',.15)]),
+    mkCamp('브랜드형 광고','쇼핑검색','검색광고',{noDrill:true,drillMsg:'쇼핑 브랜드형 광고그룹',m:{imp:668,clk:1,cost:341,conv:0,sales:0}}),
+    mkCamp('브검_하늘농원','브랜드검색/신제품검색','검색광고',{on:false,noDrill:true,drillMsg:'브랜드검색/신제품검색 캠페인'}),
+    mkCamp('파워링크_메인','파워링크','검색광고',{budgetMode:'amt',budget:40000},[
+      mkPLGroup('메인_한과선물',800,['한과선물세트','명절선물세트','약과선물세트','전통한과','상견례선물','추석선물','회사선물','한과'],1.2),
+      mkPLGroup('서브_과일청',400,['유자청','생강청','수제청','오미자청'],.6)]),
+    mkCamp('파워링크_자사명','파워링크','검색광고',{budgetMode:'amt',budget:10000},[mkPLGroup('브랜드_자사명',300,['하늘농원','하늘농원 한과','하늘농원 약과'],.4)])];
+  return{camps,bm:1548757,members:[{id:'practice01',level:'마스터',joined:'2024.03.12.',status:'정상'},{id:'mpagency_team6',level:'관리',joined:'2025.01.08.',status:'정상'},{id:'haneul_owner',level:'운영',joined:'2025.06.21.',status:'정상'}],invites:[]};
+}
+let S;try{S=JSON.parse(localStorage.getItem('adsim-v2'))}catch(e){}
+if(!S||!S.camps)S=freshState();
+function save(){if(UI&&UI.view)return;try{localStorage.setItem('adsim-v2',JSON.stringify(S))}catch(e){}}
+function resetAll(){if(!confirm('모든 설정을 처음 상태로 되돌립니다.'))return;S=freshState();save();V={p:'dash'};MODAL=null;FORM=null;W=null;A=null;drawModal();render();toast('초기화했습니다.')}
+
+/* ===== 교육 시나리오 ===== */
+const SCN_TYPES={A:{t:'매체·검색어·성별·연령대 차이형',d:'매체별, 검색어별, 성별, 연령대별 효율 차이가 뚜렷합니다. 평일·주말 차이는 거의 없습니다.',blocks:['MD','GA','T']},
+ B:{t:'검색어 차이형',d:'매체별 효율 차이는 크지 않고, 검색어별 효율 차이가 뚜렷합니다.',blocks:['T']},
+ C:{t:'평일·주말 차이형',d:'평일과 주말의 효율 차이가 뚜렷합니다. 다른 기준의 차이는 크지 않습니다.',blocks:['W']},
+ D:{t:'혼합 랜덤형',d:'A·B·C의 특징 중 2~3가지가 무작위로 섞입니다. 어떤 차이가 있는지부터 찾아야 합니다.',blocks:null}};
+const BLOCK_NAME={MD:'매체·기기',GA:'성별·연령대',T:'검색어',W:'평일·주말'};
+const rr2=(G,a,b)=>a+(b-a)*G();
+function shuffle(G,a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(G()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function genBreak(T,segs){const sw=segs.reduce((a,s)=>a+s.w,0)||1;
+  const raw=segs.map(s=>{const imp=T.imp*s.w/sw;const clk=imp*(s.ctr??1);const cost=clk*(s.cpc??1);const conv=clk*(s.cvr??1);return{k:s.k,imp,clk,cost,conv,sales:conv*(s.aov??1)}});
+  const f={};['imp','clk','cost','conv','sales'].forEach(k=>{const t=raw.reduce((a,r)=>a+r[k],0);f[k]=t?T[k]/t:0});
+  return raw.map(r=>{const conv=Math.round(r.conv*f.conv);return{k:r.k,m:{imp:Math.round(r.imp*f.imp),clk:Math.round(r.clk*f.clk),cost:Math.round(r.cost*f.cost/10)*10,conv,sales:conv?Math.round(r.sales*f.sales/100)*100:0}}})}
+const MEDIA_SEG={shop:[['네이버 쇼핑 - 모바일',.3],['네이버 쇼핑 - PC',.12],['네이버 통합검색 - 모바일',.22],['네이버 통합검색 - PC',.1],['검색 파트너 매체',.1],['추천·콘텐츠 지면 (네이버)',.1],['추천·콘텐츠 지면 (파트너)',.06]],
+ pl:[['네이버 통합검색 - 모바일',.38],['네이버 통합검색 - PC',.2],['검색 파트너 매체',.17],['추천·콘텐츠 지면 (네이버)',.15],['추천·콘텐츠 지면 (파트너)',.1]]};
+function segMedia(G,dir,shop){const L=MEDIA_SEG[shop?'shop':'pl'];const clear=dir&&dir.MD;
+  return L.map(([k,w])=>{const bad=clear&&dir.mBad.some(b=>k.includes(b));const goodM=clear&&k.includes(shop?dir.mGood:'통합검색');const devB=clear&&(k.includes('PC')||k.includes('모바일'))?(k.includes(dir.dev)?1.3:.8):1;
+    return{k,w:w*rr2(G,.85,1.15),ctr:bad?rr2(G,.45,.6):rr2(G,.9,1.1),cpc:bad?rr2(G,.65,.8):rr2(G,.95,1.05),cvr:clear?(bad?rr2(G,.05,.18):goodM?rr2(G,1.7,2.1)*devB:rr2(G,.75,.95)*devB):rr2(G,.88,1.12)}})}
+function devFrom(media){const pc=Z(),mo=Z();media.forEach(r=>{if(r.k.includes('PC'))add(pc,r.m);else if(r.k.includes('모바일'))add(mo,r.m);else{add(pc,scale(r.m,.35));add(mo,scale(r.m,.65))}});return[{k:'PC',m:pc},{k:'모바일',m:mo}]}
+function segGen(G,dir){const clear=dir&&dir.GA;return[['남성',.36],['여성',.58],['알 수 없음',.06]].map(([k,w],i)=>({k,w,ctr:rr2(G,.9,1.1),cvr:i===2?rr2(G,.3,.5):clear?(i===dir.gen?rr2(G,1.7,2):rr2(G,.25,.4)):rr2(G,.88,1.12)}))}
+function segAge(G,dir){const clear=dir&&dir.GA;return AGES.map((k,i)=>({k,w:AGE_SH[i],ctr:rr2(G,.9,1.1),cvr:i===0?0:i===1?(clear?0:rr2(G,.75,.9)):i===11?rr2(G,.3,.5):clear?(i>=dir.a0&&i<dir.a0+dir.aLen?rr2(G,1.9,2.3):i<=3?rr2(G,.1,.22):rr2(G,.5,.75)):rr2(G,.82,1.18)}))}
+function segDow(G,dir){const clear=dir&&dir.W;return DAYS.map((k,i)=>{const we=i>=5;const good=clear&&we===dir.wkend;return{k,w:(we?1.1:1)*rr2(G,.94,1.06),ctr:rr2(G,.94,1.06),cpc:good?1.08:1,cvr:clear?(good?rr2(G,1.8,2.1):rr2(G,.35,.5)):rr2(G,.88,1.12)}})}
+const TERM_POOL={gift:{buy:['한과선물세트','명절선물세트','약과선물세트','상견례선물','추석선물','부모님선물','회사선물','고급한과','설선물세트','답례품'],gen:['한과','약과','정과','강정','전통과자','유과'],info:['한과 만드는법','약과 칼로리','약과 유통기한','정과 레시피','한과 보관법'],junk:['한과 중고','약과 무료나눔','선물세트 반품','한과 알바']},
+ fruit:{buy:['유자청선물','수제청선물세트','유자청 1kg','생강청 선물','오미자청 선물'],gen:['유자청','생강청','오미자청','수제청','과일청','생강차'],info:['유자청 만들기','생강청 효능','오미자청 만드는법','생강청 부작용','유자청 칼로리'],junk:['유자청 무료','생강청 중고','과일청 반품']}};
+const TERM_W={buy:1,gen:2.2,info:1.4,junk:.6};
+function termType(pool,k){return['buy','gen','info','junk'].find(t=>pool[t].includes(k))}
+function segTerm(G,dir,pool,keys){const clear=dir&&dir.T;keys=keys||[...pool.buy,...pool.gen,...pool.info,...pool.junk];
+  return keys.map(k=>{const t=termType(pool,k);return{k,w:TERM_W[t]*rr2(G,.5,1.6),ctr:clear&&t==='info'?rr2(G,.6,.85):rr2(G,.92,1.12),cvr:clear?(t==='buy'?rr2(G,1.8,2.6):t==='gen'?rr2(G,.6,.9):0):(t==='junk'?rr2(G,.8,.92):rr2(G,.88,1.12))}})}
+function scnTotal(G,bid,avg,size){const imp=Math.round(rr2(G,55000,85000)*size);const clk=Math.round(imp*rr2(G,.017,.023));const cpc=Math.round(bid*rr2(G,.62,.78)/10)*10;const conv=Math.round(clk*rr2(G,.05,.065));return{imp,clk,cost:clk*cpc,conv,sales:Math.round(conv*avg*rr2(G,1.05,1.15))}}
+function fillBd(G,g,dir,pool,shop){const T=gm(g);
+  const media=genBreak(T,segMedia(G,dir,shop)),gen=genBreak(T,segGen(G,dir)),age=genBreak(T,segAge(G,dir)),dow=genBreak(T,segDow(G,dir));
+  const term=genBreak(scale(T,.82),segTerm(G,dir,pool));
+  g.bd={media,dev:devFrom(media),gen,age,dow,term};
+  g.gen=gen.map(r=>({k:r.k,on:true,w:100,m:r.m}));g.age=age.map((r,i)=>({k:r.k,on:i!==0,fixed:i===0,w:100,m:r.m}));g.ageSet=false;
+  g.day=dow.map(r=>r.m);g.share=Array(7).fill(1/7);
+  g.terms=term.map(r=>({kw:r.k,imp:r.m.imp,clk:r.m.clk,cost:r.m.cost,cvr:r.m.clk?+(r.m.conv/r.m.clk*100).toFixed(2):0}));
+  g.exts=[{id:nid('ex'),type:'추가홍보문구',t1:'국산 원료 수제',t2:'하늘농원에서 직접 만듭니다',on:true,m:{...Z(),imp:Math.round(T.imp*.4)}}]}
+function scnShopGroup(G,dir,name,pids,theme,bid,size){const g=baseGroup('shop',name,bid);const avg=pids.reduce((a,p)=>a+P(p).price,0)/pids.length;
+  const T=scnTotal(G,bid,avg,size);
+  g.ads=genBreak(T,pids.map(pid=>({k:pid,w:rr2(G,.5,1.5),ctr:rr2(G,.85,1.15),cvr:rr2(G,.75,1.3),aov:P(pid).price/avg}))).map(r=>({id:nid('ad'),pid:r.k,on:true,bid:null,m:r.m,mr:+rr2(G,1,6).toFixed(1),pr:+rr2(G,1,5).toFixed(1)}));
+  fillBd(G,g,dir,TERM_POOL[theme],true);return g}
+function scnPlGroup(G,dir,name,theme,bid,size){const g=baseGroup('pl',name,bid);const pool=TERM_POOL[theme];
+  const kws=[...pool.buy,...pool.gen,...pool.info.slice(0,2)];const T=scnTotal(G,bid,33000,size);
+  g.kws=genBreak(T,segTerm(G,dir,pool,kws)).map(r=>({id:nid('k'),kw:r.k,on:true,bid:null,m:r.m,rank:+rr2(G,1,6).toFixed(1)}));
+  const t=gm(g);g.tads=[{id:nid('ta'),on:true,type:'단일형',title:'하늘농원 수제 한과',desc:'국산 원료로 만든 전통 한과와 약과, 명절 선물세트 당일 발송',url:g.url,m:scale(t,.6)},{id:nid('ta'),on:true,type:'단일형',title:'{키워드:전통 한과} 선물',desc:'상견례·명절 선물로 좋은 하늘농원 전통 한과 선물세트를 만나보세요',url:g.url,m:scale(t,.4)}];
+  fillBd(G,g,dir,pool,false);return g}
+function buildScenario(code){const n=+code;const type='ABCD'[n%4];const G=mulberry(hash('scn'+code));
+  let blocks=SCN_TYPES[type].blocks;if(!blocks)blocks=shuffle(G,['MD','GA','T','W']).slice(0,2+(G()<.5?1:0));
+  const dir={MD:blocks.includes('MD'),GA:blocks.includes('GA'),T:blocks.includes('T'),W:blocks.includes('W'),
+    mGood:G()<.5?'쇼핑':'통합검색',mBad:shuffle(G,['파트너 매체','(네이버)','(파트너)']).slice(0,2),dev:G()<.5?'PC':'모바일',gen:G()<.5?0:1,a0:4+Math.floor(G()*4),aLen:2+Math.floor(G()*2),wkend:G()<.5};
+  const camps=[mkCamp('[교육]_쇼핑_명절선물','쇼핑검색','검색광고',{},[scnShopGroup(G,dir,'선물세트_전체',['P1','P2','P5','P8','P9','P11','P15'],'gift',900,1.3),scnShopGroup(G,dir,'약과_전체',['P2','P6','P10','P16'],'gift',600,.8)]),
+    mkCamp('[교육]_쇼핑_과일청','쇼핑검색','검색광고',{},[scnShopGroup(G,dir,'과일청_전체',['P3','P4','P7','P14','P22'],'fruit',700,.9)]),
+    mkCamp('[교육]_파워링크_메인','파워링크','검색광고',{},[scnPlGroup(G,dir,'메인_전체','gift',900,1)])];
+  camps.forEach(c=>{c.budgetMode='amt';c.budget=Math.ceil(cm(c).cost/7*1.8/1000)*1000});
+  return{camps,bm:S.bm,members:S.members,invites:S.invites,scn:{code:String(code),type,blocks,dir}}}
+function newScnCode(type){const i='ABCD'.indexOf(type);let n;do{n=10000+Math.floor(Math.random()*90000)}while(n%4!==i);return String(n)}
+function loadScn(code){code=String(code).trim();if(!/^\d{5}$/.test(code)){toast('시나리오 코드는 숫자 5자리입니다.');return}
+  if(!confirm(`시나리오 ${code} 데이터를 불러옵니다. 지금 연습 중인 캠페인과 설정은 모두 지워집니다.`))return;
+  S=buildScenario(code);save();UI.ans=false;MODAL=null;FORM=null;drawModal();W=null;A=null;toast(`시나리오 ${code}을(를) 불러왔습니다.`);typeFilter=null;go({p:'camps'})}
+/* 상세 데이터 */
+const DIMS=[['dow','요일'],['dev','PC/모바일'],['media','매체'],['gen','성별'],['age','연령대'],['term','검색어']];
+function bdOf(g){if(g.bd)return g.bd;const G=mulberry(hash(g.id));const T=gm(g);const media=genBreak(T,segMedia(G,null,g.kind==='shop'));
+  g.bd={media,dev:devFrom(media),gen:(g.gen||[]).map(x=>({k:x.k,m:x.m})),age:(g.age||[]).map(x=>({k:x.k,m:x.m})),dow:(g.day||[]).map((m,i)=>({k:DAYS[i],m})),
+    term:(g.terms||[]).map(t=>{const conv=Math.round(t.clk*t.cvr/100);return{k:t.kw,m:{imp:t.imp,clk:t.clk,cost:t.cost,conv,sales:conv*33000}}})};return g.bd}
+function aggBd(groups,dim){const map=new Map();groups.forEach(g=>(bdOf(g)[dim]||[]).forEach(r=>{if(!map.has(r.k))map.set(r.k,Z());add(map.get(r.k),r.m)}));return[...map].map(([k,m])=>({k,m}))}
+const detKey=()=>V.p==='group'?'g:'+V.g:'c:'+V.c;
+function detMenu(){return`<details class="dd"><summary class="btn">상세 데이터 ▾</summary><div class="menu">${DIMS.map(([d,n])=>`<button onclick="UI.det={key:detKey(),dim:'${d}'};render()">${n}</button>`).join('')}<div class="hint" style="padding:6px 10px">메뉴 구성 ${EST}</div></div></details>`}
+function detPanel(groups){const D=UI.det;if(!D||D.key!==detKey())return'';const name=DIMS.find(x=>x[0]===D.dim)[1];
+  const rows=aggBd(groups,D.dim).map((r,i)=>({id:'dt'+i,k:r.k,m:r.m}));
+  return`<div style="border:1px solid var(--pri-line);border-radius:10px;padding:12px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>상세 데이터 · ${name}별 <span class="hint" style="font-weight:400">${RANGE[0]} ~ ${RANGE[1]} 합계${D.dim==='term'?' · 검색 매체 전용':''}</span></b><span style="display:flex;gap:6px">${DIMS.map(([d,n])=>`<button class="btn ${d===D.dim?'soft':''}" onclick="UI.det.dim='${d}';render()">${n}</button>`).join('')}<button class="btn" aria-label="상세 데이터 닫기" onclick="UI.det=null;render()">×</button></span></div>
+  ${table('det',[{k:'k',label:name,v:r=>r.k,h:r=>esc(r.k)},...mcols()],rows,{pre:[sumOf(rows,{k:'합계'})],empty:'데이터가 없습니다. 새로 만든 광고그룹은 운영 후 데이터가 쌓입니다.'})}</div>`}
+/* 시나리오 페이지 */
+const ACT={media:'효율 낮은 매체는 노출 제한 매체로 막거나 매체 유형에서 해제하고, 효율 좋은 매체만 담은 그룹을 따로 만들어 입찰가를 높입니다. → 숙제 1',
+ dev:'PC/모바일 입찰가중치를 조정하거나 기기별로 그룹을 나눕니다. → 숙제 1',
+ gen:'효율 좋은 성별 전용 그룹을 만들거나, 낮은 쪽 입찰 가중치를 내립니다. → 숙제 2',
+ age:'효율 좋은 연령대 전용 그룹을 만들거나 가중치를 올리고, 낮은 연령대는 노출 제외를 검토합니다. → 숙제 2',
+ term:'전환 없는 정보성·무관 검색어는 제외 검색어로 막고, 구매의도 검색어(A그룹)와 일반 검색어(B그룹)를 나눈 뒤 서로 제외 키워드를 걸어 겹치지 않게 합니다. → 숙제 3',
+ dow:'효율 좋은 요일에 예산이 몰리도록 요일/시간대 타겟팅을 하거나, 평일·주말 그룹을 나눠 입찰가를 다르게 줍니다.'};
+const DIM_BLOCK={media:'MD',dev:'MD',gen:'GA',age:'GA',term:'T',dow:'W'};
+function scnAnswer(){const sc=S.scn;const groups=buildScenario(sc.code).camps.flatMap(c=>c.groups);const roas=m=>m.cost?m.sales/m.cost*100:0;
+  return`<div class="infob gray" style="color:var(--ink)"><b>유형 ${sc.type} · ${SCN_TYPES[sc.type].t}</b><br>뚜렷한 차이: ${sc.blocks.map(b=>BLOCK_NAME[b]).join(', ')}</div>`+
+  DIMS.map(([d,n])=>{const clear=sc.blocks.includes(DIM_BLOCK[d]);const rows=aggBd(groups,d).filter(r=>r.m.clk>=(d==='term'?60:20));const s=[...rows].sort((a,b)=>roas(b.m)-roas(a.m));const k=d==='term'?4:s.length<=3?1:2;
+    const fmtR=r=>`${esc(r.k)} <b>${fmt(roas(r.m))}%</b> <span class="hint">(전환율 ${pct(r.m.conv,r.m.clk,1)}%, 비용 ${fmt(r.m.cost)}원)</span>`;
+    return`<div class="alert"><b>${n}</b> ${clear?'<span class="est" style="background:var(--pri-soft);color:var(--pri)">차이 뚜렷함</span>':'<span class="est" style="background:var(--sub);color:var(--muted)">차이 작음</span>'}
+    <div style="margin-top:4px;font-size:12px">광고수익률 높은 쪽: ${s.slice(0,k).map(fmtR).join(' · ')}<br>낮은 쪽: ${s.slice(-k).reverse().map(fmtR).join(' · ')}</div>
+    <small>${clear?ACT[d]:'차이가 크지 않으므로 나누지 않는 것이 정답입니다. 그룹을 쪼개면 그룹마다 데이터가 적어져 판단이 늦어집니다.'+(d==='term'?' 전환이 몇 건 안 되는 검색어는 우연히 높거나 낮게 보일 수 있으니 판단을 보류하게 지도하세요.':'')}</small></div>`}).join('')}
+function pageScn(){const sc=S.scn;
+  return`<div class="ttl">교육 시나리오 <button class="btn" style="font-size:12px;vertical-align:middle;margin-left:8px" onclick="go({p:'guide'})">? 강사용 가이드</button></div>
+  <div class="card"><h3>현재 데이터</h3><div style="margin-top:8px;font-size:14px">${sc?`시나리오 코드 <b style="font-size:20px;color:var(--pri);letter-spacing:2px">${sc.code}</b>`:'기본 연습 데이터'}</div>
+   <div class="hint" style="margin-top:4px">신입은 같은 코드를 입력하면 팀장님과 똑같은 데이터를 불러옵니다. 코드에는 유형이 드러나지 않습니다.</div>
+   <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><input id="scnCode" aria-label="시나리오 코드" inputmode="numeric" maxlength="5" placeholder="코드 5자리" style="border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:140px" onkeydown="if(event.key==='Enter')loadScn(this.value)"><button class="btn pri" onclick="loadScn(document.getElementById('scnCode').value)">코드로 불러오기</button>
+   ${sc?`<button class="btn" onclick="loadScn('${sc.code}')">이 코드 처음 상태로 다시 불러오기</button>`:''}<button class="btn" onclick="if(confirm('기본 연습 데이터로 돌아갑니다. 지금 설정은 지워집니다.')){S=freshState();save();render();toast('기본 연습 데이터로 돌아왔습니다.')}">기본 연습 데이터로</button></div></div>
+  <div class="card" style="margin-top:12px"><h3>새 시나리오 만들기 <span class="hint" style="font-weight:400">강사용</span></h3><div class="hint" style="margin:4px 0 10px">유형을 고르면 새 코드가 만들어집니다. 같은 유형이라도 코드마다 좋은 매체·성별·연령대·요일 방향과 수치가 무작위로 달라집니다.</div>
+   <div class="tcards" style="grid-template-columns:repeat(4,1fr)">${Object.entries(SCN_TYPES).map(([k,v])=>`<div class="tcard" style="text-align:left"><h4 style="justify-content:flex-start">${k}. ${v.t}</h4><p>${v.d}</p><button class="btn pri" style="width:100%" onclick="loadScn(newScnCode('${k}'))">${k}유형으로 만들기</button></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3>숙제</h3><ol style="margin:10px 0 0;padding-left:20px;line-height:1.9">
+   <li><b>매체별로 나눠서 그룹 세팅</b> · 광고그룹 › 상세 데이터 ▾ › 매체 / PC/모바일로 효율을 비교한 뒤, 광고 만들기 › 광고그룹 › 고급옵션 › 매체에서 그룹을 나눕니다. 차이가 없으면 나누지 않는 것도 답입니다.</li>
+   <li><b>성별·연령대로 그룹 나눠서 세팅</b> · 상세 데이터 ▾ › 성별 / 연령대로 비교한 뒤, 새 광고그룹의 성별·연령대 탭에서 노출 대상을 정합니다.</li>
+   <li><b>제외 키워드로 A·B 키워드 그룹 나누기</b> · 상세 데이터 ▾ › 검색어, 제외 검색어 추가 팝업의 ‘기간의 검색어’로 판단한 뒤, A그룹·B그룹을 만들고 서로의 검색어를 제외 키워드로 등록합니다.</li></ol>
+   <p class="hint">숙제를 마치면 아래 ‘숙제 제출’에서 판단 근거와 함께 파일로 제출합니다.</p></div>${hwSubmitCard()}
+  ${sc?`<div class="card" style="margin-top:12px"><h3 style="justify-content:space-between">강사용 해설<button class="btn" onclick="if(UI.ans||confirm('정답이 보입니다. 신입에게 화면을 공유 중이라면 주의하세요.')){UI.ans=!UI.ans;render()}">${UI.ans?'해설 닫기':'해설 보기'}</button></h3>${UI.ans?`<div style="margin-top:10px">${scnAnswer()}</div><p class="hint">수치는 시나리오를 처음 불러왔을 때의 전체 광고그룹 합계입니다. 신입이 그룹을 지우거나 세팅을 바꿔도 이 해설은 바뀌지 않습니다.</p>`:''}</div>`:''}`}
+
+/* ===== 숙제 제출·검토 ===== */
+const HW=[[1,'매체별로 나눠서 그룹 세팅'],[2,'성별·연령대로 그룹 나눠서 세팅'],[3,'제외 키워드로 A·B 키워드 그룹 나누기']];
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let HWF={name:lsGet('adsim-name')||'',n:1,reason:'',preview:false};
+const activeGroups=st=>st.camps.flatMap(c=>c.on?c.groups.filter(g=>g.on).map(g=>({c,g})):[]);
+const mediaSig=g=>{const m=g.media;return m.mode==='all'?'all':m.mode==='type'?`type|${m.dev}|${+m.s1}${+m.s2}${+m.c1}${+m.c2}|${[...m.restrict].sort()}`:`pick|${[...m.pick].sort()}`};
+const devSig=g=>`${g.pcW}|${g.moW}`;
+const tgtSig=g=>`${g.ageSet?g.age.map(a=>a.fixed?'':(a.on?a.w:0)).join(','):'all'}|${g.gen.map(x=>x.on?x.w:0).join(',')}`;
+function mediaDesc(g){const m=g.media;if(m.mode==='all')return'모든 매체';
+  if(m.mode==='pick')return'개별 선택: '+(m.pick.map(id=>MED(id)?.n).join(', ')||'없음');
+  const on=[m.s1&&'검색-네이버',m.s2&&'검색-파트너',m.c1&&'콘텐츠-네이버',m.c2&&'콘텐츠-파트너'].filter(Boolean);
+  return`${{all:'PC+모바일',pc:'PC만',mo:'모바일만'}[m.dev]} · ${on.join(', ')||'선택 없음'}${m.restrict.length?` · 제한 ${m.restrict.length}곳(${m.restrict.slice(0,3).map(id=>MED(id)?.n).join(', ')}${m.restrict.length>3?' 외':''})`:''}`}
+function tgtDesc(g){const age=!g.ageSet?'모든 연령대':(()=>{const off=g.age.filter(a=>!a.fixed&&!a.on).map(a=>a.k.replace(/\s/g,''));const w=g.age.filter(a=>!a.fixed&&a.on&&a.w!==100).map(a=>`${a.k.replace(/\s/g,'')} ${a.w}%`);return(off.length?'제외: '+off.join(', '):'제외 없음')+(w.length?' / 가중치: '+w.join(', '):'')})();
+  const goff=g.gen.filter(x=>!x.on).map(x=>x.k),gw=g.gen.filter(x=>x.on&&x.w!==100).map(x=>`${x.k} ${x.w}%`);
+  return`연령: ${age} · 성별: ${goff.length?'제외 '+goff.join(', '):'모두 노출'}${gw.length?' / 가중치 '+gw.join(', '):''}`}
+function timeDesc(g){if(!g.timeSet)return'모든 요일/시간';return DAYS.map((_,d)=>dayLabel(g,d)).filter(x=>!x.endsWith('하루종일')).join(' / ')||'모든 요일/시간'}
+function groupDesc(g){const items=g.kind==='pl'?`키워드 ${g.kws.length}개(${g.kws.slice(0,4).map(k=>k.kw).join(', ')}${g.kws.length>4?' 외':''}) · 소재 ${g.tads.length}개`:`소재(상품) ${g.ads.length}개`;
+  return[`${g.on?'ON':'OFF'} · 기본 입찰가 ${g.bidMode==='auto'?'자동':fmt(g.bid)+'원'}`,`매체: ${mediaDesc(g)}`,`PC/모바일 가중치: ${g.pcW}% / ${g.moW}%`,tgtDesc(g),`요일/시간: ${timeDesc(g)}`,`제외 키워드 ${g.neg.length}개${g.neg.length?': '+g.neg.slice(0,8).map(n=>n.kw+(n.type==='구문'?'(구문)':'')).join(', ')+(g.neg.length>8?' 외':''):''}`,items]}
+function hwDiff(st,base){const out=[];const bc=n=>base.camps.find(c=>c.name===n);
+  st.camps.forEach(c=>{const b=bc(c.name);if(!b){out.push({t:'new',h:`새 캠페인 “${c.name}” (${c.type})`,d:[`하루 예산 ${budgetTxt(c)} · ${c.on?'ON':'OFF'}`]})}else if(b.on!==c.on)out.push({t:'mod',h:`캠페인 “${c.name}” ${c.on?'ON':'OFF'}으로 변경`,d:[]});
+    c.groups.forEach(g=>{const bg=b&&b.groups.find(x=>x.name===g.name);if(!bg){out.push({t:'new',h:`새 광고그룹 “${c.name} › ${g.name}”`,d:groupDesc(g)});return}
+      const a=groupDesc(bg),z=groupDesc(g);const d=z.filter((x,i)=>x!==a[i]);if(d.length)out.push({t:'mod',h:`광고그룹 “${c.name} › ${g.name}” 변경`,d})})});
+  base.camps.forEach(b=>{const c=st.camps.find(x=>x.name===b.name);if(!c){out.push({t:'del',h:`캠페인 “${b.name}” 삭제`,d:[]});return}b.groups.forEach(bg=>{if(!c.groups.some(g=>g.name===bg.name))out.push({t:'del',h:`광고그룹 “${b.name} › ${bg.name}” 삭제`,d:[]})})});
+  return out}
+const BADMAP={'파트너 매체':['s2','검색 파트너 매체',x=>x.net==='파트너'&&x.area.includes('검색')],'(네이버)':['c1','추천·콘텐츠 지면 (네이버)',x=>x.net!=='파트너'&&x.area.includes('추천')],'(파트너)':['c2','추천·콘텐츠 지면 (파트너)',x=>x.net==='파트너'&&x.area.includes('추천')]};
+function blocks(g,b){const[key,,match]=BADMAP[b];const m=g.media;if(m.mode==='all')return 0;if(m.mode==='type'){if(!m[key])return 2;return m.restrict.some(id=>match(MED(id)))?1:0}
+  return m.pick.some(id=>match(MED(id)))?0:2}
+function overlap(x,y){if(x.kind!==y.kind)return false;const key=g=>g.kind==='shop'?g.ads.map(v=>v.pid):g.kws.map(k=>k.kw.replace(/\s/g,''));const A=new Set(key(x)),B=key(y);if(!A.size||!B.length)return false;const n=B.filter(k=>A.has(k)).length;return n/Math.min(A.size,B.length)>=.5}
+function splitIn(st,sigf){return st.camps.some(c=>{const gs=c.on?c.groups.filter(g=>g.on):[];return gs.some((x,i)=>gs.some((y,j)=>j>i&&overlap(x,y)&&sigf(x)!==sigf(y)))})}
+function hwCheck(sub){const st=sub.state;let base;try{base=buildScenario(sub.code)}catch(e){return{items:[{lv:'info',t:'자동 점검 불가',why:'교육 시나리오 코드가 없는 제출입니다.'}],changes:[]}}
+  const dir=base.scn.dir,blk=base.scn.blocks,AG=activeGroups(st),items=[];const add=(lv,t,why)=>items.push({lv,t,why});
+  if(!AG.length)add('bad','켜진 광고그룹이 없습니다','모든 캠페인이나 그룹이 꺼져 있으면 광고가 나가지 않습니다.');
+  if(sub.hw===1){const clear=blk.includes('MD');const anySplit=splitIn(st,g=>mediaSig(g)+'#'+devSig(g));
+    const anyChange=AG.some(({g})=>g.media.mode!=='all'&&(!g.media.s1||!g.media.s2||!g.media.c1||!g.media.c2||g.media.restrict.length||g.media.mode==='pick'||g.media.dev!=='all')||g.pcW!==100||g.moW!==100);
+    if(clear){dir.mBad.forEach(b=>{const n=AG.filter(({g})=>blocks(g,b)===2).length,p=AG.filter(({g})=>blocks(g,b)===1).length;const name=BADMAP[b][1];
+        if(n===AG.length)add('ok',`저효율 매체 “${name}” 차단`,`켜진 그룹 ${AG.length}개 모두에서 막았습니다.`);
+        else if(n||p)add('warn',`저효율 매체 “${name}” 일부만 차단`,`켜진 그룹 ${AG.length}개 중 ${n}개 완전 차단${p?`, ${p}개 일부 제한`:''}. 나머지 그룹에서 계속 비용이 나갑니다.`);
+        else add('bad',`저효율 매체 “${name}” 차단 안 함`,'상세 데이터 › 매체에서 광고수익률이 매우 낮은 매체입니다.')});
+      const goodBlocked=AG.filter(({g})=>g.media.mode==='type'?!g.media.s1:g.media.mode==='pick'&&!g.media.pick.some(id=>{const x=MED(id);return x.net!=='파트너'&&x.area.includes('검색')})).length;if(goodBlocked)add('bad','효율 좋은 매체까지 막음',`네이버 검색 매체를 끈 그룹이 ${goodBlocked}개 있습니다.`);
+      add(anySplit?'ok':'bad',anySplit?'매체·기기 기준으로 그룹을 나눔':'매체별 그룹 분리 안 함',anySplit?'같은 캠페인 안에 매체·기기 설정이 다른 그룹이 2개 이상 있습니다.':'숙제 1은 매체 효율에 따라 그룹을 나누는 것입니다.');
+      const gd=dir.dev,od=gd==='PC'?'모바일':'PC';const fav=AG.filter(({g})=>gd==='PC'?(g.pcW>g.moW||g.media.dev==='pc'):(g.moW>g.pcW||g.media.dev==='mo')).length,opp=AG.filter(({g})=>gd==='PC'?(g.moW>g.pcW||g.media.dev==='mo'):(g.pcW>g.moW||g.media.dev==='pc')).length;
+      if(opp&&!fav)add('bad',`기기 방향 반대`,`이 데이터는 ${gd}가 더 효율적인데 ${od} 쪽을 높였습니다.`);else if(fav)add('ok',`${gd} 쪽에 비중을 줌`,`${gd} 가중치를 높이거나 ${gd} 전용 그룹을 만든 그룹 ${fav}개.`);else add('warn','PC/모바일 조정 없음',`${gd}가 더 효율적입니다. 가중치 조정을 검토할 수 있습니다.`)}
+    else add(anySplit||anyChange?'warn':'ok',anySplit||anyChange?'차이가 작은데 매체를 나누거나 막음':'매체 차이가 작아 나누지 않음',anySplit||anyChange?'이 데이터는 매체·기기별 효율 차이가 작습니다. 판단 근거를 확인하고 토론하세요.':'정답입니다. 나누면 그룹마다 데이터만 적어집니다.')}
+  if(sub.hw===2){const clear=blk.includes('GA');const anySplit=splitIn(st,tgtSig);const anyChange=AG.some(({g})=>g.ageSet&&g.age.some(a=>!a.fixed&&(!a.on||a.w!==100))||g.gen.some(x=>!x.on||x.w!==100));
+    if(clear){const good=dir.gen,bad=1-good,gn=['남성','여성'];
+      const gfav=AG.filter(({g})=>!g.gen[bad].on||g.gen[bad].w<g.gen[good].w||(g.gen[good].on&&!g.gen[bad].on)).length,gopp=AG.filter(({g})=>!g.gen[good].on||g.gen[good].w<g.gen[bad].w).length;
+      if(gopp&&!gfav)add('bad','성별 방향 반대',`효율 좋은 쪽은 ${gn[good]}입니다.`);else if(gfav)add('ok',`${gn[good]} 쪽에 비중을 줌`,`${gn[bad]} 제외 또는 가중치 조정 그룹 ${gfav}개.`);else add('bad','성별 조정 없음',`${gn[good]}과 ${gn[bad]}의 효율 차이가 큽니다.`);
+      const band=a=>a>=dir.a0&&a<dir.a0+dir.aLen,young=[2,3];
+      const yOff=AG.filter(({g})=>g.ageSet&&young.every(i=>!g.age[i].on||g.age[i].w<100)).length,bandUp=AG.filter(({g})=>g.ageSet&&g.age.some((a,i)=>band(i)&&a.on&&(a.w>100||g.age.filter((x,j)=>!x.fixed&&!band(j)).some(x=>!x.on)))).length,bandOff=AG.filter(({g})=>g.ageSet&&g.age.some((a,i)=>band(i)&&!a.on)).length;
+      const bandTxt=AGES.slice(dir.a0,dir.a0+dir.aLen).map(x=>x.replace(/\s/g,'')).join(', ');
+      if(bandOff)add('bad','효율 좋은 연령대를 제외함',`효율 좋은 연령대(${bandTxt})를 끈 그룹이 ${bandOff}개 있습니다.`);
+      add(bandUp?'ok':'warn',bandUp?'효율 좋은 연령대에 집중':'효율 좋은 연령대 집중 없음',`이 데이터의 효율 좋은 연령대: ${bandTxt}`);
+      add(yOff?'ok':'warn',yOff?'저효율 20대 제외·감액':'저효율 20대 조정 없음','19~29세는 비용 대비 전환이 매우 낮습니다.');
+      add(anySplit?'ok':'bad',anySplit?'성별·연령 기준으로 그룹을 나눔':'성별·연령별 그룹 분리 안 함',anySplit?'같은 캠페인 안에 타겟팅이 다른 그룹이 2개 이상 있습니다.':'숙제 2는 성별·연령대에 따라 그룹을 나누는 것입니다.')}
+    else add(anySplit||anyChange?'warn':'ok',anySplit||anyChange?'차이가 작은데 성별·연령을 나누거나 조정함':'성별·연령 차이가 작아 나누지 않음',anySplit||anyChange?'이 데이터는 성별·연령대 효율 차이가 작습니다. 판단 근거를 확인하고 토론하세요.':'정답입니다.')}
+  if(sub.hw===3){const clear=blk.includes('T');const pools=Object.values(TERM_POOL);const typeOf=k=>{const z=String(k).replace(/\s/g,'');for(const p of pools)for(const t of['buy','gen','info','junk'])if(p[t].some(x=>x.replace(/\s/g,'')===z))return t;return null};
+    const badTerms=new Set();base.camps.forEach(c=>c.groups.forEach(g=>g.terms.forEach(t=>{const ty=typeOf(t.kw);if((ty==='info'||ty==='junk')&&t.clk>0)badTerms.add(t.kw)})));
+    const negAll=new Set(AG.flatMap(({g})=>g.neg.map(n=>n.kw.replace(/\s/g,''))));const reg=[...badTerms].filter(k=>negAll.has(k.replace(/\s/g,'')));
+    const r=badTerms.size?reg.length/badTerms.size:0;
+    if(clear)add(r>=.7?'ok':r>0?'warn':'bad',`전환 없는 검색어 제외 ${reg.length}/${badTerms.size}개`,r>=.7?'정보성·무관 검색어를 대부분 막았습니다.':`아직 안 막은 예: ${[...badTerms].filter(k=>!reg.includes(k)).slice(0,5).join(', ')}`);
+    else add('info',`정보성·무관 검색어 제외 ${reg.length}/${badTerms.size}개`,'이 데이터는 검색어 차이가 작지만, 정보성 검색어를 막는 것 자체는 나쁘지 않습니다.');
+    const buyNegGroups=AG.filter(({g})=>g.neg.some(n=>typeOf(n.kw)==='buy')).length;
+    let ab=false;st.camps.forEach(c=>{const gs=c.on?c.groups.filter(g=>g.on):[];gs.forEach(x=>gs.forEach(y=>{if(x===y)return;const yk=new Set((y.kind==='pl'?y.kws.map(k=>k.kw):[]).concat(y.neg.length?[]:[]).map(s=>s.replace(/\s/g,'')));const xn=x.neg.map(n=>n.kw.replace(/\s/g,''));
+      if(y.kind==='pl'?xn.some(k=>yk.has(k)):(overlap(x,y)&&xn.some(k=>typeOf(k)==='buy')&&!y.neg.some(n=>typeOf(n.kw)==='buy')))ab=true}))});
+    if(buyNegGroups&&buyNegGroups===AG.length)add('bad','구매의도 검색어를 모든 그룹에서 막음','효율이 가장 좋은 검색어가 어디서도 노출되지 않습니다.');
+    if(clear)add(ab?'ok':'bad',ab?'A·B 그룹을 나누고 서로 겹치지 않게 제외함':'A·B 그룹 분리가 확인되지 않음',ab?'한 그룹의 핵심 검색어가 다른 그룹의 제외 키워드로 등록되어 있습니다.':'구매의도 검색어 그룹(A)과 일반 검색어 그룹(B)을 만들고, B그룹에 A그룹 검색어를 제외 키워드로 넣어야 합니다.');
+    else add(ab?'warn':'ok',ab?'차이가 작은데 A·B 그룹을 나눔':'검색어 차이가 작아 나누지 않음',ab?'이 데이터는 검색어 효율 차이가 작습니다. 판단 근거를 확인하세요.':'정답입니다.')}
+  return{items,changes:hwDiff(st,base),type:base.scn.type,blocks:blk}}
+const verdict=ch=>ch.items.some(i=>i.lv==='bad')?['bad','재제출 권장']:ch.items.some(i=>i.lv==='warn')?['warn','보완 필요']:['ok','통과'];
+function changesHTML(list){if(!list.length)return'<div class="empty" style="padding:12px">시나리오를 처음 불러온 상태에서 바뀐 세팅이 없습니다.</div>';
+  const tag={new:'<span class="est" style="background:var(--pri-soft);color:var(--pri)">추가</span>',mod:'<span class="est">변경</span>',del:'<span class="est" style="background:#FBE4E1;color:var(--red)">삭제</span>'};
+  return list.map(x=>`<div class="alert">${tag[x.t]} <b style="font-weight:500">${esc(x.h)}</b>${x.d.length?`<ul style="margin:4px 0 0;padding-left:18px;font-size:12px;color:var(--muted)">${x.d.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div>`).join('')}
+function hwSubmitCard(){const sc=S.scn;
+  return`<div class="card" style="margin-top:12px"><h3>숙제 제출 <span class="hint" style="font-weight:400">신입용</span></h3>
+  ${sc?'':'<div class="redn">교육 시나리오 코드를 먼저 불러와야 제출할 수 있습니다.</div>'}
+  <div class="fld"><label>이름</label><input type="text" aria-label="이름" maxlength="20" placeholder="예: 홍길동" value="${esc(HWF.name)}" oninput="HWF.name=this.value"></div>
+  <div class="fld"><label>숙제</label><select aria-label="숙제 번호" onchange="HWF.n=+this.value">${HW.map(([n,t])=>`<option value="${n}" ${HWF.n===n?'selected':''}>숙제 ${n}. ${t}</option>`).join('')}</select></div>
+  <div class="f" style="margin:10px 0"><div class="fl">판단 근거 <span class="req">*</span></div><div class="fd">어떤 화면에서 어떤 숫자를 보고 이렇게 세팅했는지 적으세요. 차이가 없어서 나누지 않았다면 그 이유를 적으면 됩니다.</div>
+   <textarea aria-label="판단 근거" style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:6px;padding:10px" placeholder="예: 상세 데이터 › 매체에서 검색 파트너 매체 광고수익률이 30%로 다른 매체(500%대)보다 크게 낮아 노출을 막았습니다." oninput="HWF.reason=this.value">${esc(HWF.reason)}</textarea></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" ${sc?'':'disabled'} onclick="HWF.preview=!HWF.preview;render()">${HWF.preview?'내 변경 내역 닫기':'제출 전 내 변경 내역 보기'}</button><button class="btn pri" ${sc?'':'disabled'} onclick="submitHw()">숙제 제출 파일 저장</button></div>
+  ${HWF.preview&&sc?`<div style="margin-top:10px">${changesHTML(hwDiff(S,buildScenario(sc.code)))}</div>`:''}
+  <div class="infob gray" style="margin-top:10px">저장된 파일(hw숙제번호_코드_날짜.json)은 컴퓨터의 ‘다운로드’ 폴더에 생깁니다. 구글 드라이브 › 숙제제출 › 본인 이름 폴더에 올려 주세요. 숙제마다 따로 제출하고, 다시 제출하면 팀장님 화면에는 가장 최근 파일이 보입니다.</div></div>`}
+function submitHw(){const sc=S.scn;const name=HWF.name.trim();if(!sc)return toast('교육 시나리오 코드를 먼저 불러오세요.');if(!name)return toast('이름을 입력하세요.');if(HWF.reason.trim().length<10)return toast('판단 근거를 10자 이상 적어 주세요.');
+  lsSet('adsim-name',name);const at=new Date();const sub={app:'adsim-hw',ver:1,name,hw:HWF.n,code:sc.code,at:at.toISOString(),reason:HWF.reason.trim(),state:S};
+  const fn=`hw${HWF.n}_${sc.code}_${at.getFullYear()}${p2(at.getMonth()+1)}${p2(at.getDate())}-${p2(at.getHours())}${p2(at.getMinutes())}.json`;
+  try{const blob=new Blob([JSON.stringify(sub)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(`‘${fn}’ 파일을 저장했습니다. 드라이브 숙제제출 폴더에 올려 주세요.`)}
+  catch(e){toast('파일 저장에 실패했습니다. 브라우저 설정을 확인하세요.')}}
+/* 검토 화면 */
+let REV=[],REVSEL=null;
+const fbAll=()=>{try{return JSON.parse(lsGet('adsim-fb')||'{}')}catch(e){return{}}};
+const fbKey=s=>`${s.name}|${s.hw}|${s.at}`;
+function setFb(k,f,v){const a=fbAll();a[k]={...(a[k]||{}),[f]:v};lsSet('adsim-fb',JSON.stringify(a))}
+async function loadHwFiles(files){let ok=0,bad=[];for(const f of files){try{const j=JSON.parse(await f.text());if(j.app!=='adsim-hw'||!j.state||!j.name)throw 0;j.file=f.name;j.check=hwCheck(j);REV=REV.filter(x=>!(x.name===j.name&&x.hw===j.hw&&x.at===j.at));REV.push(j);ok++}catch(e){bad.push(f.name)}}
+  render();toast(`숙제 파일 ${ok}개를 불러왔습니다.${bad.length?` 읽을 수 없는 파일 ${bad.length}개: ${bad.slice(0,2).join(', ')}`:''}`)}
+function latest(name,hw){return REV.filter(x=>x.name===name&&x.hw===hw).sort((a,b)=>a.at<b.at?1:-1)}
+function pageReview(){const names=[...new Set(REV.map(x=>x.name))].sort((a,b)=>a.localeCompare(b,'ko'));const fb=fbAll();
+  const vcls={ok:'good',warn:'',bad:'bad'};
+  let h=`<div class="ttl">숙제 검토 <span class="hint" style="font-weight:400;font-size:13px">강사용</span></div>
+  <div class="card"><div style="border:2px dashed var(--pri-line);border-radius:10px;padding:22px;text-align:center" ondragover="event.preventDefault()" ondrop="event.preventDefault();loadHwFiles(event.dataTransfer.files)">
+   <b>숙제 파일(.json)을 여기로 끌어 놓거나</b><div style="margin:10px 0"><label class="btn pri" style="cursor:pointer">파일 선택 (여러 개 가능)<input type="file" multiple accept=".json,application/json,application/octet-stream,*/*" style="display:none" onchange="loadHwFiles(this.files);this.value=''"></label></div>
+   <div class="hint">드라이브 숙제제출 폴더의 파일을 내려받아 한꺼번에 올리면 됩니다. 파일은 이 브라우저 안에서만 읽고 어디에도 전송하지 않습니다.</div></div>
+   ${REV.length?`<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn" onclick="copyReview()">검토 결과 전체 복사</button><button class="btn" onclick="if(confirm('불러온 숙제 목록을 비웁니다. 남긴 평가·코멘트는 유지됩니다.')){REV=[];REVSEL=null;render()}">목록 비우기</button></div>`:''}</div>`;
+  if(!REV.length)return h+`<div class="card" style="margin-top:12px"><div class="empty"><span class="emptyic">!</span>아직 불러온 숙제가 없습니다.</div></div>`;
+  h+=`<div class="card" style="margin-top:12px;padding:0">${table('rev',[{k:'n',label:'이름',h:r=>esc(r.n)},...HW.map(([n,t])=>({k:'h'+n,label:`숙제 ${n}<br><small class="hint" style="font-weight:400">${t}</small>`,h:r=>{const L=latest(r.n,n);if(!L.length)return'<span class="hint">미제출</span>';const s=L[0];const[v,vt]=verdict(s.check);const f=fb[fbKey(s)]||{};
+    return`<button class="lk" onclick="REVSEL=${jsq(fbKey(s))};render()" style="text-align:left"><b class="${vcls[v]}">자동: ${vt}</b>${f.grade?` · 팀장: <b>${esc(f.grade)}</b>`:''}<br><small class="hint">${new Date(s.at).toLocaleString('ko-KR')}${L.length>1?` · ${L.length}회 제출`:''} · 코드 ${s.code}</small></button>`}}))],names.map((n,i)=>({id:'r'+i,n})))}</div>`;
+  const s=REV.find(x=>fbKey(x)===REVSEL);
+  if(s){const ch=s.check;const[v,vt]=verdict(ch);const f=fb[fbKey(s)]||{};const icon={ok:'<b class="good">✓</b>',warn:'<b style="color:var(--orange)">△</b>',bad:'<b class="bad">✕</b>',info:'<b class="hint">i</b>'};
+    h+=`<div class="card" style="margin-top:12px"><h3 style="justify-content:space-between;flex-wrap:wrap">${esc(s.name)} · 숙제 ${s.hw}. ${HW[s.hw-1][1]}<span style="display:flex;gap:6px"><button class="btn" onclick="openHwState(${jsq(fbKey(s))})">이 숙제 화면으로 열어보기</button><button class="btn" aria-label="닫기" onclick="REVSEL=null;render()">×</button></span></h3>
+     <div class="hint" style="margin-top:4px">시나리오 코드 ${s.code} · 유형 ${ch.type||'-'}${ch.blocks?` (뚜렷한 차이: ${ch.blocks.map(b=>BLOCK_NAME[b]).join(', ')})`:''} · 제출 ${new Date(s.at).toLocaleString('ko-KR')} · 파일 ${esc(s.file)}</div>
+     <div class="grid2"><div><div class="fl" style="margin-top:6px">판단 근거</div><div class="infob gray" style="color:var(--ink);white-space:pre-wrap">${esc(s.reason)}</div>
+       <div class="fl" style="margin-top:14px">자동 점검 <b class="${vcls[v]}">${vt}</b> <span class="hint" style="font-weight:400">참고용 — 최종 판단은 팀장님</span></div>${ch.items.map(i=>`<div class="alert">${icon[i.lv]} ${esc(i.t)}<small>${esc(i.why)}</small></div>`).join('')}
+       <div class="fl" style="margin-top:14px">팀장 평가</div><div style="display:flex;gap:6px;flex-wrap:wrap">${['통과','보완','재제출'].map(g=>`<button class="btn ${f.grade===g?'pri':''}" onclick="setFb(${jsq(fbKey(s))},'grade','${g}');render()">${g}</button>`).join('')}</div>
+       <textarea aria-label="코멘트" style="width:100%;min-height:90px;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:8px" placeholder="신입에게 전달할 코멘트" oninput="setFb(${jsq(fbKey(s))},'cm',this.value)">${esc(f.cm||'')}</textarea>
+       <button class="btn" style="margin-top:6px" onclick="copyFb(${jsq(fbKey(s))})">이 피드백 복사 (카톡·구글챗 붙여넣기용)</button></div>
+      <div><div class="fl" style="margin-top:6px">변경 내역 <span class="hint" style="font-weight:400">시나리오를 처음 불러온 상태와 비교</span></div>${changesHTML(ch.changes)}</div></div></div>`}
+  return h}
+function fbText(s){const ch=s.check,f=fbAll()[fbKey(s)]||{};return`[숙제 ${s.hw}. ${HW[s.hw-1][1]}] ${s.name}\n팀장 평가: ${f.grade||'-'}\n${f.cm?f.cm+'\n':''}자동 점검(참고): ${verdict(ch)[1]}\n${ch.items.map(i=>`${{ok:'✓',warn:'△',bad:'✕',info:'·'}[i.lv]} ${i.t}`).join('\n')}`}
+function copyTxt(t){const done=()=>toast('복사했습니다.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallback());else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('복사하지 못했습니다.')}ta.remove()}}
+function copyFb(k){const s=REV.find(x=>fbKey(x)===k);if(s)copyTxt(fbText(s))}
+function copyReview(){const names=[...new Set(REV.map(x=>x.name))].sort((a,b)=>a.localeCompare(b,'ko'));const fb=fbAll();
+  copyTxt(['이름\t'+HW.map(([n])=>'숙제'+n).join('\t'),...names.map(n=>n+'\t'+HW.map(([h])=>{const L=latest(n,h);if(!L.length)return'미제출';const s=L[0];const f=fb[fbKey(s)]||{};return(f.grade||'평가 전')+'(자동 '+verdict(s.check)[1]+')'}).join('\t'))].join('\n'))}
+function openHwState(k){const s=REV.find(x=>fbKey(x)===k);if(!s)return;if(!confirm(`${s.name}의 숙제 ${s.hw} 화면으로 바꿉니다. 지금 연습 데이터는 따로 보관했다가 ‘내 데이터로 돌아가기’로 되돌릴 수 있습니다.`))return;
+  if(!UI.view)lsSet('adsim-backup',JSON.stringify(S));UI.view={name:s.name,hw:s.hw,backup:UI.view?UI.view.backup:JSON.stringify(S)};S=JSON.parse(JSON.stringify(s.state));typeFilter=null;go({p:'camps'});toast(`${s.name} 숙제 ${s.hw} 화면입니다. 세팅을 바꿔도 제출 파일은 바뀌지 않습니다.`)}
+function closeHwView(){if(!UI.view)return;try{S=JSON.parse(UI.view.backup)}catch(e){S=freshState()}UI.view=null;save();go({p:'review'})}
+
+/* ===== 강사용 가이드 ===== */
+const GSEC=[['g-what','이 도구로 할 수 있는 것'],['g-prep','수업 전 준비'],['g-flow','수업 진행 순서'],['g-type','유형 A~D 고르는 법'],['g-screen','화면별 사용법'],['g-hw','숙제 운영'],['g-faq','자주 생기는 문제'],['g-limit','한계와 주의'],['g-update','업데이트 방법']];
+const gGo=(t,js)=>`<button class="btn soft" style="margin:2px 4px 2px 0" onclick="${js}">${t} ›</button>`;
+const gStep=(n,t,d)=>`<div style="display:grid;grid-template-columns:28px 1fr;gap:10px;margin:12px 0"><span style="width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">${n}</span><div><b>${t}</b><div style="color:var(--muted);font-size:12.5px;margin-top:2px">${d}</div></div></div>`;
+function gTable(head,rows){return`<div class="tbl-wrap" style="border:1px solid var(--line);margin:8px 0"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td style="white-space:normal;min-width:90px">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function pageGuide(){const sec=(id,t,body)=>`<section id="${id}" class="card" style="margin-bottom:12px;scroll-margin-top:70px"><h3 style="font-size:16px;margin-bottom:10px">${t}</h3><div style="line-height:1.75;font-size:13px">${body}</div></section>`;
+ return`<div class="ttl">강사용 가이드</div><div class="hint" style="margin:-8px 0 14px">연습 광고센터로 수업을 준비하고, 진행하고, 숙제를 검토하는 방법입니다.</div>
+ <div style="display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:start" class="gwrap">
+ <nav class="card" style="position:sticky;top:64px;padding:10px" aria-label="가이드 목차">${GSEC.map(([id,t],i)=>`<button class="nav" style="font-size:12.5px" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${t}</button>`).join('')}</nav>
+ <div>
+ ${sec('g-what','1. 이 도구로 할 수 있는 것',`<ul style="margin:0;padding-left:18px">
+  <li><b>광고시스템 구조 연습</b> — 계정 없이 캠페인 → 광고그룹 → 소재/키워드를 직접 만들고 수정합니다. (쇼핑검색·파워링크는 4단계 전체, ADVoost 쇼핑은 1단계까지)</li>
+  <li><b>가상 데이터로 강의</b> — 유형 A~D를 고르면 효율 차이가 숨어 있는 가상 계정이 만들어집니다. 5자리 코드로 신입 전원이 같은 데이터를 봅니다.</li>
+  <li><b>판단 연습</b> — 상세 데이터(요일·PC/모바일·매체·성별·연령대·검색어)를 보고 세팅을 바꾸는 연습을 합니다.</li>
+  <li><b>숙제 제출·검토</b> — 신입이 결과 파일을 내면, 검토 화면에서 변경 내역·판단 근거·자동 점검을 한눈에 봅니다.</li></ul>
+  <div class="infob gray" style="margin-top:10px">세팅을 바꿔도 성과 수치는 변하지 않습니다. “데이터를 보고 어떻게 세팅할지 판단하는 것”까지가 연습 범위입니다.</div>`)}
+ ${sec('g-prep','2. 수업 전 준비',gStep(1,'허브에 최신 파일 올리기','ad_simulator.html을 허브 저장소에 넣고(같은 이름이면 덮어쓰기) 깃허브 데스크톱으로 푸시합니다. 1~2분 뒤 허브 주소에서 열리는지 확인합니다.')+gStep(2,'신입 PC에서 미리 열어 보기','신입 브라우저에서 한 번 열어 두면 됩니다. 설치할 것은 없습니다. 연습 내용은 각자 브라우저에만 저장되므로 같은 PC·같은 브라우저를 쓰게 안내합니다.')+gStep(3,'오늘 쓸 시나리오 코드 미리 만들기','교육 시나리오 › 새 시나리오 만들기에서 유형을 골라 코드를 만들고, 강사용 해설을 열어 오늘 짚을 포인트를 미리 확인합니다.')+gGo('교육 시나리오로','go({p:\'scn\'})'))}
+ ${sec('g-flow','3. 수업 진행 순서 (권장 60~90분)',gStep(1,'코드 공유 (5분)','칠판·채팅에 5자리 코드를 적습니다. 신입은 교육 시나리오 › 코드 입력 › ‘코드로 불러오기’. 화면 위 노란 띠에 [교육 시나리오 코드]가 같으면 준비 완료입니다.')
+  +gStep(2,'계정 구조 둘러보기 (10분)','전체 캠페인 → 캠페인 → 광고그룹 순서로 들어가며 메뉴 이름과 위치를 익힙니다. 실제 광고시스템과 메뉴 구조가 같습니다.')
+  +gStep(3,'데이터 함께 보기 (15분)','광고그룹 화면 › 상세 데이터 ▾ 에서 요일·PC/모바일·매체·성별·연령대·검색어를 하나씩 눌러 보게 합니다. “어디에서 차이가 크게 나는가?”를 신입이 먼저 말하게 하세요. 정답을 바로 말하지 않는 것이 핵심입니다.')
+  +gStep(4,'토론 (10~15분)','근거가 된 숫자를 말하게 합니다. 광고수익률, 전환율, 비용을 함께 보게 하고, 클릭이 적은 항목은 “표본이 작아 판단 보류”라는 점도 짚습니다.')
+  +gStep(5,'세팅 실습 (20분)','숙제 1~3 중 하나를 수업 중에 같이 해 봅니다. 막히면 아래 ‘화면별 사용법’의 바로 가기를 활용하세요.')
+  +gStep(6,'숙제 안내 (5분)','남은 숙제를 같은 코드로 하게 하고, 교육 시나리오 화면 아래 ‘숙제 제출’로 파일을 내게 합니다.')
+  +gStep(7,'해설 (수업 마지막 또는 다음 시간)','교육 시나리오 › 강사용 해설 보기. 신입에게 화면을 공유 중이면 마지막에 여세요.'))}
+ ${sec('g-type','4. 유형 A~D 고르는 법',gTable(['유형','숨어 있는 차이','이런 수업에','핵심 메시지'],[
+  ['A','매체·기기, 성별·연령대, 검색어 차이 뚜렷 (요일은 비슷)','숙제 1~3을 모두 해 보는 첫 실습','차이가 큰 곳을 찾아 나누고 막는다'],
+  ['B','검색어만 뚜렷, 매체 차이는 작음','제외 키워드·A/B 그룹 집중','<b>차이가 없으면 나누지 않는 것도 정답</b>'],
+  ['C','평일·주말만 뚜렷','요일/시간대 타겟팅','검색어 차이는 표본 흔들림 — 판단 보류 연습'],
+  ['D','A·B·C 특징 중 2~3개 무작위','마무리 평가','무엇이 다른지부터 스스로 찾는다']])+`<div class="hint">권장 순서: A → B → C → D. 같은 유형도 코드마다 좋은 매체·성별·연령대·요일 방향이 바뀌므로 반복해도 정답을 외울 수 없습니다. 코드에는 유형이 드러나지 않습니다.</div>`)}
+ ${sec('g-screen','5. 화면별 사용법',gTable(['하고 싶은 것','위치','바로 가기'],[
+  ['캠페인·그룹 새로 만들기','왼쪽 위 광고 만들기 → 유형 선택 → 4단계',gGo('광고 만들기','openCreate()')],
+  ['효율 비교','광고그룹(또는 캠페인) › 상세 데이터 ▾',gGo('첫 광고그룹','(()=>{const c=S.camps.find(c=>c.groups.length);if(c)openGroup(c.id,c.groups[0].id)})()')],
+  ['매체·기기 바꾸기','광고그룹 정보 › ✎ 수정 › 고급옵션 › 매체 / PC·모바일 입찰가중치','—'],
+  ['성별·연령대','광고그룹 › 성별 탭 / 연령대 탭(노출 연령대 변경)','—'],
+  ['제외 키워드','광고그룹 › 제외 검색어 탭 › 제외 검색어 추가 (기간의 검색어 보며 +추가)','—'],
+  ['요일/시간','광고그룹 › 요일/시간대 탭 › 요일/시간대 타겟팅 변경','—'],
+  ['표에 보이는 지표 바꾸기','표 위 ‘열 맞춤 설정’','—'],
+  ['권한 초대 연습','왼쪽 광고 계정 관리 › 권한 관리',gGo('권한 관리','go({p:\'perm\',t:\'mem\',s:\'got\'})')]]))}
+ ${sec('g-hw','6. 숙제 운영',`<b>숙제 3가지</b><ol style="margin:4px 0 10px;padding-left:20px"><li>매체별로 나눠서 그룹 세팅</li><li>성별·연령대로 그룹 나눠서 세팅</li><li>제외 키워드로 A·B 키워드 그룹 나누기</li></ol>`
+  +gStep(1,'신입: 제출','교육 시나리오 › 숙제 제출에서 이름·숙제 번호·판단 근거(10자 이상)를 쓰고 ‘숙제 제출 파일 저장’. hw번호_코드_날짜.json 파일이 다운로드 폴더에 생기면 드라이브 숙제제출 › 본인 이름 폴더에 올립니다. 숙제마다 따로 냅니다.')
+  +gStep(2,'팀장: 모으기','드라이브에서 파일을 내려받아 ‘숙제 검토’ 화면에 한꺼번에 끌어 놓습니다. 파일은 브라우저 안에서만 읽고 어디에도 보내지 않습니다.')
+  +gStep(3,'팀장: 확인','이름 × 숙제 표에서 칸을 누르면 판단 근거, 변경 내역(처음 상태와 비교), 자동 점검이 나옵니다. ‘이 숙제 화면으로 열어보기’로 신입 세팅을 직접 둘러보고 ‘내 데이터로 돌아가기’로 복귀합니다.')
+  +gStep(4,'팀장: 평가·피드백','통과·보완·재제출을 고르고 코멘트를 적은 뒤 ‘이 피드백 복사’로 카톡·구글챗에 붙여 넣습니다. ‘검토 결과 전체 복사’는 표 형태라 엑셀·시트에 바로 붙습니다.')
+  +`<div class="fl" style="margin-top:10px">자동 점검이 보는 것</div>`+gTable(['숙제','차이가 뚜렷한 데이터','차이가 작은 데이터'],[
+   ['1. 매체','저효율 매체 차단, 같은 상품을 담은 매체·기기별 그룹 분리, PC/모바일 가중치 방향','나누거나 막지 않으면 통과, 나누면 ‘보완’'],
+   ['2. 성별·연령','효율 좋은 성별·연령대 집중, 저효율 20대 제외·감액, 타겟팅별 그룹 분리, 좋은 쪽을 끄면 ✕','나누지 않으면 통과'],
+   ['3. 제외 키워드','정보성·무관 검색어 70% 이상 제외, A·B 그룹 분리와 겹침 방지, 구매의도 검색어를 전부 막으면 ✕','나누지 않으면 통과']])
+  +`<div class="infob gray">자동 점검은 참고용입니다. 같은 상품·키워드를 절반 이상 담은 그룹끼리 설정이 다를 때만 ‘분리’로 인정합니다. 근거가 타당하면 자동 결과와 다르게 평가하셔도 됩니다.</div>`
+  +gGo('숙제 검토로','go({p:\'review\'})'))}
+ ${sec('g-faq','7. 자주 생기는 문제',gTable(['상황','원인과 해결'],[
+  ['신입 화면 데이터가 나와 다르다','코드를 다시 확인합니다. 화면 위 노란 띠의 코드가 같아야 합니다. 다르면 교육 시나리오 › 코드로 불러오기.'],
+  ['연습한 내용이 사라졌다','브라우저 기록 삭제·시크릿 창·다른 PC에서는 사라집니다. 같은 PC·같은 브라우저를 쓰게 하세요.'],
+  ['처음부터 다시 하고 싶다','교육 시나리오 › ‘이 코드 처음 상태로 다시 불러오기’.'],
+  ['숙제 파일이 저장되지 않는다','허브 주소에서 열었는지 확인합니다. 클로드 미리보기 페이지에서는 다운로드가 막혀 있습니다.'],
+  ['검토 화면에서 파일을 못 읽는다','연습 광고센터에서 저장한 .json 파일만 읽습니다. 파일명이 바뀌어도 내용이 맞으면 읽힙니다.'],
+  ['평가·코멘트가 안 보인다','평가는 그 브라우저에만 저장됩니다. 검토는 같은 PC에서 하세요.'],
+  ['세팅을 바꿨는데 성과가 그대로다','정상입니다. 성과 수치는 고정된 가상 데이터입니다.']]))}
+ ${sec('g-limit','8. 한계와 주의',`<ul style="margin:0;padding-left:18px">
+  <li><b>신입도 강사용 해설·숙제 검토 화면을 열 수 있습니다.</b> 해설은 열기 전 확인창이 뜨지만 막지는 않습니다. 숙제 전에는 해설 위치를 안내하지 마세요.</li>
+  <li>화면에 <span class="est">추정</span> 표시가 있는 부분(수정 팝업, 파워링크 그룹 상세, 완료 화면, 입찰 가중치 범위 등)은 캡처 없이 만든 화면입니다. 실제와 다를 수 있다고 미리 말해 주세요.</li>
+  <li>입찰가 50~100,000원(파워링크 70원부터), 가중치 10~500% 같은 수치 기준은 교육용이라 공식 도움말과 대조가 필요합니다.</li>
+  <li>지역 탭, 반응형 소재, ADVoost 쇼핑 2단계 이후, 보고서·도구 메뉴는 아직 없습니다.</li></ul>`)}
+ ${sec('g-update','9. 업데이트 방법',gStep(1,'실제 광고시스템 화면 캡처','고칠 화면을 캡처합니다(광고주명·금액은 가려도, 가리지 않아도 됩니다. 결과물에는 가상 데이터만 들어갑니다). 한 번에 10장 안팎이 좋습니다.')
+  +gStep(2,'클로드에게 요청','캡처와 함께 현재 ad_simulator.html 파일을 주고 “캡처대로 고쳐 줘”라고 요청합니다.')
+  +gStep(3,'허브에 덮어쓰기','받은 파일을 같은 이름으로 덮어쓰고 푸시합니다. 신입이 쓰던 연습 데이터는 그대로 남습니다. 단, 가상 데이터 만드는 규칙이 바뀐 업데이트라면 같은 코드라도 데이터가 달라질 수 있으니, 진행 중인 숙제가 끝난 뒤 올리세요.'))}
+ </div></div>`}
+
+/* ===== 화면 상태 ===== */
+let V={p:'dash'},UI={mode:'search',menu:{ad:true,acct:false},banner:true,det:null,ans:false};
+const F={},SORT={},SEL={};let typeFilter=null;
+const metricPick={dash:['imp','clk','tconv'],camps:['imp','cpc'],detail:['imp','clk']};
+function go(v){V=v;Object.keys(SEL).forEach(k=>delete SEL[k]);render();window.scrollTo&&window.scrollTo(0,0);document.querySelector('.side').classList.remove('open')}
+const findC=id=>S.camps.find(c=>c.id===id);
+const findG=(c,id)=>c&&c.groups.find(g=>g.id===id);
+const cg=()=>{const c=findC(V.c);return[c,findG(c,V.g)]};
+function cStatus(c){if(c.label)return c.label;return c.on?'운영가능':'중지'}
+function gStatus(c,g){if(!c.on)return'중지: 캠페인 OFF';if(!g.on)return'중지: 광고그룹 OFF';return'운영 가능'}
+function iStatus(c,g,on,w){if(!c.on)return'중지: 캠페인 OFF';if(!g.on)return'중지: 광고그룹 OFF';if(!on)return`중지: ${w} OFF`;return'운영 가능'}
+const budgetTxt=o=>o.budgetMode==='amt'&&o.budget?fmt(o.budget)+'원':'사용 안 함';
+const mediaTxt=g=>g.media.mode==='all'?'모든 매체':'일부 매체';
+
+/* ===== 차트 ===== */
+const COLORS=['var(--red)','var(--orange)','var(--pri)'];
+function chart(series,{norm=false}={}){
+  const W=1000,H=230,L=norm?30:60,Rr=norm?30:60,T=12,B=36,iw=W-L-Rr,ih=H-T-B;const x=i=>L+iw*i/(DATES.length-1);let g='';
+  for(let i=0;i<=5;i++){const y=T+ih*i/5;g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 3"/>`}
+  DATES.forEach((d,i)=>{g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T+ih}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--muted)">${d}</text>`});
+  series.forEach((s,si)=>{const mx=Math.max(...s.v,1)*1.05;const y=v=>T+ih-(v/mx)*ih;
+    if(!norm&&si<2)for(let i=0;i<=5;i++){const val=mx*(5-i)/5;g+=`<text x="${si?W-Rr+8:L-8}" y="${T+ih*i/5+4}" text-anchor="${si?'start':'end'}" font-size="11" fill="var(--muted)">${fmt(val)}</text>`}
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+    s.v.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"><title>${DATES[i]} ${s.n}: ${fmt(v)}</title></circle>`)});
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 추이 차트">${g}</svg>`}
+function mSelect(scope,i){const cur=metricPick[scope][i];return`<select aria-label="지표 선택" onchange="metricPick['${scope}'][${i}]=this.value;render()">${MET.filter(m=>m.g!=='play').map(m=>`<option value="${m.k}" ${m.k===cur?'selected':''}>${m.label.replace('(%)','')}</option>`).join('')}</select>`}
+function seriesOf(daily,scope,cols=COLORS){return metricPick[scope].map((k,i)=>({n:MK(k).label,c:cols[i],v:daily.map(m=>mv(m,k))}))}
+
+/* ===== 테이블 ===== */
+function tg(on,fn,label){return`<button class="tg ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${esc(label||'ON/OFF')}" onclick="${fn}"></button>`}
+function table(id,cols,rows,{check=false,pre=[],post=[],empty='데이터가 없습니다.',filterBy}={}){
+  const q=(F[id]||'').trim();if(q&&filterBy)rows=rows.filter(r=>filterBy(r).includes(q));
+  const st=SORT[id];if(st){const c=cols.find(c=>c.k===st.k);if(c&&c.v)rows=[...rows].sort((a,b)=>{const x=c.v(a),y=c.v(b);return(x>y?1:x<y?-1:0)*st.d})}
+  const sel=SEL[id]||(SEL[id]=new Set());const all=rows.length&&rows.filter(r=>!r.lock).every(r=>sel.has(r.id));
+  let h=`<div class="tbl-wrap"><table><thead><tr>${check?`<th style="width:36px"><input type="checkbox" aria-label="전체 선택" ${all?'checked':''} onchange="selAll('${id}',this.checked,[${rows.filter(r=>!r.lock).map(r=>`'${r.id}'`).join(',')}])"></th>`:''}`;
+  cols.forEach(c=>{const s=st&&st.k===c.k?(st.d>0?'▲':'▼'):'↕';h+=`<th class="${c.r?'r':''} ${c.v?'s':''}" ${c.v?`onclick="sortBy('${id}','${c.k}')"`:''}>${c.label}${c.v?`<span class="ar">${s}</span>`:''}</th>`});
+  h+='</tr></thead><tbody>';const sumRow=p=>`<tr class="sum">${check?'<td></td>':''}${cols.map(c=>`<td class="${c.r?'r':''}">${p[c.k]??''}</td>`).join('')}</tr>`;
+  pre.forEach(p=>h+=sumRow(p));
+  if(!rows.length)h+=`<tr><td colspan="${cols.length+(check?1:0)}" class="empty"><span class="emptyic">!</span>${empty}</td></tr>`;
+  rows.forEach(r=>{h+=`<tr>${check?`<td><input type="checkbox" aria-label="행 선택" ${sel.has(r.id)?'checked':''} ${r.lock?'disabled':''} onchange="selOne('${id}','${r.id}',this.checked)"></td>`:''}${cols.map(c=>`<td class="${c.r?'r':''}">${c.h(r)}</td>`).join('')}</tr>`});
+  post.forEach(p=>h+=sumRow(p));
+  return h+'</tbody></table></div>'}
+function sortBy(id,k){const s=SORT[id];SORT[id]=s&&s.k===k?{k,d:-s.d}:{k,d:-1};render()}
+function selAll(id,v,ids){const s=SEL[id]||(SEL[id]=new Set());ids.forEach(i=>v?s.add(i):s.delete(i));render()}
+function selOne(id,rid,v){const s=SEL[id]||(SEL[id]=new Set());v?s.add(rid):s.delete(rid);render()}
+const nsel=id=>(SEL[id]||new Set()).size;const sset=id=>SEL[id]||(SEL[id]=new Set());
+function filterInput(id){return`<input class="filter" aria-label="필터" placeholder="⛛  필터를 입력해 주세요" value="${esc(F[id]||'')}" onchange="F['${id}']=this.value;render()">`}
+const mcols=()=>COLS.map(k=>({k,label:MK(k).label+' <span class="inf">i</span>',r:1,v:r=>mv(r.m,k),h:r=>mh(r.m,k)}));
+function sumOf(rows,first){const t=rows.reduce((a,r)=>add(a,r.m),Z());const o={...first};COLS.forEach(k=>o[k]=mh(t,k));return o}
+function colMenu(){
+  const gs=MGROUPS.map(([g,t])=>{const ks=MET.filter(m=>m.g===g).map(m=>m.k);const n=ks.filter(k=>COLS.includes(k)).length;return`<label><input type="checkbox" ${n===ks.length?'checked':''} ${n&&n<ks.length?'data-ind="1"':''} onchange="toggleColGroup('${g}',this.checked)"> ${t}</label>`}).join('');
+  return`<details class="dd"><summary class="colsum"><b>열 맞춤 설정</b><span>${esc(MK(COLS[0])?.label||'')} 외 ${COLS.length-1}개 ▾</span></summary><div class="menu" style="min-width:200px">${gs}<div class="hr"></div><button onclick="COLS=[...DEFCOLS];saveCols();render()">기본 설정</button><div class="hr"></div><button class="btn" style="text-align:center;width:100%" onclick="openColModal()">⚙ 열 맞춤 설정</button></div></details>`}
+function toggleColGroup(g,v){const ks=MET.filter(m=>m.g===g).map(m=>m.k);if(v)ks.forEach(k=>{if(!COLS.includes(k))COLS.push(k)});else COLS=COLS.filter(k=>!ks.includes(k));if(!COLS.length)COLS=['imp'];render()}
+function saveCols(){try{localStorage.setItem('adsim-cols',JSON.stringify(COLS))}catch(e){}}
+function commonTools(){return`<button class="btn" onclick="NA()">⤓ 다운로드</button>${colMenu()}${detMenu()}`}
+function bulkMenu(id,label,items){return`<details class="dd ${nsel(id)?'':'off'}"><summary class="btn">${label} ▾</summary><div class="menu">${items.map(([t,fn])=>`<button onclick="${fn};this.closest('details').open=false">${t}</button>`).join('')}</div></details>`}
+const dateBar=()=>`<div class="datebar"><div class="datebox"><span>${RANGE[0]}</span><span>→</span><span>${RANGE[1]}</span><span aria-hidden="true">▦</span></div><button class="navbtn" onclick="NA()" aria-label="이전 기간">‹</button><button class="navbtn" disabled aria-label="다음 기간">›</button></div>`;
+
+/* ===== 사이드 ===== */
+const SEARCH_MENU=[['즐겨찾기',null],['파워링크','파워링크'],['쇼핑검색','쇼핑검색'],['플레이스','플레이스'],['브랜드검색/신제품검색','브랜드검색/신제품검색'],['파워컨텐츠','파워컨텐츠']];
+const DISP_MENU=['웹사이트 전환','앱 전환','인지도 및 트래픽','동영상 조회','쇼핑 고객 확장','ADVoost 쇼핑','카탈로그 판매','참여 유도'];
+const ACCT_MENU=[['결제 관리',null],['권한 관리','perm'],['알림 관리',null],['변경 이력',null],['요청 처리 내역',null],['광고 계정 정보',null]];
+function side(){
+  let h=`<button class="mk" onclick="openCreate()">광고 만들기</button><button class="mk2" onclick="NA()">✦ 나에게 맞는 광고</button><div style="height:10px"></div>
+  <button class="nav ${V.p==='dash'?'act':''}" onclick="go({p:'dash'})"><span class="ic">▦</span>대시보드</button>
+  <button class="nav ${V.p==='camps'&&!typeFilter?'act':''}" onclick="typeFilter=null;go({p:'camps'})"><span class="ic">◉</span>전체 캠페인</button><button class="nav ${V.p==='scn'?'act':''}" onclick="go({p:'scn'})"><span class="ic">★</span>교육 시나리오</button><button class="nav ${V.p==='review'?'act':''}" onclick="go({p:'review'})"><span class="ic">✓</span>숙제 검토</button><button class="nav ${V.p==='guide'?'act':''}" onclick="go({p:'guide'})"><span class="ic">?</span>강사용 가이드</button><div class="hr"></div>
+  <div class="seg"><button class="${UI.mode==='search'?'act':''}" onclick="UI.mode='search';render()">검색 광고</button><button class="${UI.mode==='display'?'act':''}" onclick="UI.mode='display';render()">디스플레이 광고</button></div>
+  <button class="nav" onclick="UI.menu.ad=!UI.menu.ad;render()"><span class="ic">▣</span>광고 관리<span class="chev">${UI.menu.ad?'︿':'﹀'}</span></button>`;
+  if(UI.menu.ad){if(UI.mode==='search')SEARCH_MENU.forEach(([t,f])=>{const act=(V.p==='camps'&&typeFilter===f&&f)||((V.p==='camp'||V.p==='group')&&f&&findC(V.c)?.type===f);h+=`<button class="nav subn ${act?'act':''}" onclick="${f?`typeFilter='${f}';go({p:'camps'})`:'NA()'}">${t}</button>`});
+    else DISP_MENU.forEach(t=>h+=`<button class="nav subn ${V.p==='camps'&&typeFilter===t?'act':''}" onclick="typeFilter='${t}';go({p:'camps'})">${t}</button>`)}
+  [['보고서','▤'],['도구','⚒'],['구성요소 관리','❖']].forEach(([t,i])=>h+=`<button class="nav" onclick="SOON('${t}')"><span class="ic">${i}</span>${t}<span class="chev">﹀</span></button>`);
+  h+=`<div class="hr"></div><button class="nav" onclick="UI.menu.acct=!UI.menu.acct;render()"><span class="ic">⚙</span>광고 계정 관리<span class="chev">${UI.menu.acct?'︿':'﹀'}</span></button>`;
+  if(UI.menu.acct)ACCT_MENU.forEach(([t,p])=>h+=`<button class="nav subn ${p&&V.p===p?'act':''}" onclick="${p?`go({p:'${p}',t:'mem',s:'got'})`:`SOON('${t}')`}">${t}</button>`);
+  return h+`<div class="sidefoot"><span>고객센터</span><span>상품안내</span></div>`}
+
+/* ===== 대시보드 ===== */
+function pageDash(){
+  const daily=S.camps.map(cDaily).reduce((a,d)=>a.map((x,i)=>add(x,d[i])),DATES.map(Z));const tot=daily.reduce((a,m)=>add(a,m),Z());
+  const sc=S.camps.filter(c=>c.kind==='검색광고').map(c=>({c,m:cm(c)})).filter(x=>x.m.cost>0).sort((a,b)=>b.m.cost-a.m.cost).slice(0,5);const avg=sc.reduce((a,x)=>a+x.m.cost,0)/(sc.length||1);
+  const alerts=[];S.camps.forEach(c=>c.groups.forEach(g=>{const m=gm(g);if(m.cost>50000&&m.conv===0)alerts.push(`<div class="alert"><button class="lk" onclick="openGroup('${c.id}','${g.id}')">${esc(g.name)}</button><small>7일 비용 ${fmt(m.cost)}원, 구매완료 전환 0건</small></div>`);
+    (g.kind==='pl'?g.kws:g.ads).forEach(a=>{if(a.m.cost>30000&&a.m.sales<a.m.cost)alerts.push(`<div class="alert">${esc(a.kw||P(a.pid).name)}<small>${esc(g.name)} · 구매완료 광고수익률 ${pct(a.m.sales,a.m.cost,0)}%</small></div>`)})}));
+  return dateBar()+`<div class="dash"><div>
+    <div class="card"><h3>광고 성과지표 <span class="inf">i</span><button class="btn soft" style="margin-left:auto" onclick="NA()">다운로드</button></h3>
+      <div class="metrics">${[0,1,2].map(i=>`<div class="metric"><div style="display:flex;align-items:center;gap:6px"><span class="cdot" style="background:${COLORS[i]}"></span>${mSelect('dash',i)}</div><div class="v" style="color:${COLORS[i]}">${mh(tot,metricPick.dash[i])}</div></div>`).join('')}</div>${chart(seriesOf(daily,'dash'),{norm:true})}</div>
+    <div class="grid2">
+      <div class="card"><h3>광고비 집중 캠페인 <span class="inf">i</span><button class="btn soft" style="margin-left:auto" onclick="typeFilter=null;go({p:'camps'})">전체 캠페인 보기</button></h3><div style="margin-top:10px">
+        ${table('dashc',[{k:'n',label:'캠페인 이름',h:r=>`<button class="lk" onclick="openCamp('${r.c.id}')">${esc(r.c.name)}</button>`},{k:'cost',label:'총비용',r:1,h:r=>fmt(r.m.cost)},{k:'avg',label:'평균 대비 지출',r:1,h:r=>{const d=(r.m.cost/avg-1)*100;return`<span class="${d>0?'good':'bad'}">${d>0?'+':''}${d.toFixed(0)}%</span>`}},{k:'cvr',label:'전환율',r:1,h:r=>pct(r.m.conv,r.m.clk,1)+'%'}],sc.map(x=>({...x,id:x.c.id})))}</div></div>
+      <div class="card"><h3>비즈머니<button class="btn soft" style="margin-left:auto" onclick="NA()">충전하기</button></h3>
+        <div class="row2" style="margin-top:8px"><span>유상 비즈머니</span><b style="font-weight:500">${fmt(S.bm)}원</b></div><div class="row2"><span>무상 비즈머니</span><span>0원</span></div><div class="row2"><span>사용 가능한 쿠폰</span><span>0개</span></div>
+        <div class="hr"></div><b style="font-weight:500">전일 대비 비즈머니 소진율 <span class="inf">i</span></b><div class="hint">오늘 소진 금액 ${fmt(S.bm*.29)}원 · 어제 소진 내역이 없습니다.</div><div class="bar"></div>
+        <div class="row2" style="margin-top:6px"><b style="font-weight:500">자동충전</b>${tg(false,'NA()','자동충전')}</div></div>
+      <div class="card"><h3>성과 이상 감지 <span class="inf">i</span></h3><div style="margin-top:6px">${alerts.slice(0,6).join('')||'<div class="empty">감지된 이상이 없습니다.</div>'}</div></div>
+      <div class="card"><h3>공지사항<span class="hint" style="margin-left:auto;font-weight:400">교육용 예시</span></h3><div style="margin-top:6px">
+        <div class="alert">[필독] 연습 광고센터 이용 안내<small>모든 데이터는 가상이며 실제 광고에 반영되지 않습니다.</small></div>
+        <div class="alert">[연습] 광고 만들기 4단계<small>왼쪽 위 ‘광고 만들기’에서 캠페인 → 광고그룹 → 소재 순서로 직접 만들어 보세요.</small></div>
+        <div class="alert">[연습] 제외 검색어 판단<small>쇼핑검색 광고그룹 › 제외 검색어 › 제외 검색어 추가에서 기간의 검색어를 확인하세요.</small></div></div></div>
+    </div></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card"><b>신입 연습 가이드</b><div class="hint" style="margin:6px 0 10px">처음이라면 광고 만들기부터 해 보세요. 만든 캠페인은 전체 캠페인에 바로 나타납니다.</div><button class="btn pri" style="width:100%" onclick="openCreate()">광고 만들기 연습</button><button class="btn" style="width:100%;margin-top:6px" onclick="go({p:'scn'})">★ 교육 시나리오 불러오기</button></div>
+      <div class="card"><h3>알림 <span class="inf">i</span></h3><div class="alert">예산 소진 주의<small>[시즌]_명절선물세트 캠페인 비용이 평균 대비 크게 늘었습니다.</small></div></div>
+    </div></div>`}
+
+/* ===== 전체 캠페인 ===== */
+function openCamp(id){const c=findC(id);if(c.noDrill){SOON(c.drillMsg||`${c.type} 캠페인 상세`);return}go({p:'camp',c:id,t:'grp'})}
+function openGroup(cid,gid){const g=findG(findC(cid),gid);go({p:'group',c:cid,g:gid,t:g.kind==='pl'?'kw':'ad'})}
+function togCamp(id){const c=findC(id);c.on=!c.on;if(c.label&&c.on)c.label='운영가능 (학습제한)';save();render()}
+function budgetHint(){let best=null;S.camps.forEach(c=>{if(c.budgetMode!=='amt'||!c.budget||!c.on)return;const d=cm(c).cost/7/c.budget;if(!best||d>best.d)best={c,d}});return best&&best.d>.85?best:null}
+function pageCamps(){
+  const list=S.camps.filter(c=>!typeFilter||c.type===typeFilter);
+  const daily=list.map(cDaily).reduce((a,d)=>a.map((x,i)=>add(x,d[i])),DATES.map(Z));
+  const rows=list.map(c=>({id:c.id,c,m:cm(c)}));
+  const cols=[{k:'on',label:'ON/OFF',h:r=>tg(r.c.on,`togCamp('${r.id}')`,r.c.name)},{k:'kind',label:'광고 구분 <span class="inf">i</span>',h:r=>r.c.kind},{k:'st',label:'상태 <span class="inf">i</span>',h:r=>`<span class="${r.c.on?'':'st-off'}">${cStatus(r.c)}</span>`},
+    {k:'name',label:'캠페인 이름',v:r=>r.c.name,h:r=>`<button class="lk" onclick="openCamp('${r.id}')">${esc(r.c.name)}</button><br><small class="hint">${r.c.code}</small>`},{k:'type',label:'캠페인 분류 <span class="inf">i</span>',h:r=>r.c.type},...mcols()];
+  const bh=budgetHint();
+  return`<div class="ttl">${typeFilter?esc(typeFilter):'전체 캠페인'}</div>
+  ${bh?`<div class="banner" style="margin:0 0 4px"><div><b>✦ 예산 추천 <span class="inf">i</span></b><div class="bsub">캠페인 ${esc(bh.c.name)}에서 설정된 하루예산 대비 예산 소진율이 높은 편으로 나타났어요. 하루예산을 10%~15% 증액시켜 추가 노출 및 매출 기회를 확보해보세요.</div></div><div class="br"><button class="btn soft" onclick="modalCamp('${bh.c.id}')">하루예산 수정</button></div></div>`:''}
+  ${dateBar()}
+  <div class="card"><h3 style="justify-content:space-between">성과지표<span class="mselect">${[0,1].map(i=>`<label><span class="cdot" style="background:${COLORS[i]}"></span>${mSelect('camps',i)}</label>`).join('')}</span></h3><div class="hint">${MK(metricPick.camps[0]).label}, ${MK(metricPick.camps[1]).label} 기준 7일간 추이</div>${chart(seriesOf(daily,'camps'))}</div>
+  <div class="card" style="margin-top:12px"><div class="toolbar"><button class="btn pri" onclick="openCreate()">+ 새 캠페인</button><button class="btn" onclick="NA()">상세 데이터</button>${bulkMenu('camps','선택한 캠페인 관리',[['ON','bulkCamp(true)'],['OFF','bulkCamp(false)']])}<button class="btn" onclick="NA()">⤓ 다운로드</button>${colMenu()}${filterInput('camps')}</div>
+  ${table('camps',cols,rows,{check:true,filterBy:r=>r.c.name,post:[sumOf(rows,{name:`캠페인 ${rows.length}개 결과`,type:'전체'})],empty:'캠페인이 없습니다. 새 캠페인을 만들어 보세요.'})}</div>`}
+function bulkCamp(v){sset('camps').forEach(id=>{const c=findC(id);c.on=v});save();render()}
+
+/* ===== 캠페인 상세 ===== */
+function crumb(c,g){let h=`<div class="crumb"><button onclick="typeFilter='${c.type}';go({p:'camps'})">${c.type} ▾</button><span class="sep">›</span><button class="${g?'':'cur'}" onclick="go({p:'camp',c:'${c.id}',t:'grp'})">${esc(c.name)} ▾</button>`;if(g)h+=`<span class="sep">›</span><button class="cur">${esc(g.name)} ▾</button>`;return h+'</div>'}
+function detailChart(title,daily){return`<div class="card"><h3 style="justify-content:space-between;flex-wrap:wrap">${title}<span class="mselect">${[0,1].map(i=>`<label><span class="cdot" style="background:${i?'var(--green)':'var(--pri)'}"></span>${mSelect('detail',i)}</label>`).join('')}</span></h3>${chart(seriesOf(daily,'detail',['var(--pri)','var(--green)']))}</div>`}
+function pageCamp(){
+  const c=findC(V.c);if(!c){go({p:'camps'});return''}
+  const info=`<div class="card info"><h3>캠페인 정보<span style="display:flex;gap:6px;align-items:center">${tg(c.on,`togCamp('${c.id}')`,'캠페인 ON/OFF')}<button class="btn soft" onclick="modalCamp('${c.id}')">✎ 수정</button></span></h3><dl>
+    <dt>상태</dt><dd>${cStatus(c)}</dd><dt>캠페인 유형</dt><dd>${c.type}</dd><dt>기간</dt><dd><button class="lk" onclick="modalCamp('${c.id}')">${c.periodMode==='range'?`${esc(c.start)} ~ ${esc(c.end)}`:'계속노출'}</button></dd>
+    <dt>하루 예산</dt><dd><button class="lk" onclick="modalCamp('${c.id}')">${budgetTxt(c)}</button></dd><dt>예산배분</dt><dd>${c.even?'균등배분':'일반노출'}</dd></dl></div>`;
+  let body='';
+  if(V.t==='grp'){
+    const rows=c.groups.map(g=>({id:g.id,g,m:gm(g)}));
+    const cols=[{k:'on',label:'ON/OFF <span class="inf">i</span>',h:r=>tg(r.g.on,`togGroup('${c.id}','${r.id}')`,r.g.name)},{k:'name',label:'광고그룹 이름 <span class="inf">i</span>',v:r=>r.g.name,h:r=>`<button class="lk" onclick="openGroup('${c.id}','${r.id}')">${esc(r.g.name)}</button>`},
+      {k:'st',label:'상태 <span class="inf">i</span>',h:r=>`<span class="${gStatus(c,r.g)==='운영 가능'?'':'st-off'}">${gStatus(c,r.g)}</span>`},{k:'bid',label:'기본 입찰가 <span class="inf">i</span>',r:1,v:r=>r.g.bid,h:r=>r.g.bidMode==='auto'?'자동입찰':`<button class="lk u" onclick="modalBid('${c.id}','${r.id}')">${fmt(r.g.bid)}</button> 원`},
+      {k:'ch',label:'채널 정보 <span class="inf">i</span>',h:r=>r.g.kind==='pl'?esc(r.g.url.replace(/^https?:\/\//,'')):'하늘농원<br><small class="hint">(smartstore.example.com/haneul)</small>'},...mcols()];
+    body=`<div class="toolbar"><button class="btn pri" onclick="startCreate('${c.type}','${c.id}')">+ 새 광고그룹</button>${bulkMenu('grps','선택한 광고그룹 관리',[['ON',`bulkGroup('${c.id}',true)`],['OFF',`bulkGroup('${c.id}',false)`],['기본 입찰가 변경',`modalBid('${c.id}',null)`],['삭제',`delGroups('${c.id}')`]])}<button class="btn" onclick="NA()">⤓ 다운로드</button>${colMenu()}${detMenu()}${filterInput('grps')}</div>${table('grps',cols,rows,{check:true,filterBy:r=>r.g.name,pre:[sumOf(rows,{name:`광고그룹 ${rows.length}개 결과`})],empty:'광고그룹이 없습니다.'})}`;
+  }else{
+    const rows=[];c.groups.forEach(g=>g.exts.forEach(e=>rows.push({id:e.id,e,g,m:e.m})));
+    body=`<div class="hint" style="margin-bottom:8px">캠페인에 속한 모든 광고그룹의 확장 소재입니다. 등록·수정은 광고그룹 화면에서 합니다.</div>`+table('cext',[{k:'g',label:'광고그룹',h:r=>esc(r.g.name)},{k:'t',label:'확장소재',h:r=>`[문구 1] ${esc(r.e.t1)}<br>[문구 2] ${esc(r.e.t2)}`},{k:'st',label:'상태',h:r=>r.e.on?'운영가능':'중지: 확장소재 OFF'},...mcols()],rows);
+  }
+  return crumb(c)+dateBar()+`<div class="detail">${detailChart('캠페인 : '+esc(c.name),cDaily(c))}${info}</div>
+    <div class="tabs"><button class="${V.t==='grp'?'act':''}" onclick="V.t='grp';render()">광고그룹</button><button class="${V.t==='ext'?'act':''}" onclick="V.t='ext';render()">확장 소재</button></div><div class="card">${V.t==='grp'?detPanel(c.groups):''}${body}</div>`}
+function togGroup(cid,gid){const g=findG(findC(cid),gid);g.on=!g.on;save();render()}
+function bulkGroup(cid,v){const c=findC(cid);sset('grps').forEach(id=>findG(c,id).on=v);save();render()}
+function delGroups(cid){const c=findC(cid);if(!confirm(`선택한 광고그룹 ${sset('grps').size}개를 삭제합니다.`))return;c.groups=c.groups.filter(g=>!sset('grps').has(g.id));sset('grps').clear();save();render()}
+
+/* ===== 광고그룹 상세 ===== */
+const TABS_SHOP=[['ad','소재'],['ext','확장 소재'],['neg','제외 검색어'],['age','연령대',1],['time','요일/시간대',1],['gen','성별',1],['reg','지역',1]];
+const TABS_PL=[['kw','키워드'],['tad','소재'],['ext','확장 소재'],['neg','제외 키워드'],['age','연령대',1],['time','요일/시간대',1],['gen','성별',1],['reg','지역',1]];
+function pageGroup(){
+  const[c,g]=cg();if(!g){go({p:'camps'});return''}
+  const pl=g.kind==='pl';
+  const info=`<div class="card info"><h3>광고그룹 정보<span style="display:flex;gap:6px;align-items:center">${tg(g.on,`togGroup('${c.id}','${g.id}')`,'광고그룹 ON/OFF')}<button class="btn soft" onclick="modalGroup('${c.id}','${g.id}')">✎ 수정</button></span></h3><dl>
+    <dt>상태</dt><dd>${gStatus(c,g)}</dd><dt>${pl?'연결 URL':'채널 정보'}</dt><dd>${pl?esc(g.url):'하늘농원 (smartstore.example.com/haneul)'}</dd>
+    <dt>기본 입찰가</dt><dd><button class="lk" onclick="modalGroup('${c.id}','${g.id}')">${g.bidMode==='auto'?'자동입찰':fmt(g.bid)+'원'}</button></dd>
+    <dt>하루예산</dt><dd><button class="lk" onclick="modalGroup('${c.id}','${g.id}')">${budgetTxt(g)}</button></dd>
+    <dt>매체</dt><dd><button class="lk" onclick="modalGroup('${c.id}','${g.id}')">${mediaTxt(g)}</button></dd>${pl?`<dt>확장 검색</dt><dd>${g.ext.mode==='expand'?'확장 검색':'일치 검색'}</dd>`:`<dt>그룹 유형</dt><dd>쇼핑몰 상품형</dd>`}</dl></div>`;
+  const T=pl?TABS_PL:TABS_SHOP;if(!T.some(t=>t[0]===V.t))V.t=T[0][0];
+  const tabs=`<div class="tabs">${T.map(([k,t,x])=>`<button class="${V.t===k?'act':''}" onclick="V.t='${k}';render()">${t}${x?'<span class="x" aria-hidden="true">×</span>':''}</button>`).join('')}</div>`;
+  const adv=S.camps.find(x=>x.type==='ADVoost 쇼핑');
+  const banner=!pl&&UI.banner&&adv?`<div class="banner"><div><b>✔ 운영 중인 ADVoost 쇼핑 캠페인도 확인해보세요!</b><div class="bsub">쇼핑검색과 함께 등록된 ADVoost 쇼핑 캠페인은 디스플레이 광고 메뉴에서 확인 및 설정 변경이 가능합니다.</div></div><div class="br"><span>오늘 광고비 <b>${fmt(Math.round(S.bm*.1))}원</b></span><span>구매완료 전환매출액 <b>${fmt(Math.round(S.bm*.7))}원</b></span><button class="btn pri" style="background:var(--violet);border-color:var(--violet)" onclick="UI.mode='display';typeFilter='ADVoost 쇼핑';go({p:'camps'})">ADVoost 쇼핑 바로가기 ›</button><button class="bx" aria-label="배너 닫기" onclick="UI.banner=false;render()">×</button></div></div>`:'';
+  const fn={ad:tabAd,kw:tabKw,tad:tabTad,ext:tabExt,neg:tabNeg,age:tabAge,time:tabTime,gen:tabGen,reg:()=>`<div class="empty"><span class="emptyic">!</span>지역 화면은 캡처를 받으면 실제 구성에 맞춰 추가합니다.</div>`}[V.t];
+  return crumb(c,g)+dateBar()+`<div class="detail">${detailChart('광고그룹 : '+esc(g.name),gDaily(g))}${info}</div>${banner}${tabs}<div class="card">${detPanel([g])}${fn(c,g)}</div>`}
+/* 쇼핑 소재 */
+function tabAd(c,g){
+  const rows=g.ads.map(a=>({id:a.id,a,m:a.m}));
+  const cols=[{k:'on',label:'ON/OFF <span class="inf">i</span>',h:r=>tg(r.a.on,`togItem('ads','${r.id}')`,P(r.a.pid).name)},
+    {k:'p',label:'소재 <span class="inf">i</span>',h:r=>{const p=P(r.a.pid);return`<div class="prod">${thumb(p)}<div><button class="lk">${esc(p.name)} ↗</button><small>· 가격: ${fmt(p.price)}원 / 배송비: ${fmt(p.ship)}원</small><small>· ${esc(p.cat.replace(/>/g,' > '))}</small><small>· 쇼핑상품 ID: ${p.shopId} / 몰상품 ID: ${p.mallId}</small><button class="mini" onclick="NA()">소재 미리보기</button> <button class="mini" onclick="NA()">상세보기</button></div></div>`}},
+    {k:'st',label:'상태 <span class="inf">i</span>',h:r=>{const s=iStatus(c,g,r.a.on,'소재');return`<span class="${s==='운영 가능'?'':'st-off'}">${s}</span>`}},
+    {k:'bid',label:'입찰가 '+EST,r:1,v:r=>r.a.bid??g.bid,h:r=>`<button class="lk u" onclick="modalItemBid('ads','${r.id}')">${fmt(r.a.bid??g.bid)}</button> 원<br><small class="hint">${r.a.bid==null?'기본 입찰가 사용':'소재 입찰가'}</small>`},
+    ...mcols(),{k:'mr',label:'모바일통검평균노출순위 <span class="inf">i</span>',r:1,v:r=>+r.a.mr||0,h:r=>r.a.mr},{k:'pr',label:'PC통검평균노출순위 <span class="inf">i</span>',r:1,v:r=>+r.a.pr||0,h:r=>r.a.pr}];
+  return`<div class="toolbar"><button class="btn pri" onclick="modalNewAd()">+ 새 소재</button>${bulkMenu('ads','선택한 소재 관리',[['ON',"bulkItem('ads',true)"],['OFF',"bulkItem('ads',false)"],['입찰가 변경',"modalItemBid('ads',null)"],['삭제',"delItems('ads')"]])}${commonTools()}${filterInput('ads')}</div>
+  ${table('ads',cols,rows,{check:true,filterBy:r=>P(r.a.pid).name,pre:[sumOf(rows,{p:'전체 결과'}),sumOf([],{p:'삭제된 소재 결과'}),sumOf(rows,{p:`소재 ${rows.length}개 결과`})],empty:'등록된 소재가 없습니다.'})}`}
+const LISTKEY={ads:'ads',kws:'kws',tads:'tads',exts:'exts'};
+function itemById(list,id){const[,g]=cg();return g[LISTKEY[list]].find(a=>a.id===id)}
+function togItem(list,id){const a=itemById(list,id);a.on=!a.on;save();render()}
+function bulkItem(list,v){sset(list).forEach(id=>itemById(list,id).on=v);save();render()}
+function delItems(list){const[,g]=cg();if(!confirm(`선택한 항목 ${sset(list).size}개를 삭제합니다.`))return;g[list]=g[list].filter(a=>!sset(list).has(a.id));sset(list).clear();save();render()}
+/* 파워링크 키워드 */
+function tabKw(c,g){
+  const rows=g.kws.map(k=>({id:k.id,k,m:k.m}));
+  const cols=[{k:'on',label:'ON/OFF',h:r=>tg(r.k.on,`togItem('kws','${r.id}')`,r.k.kw)},{k:'kw',label:'키워드',v:r=>r.k.kw,h:r=>esc(r.k.kw)},
+    {k:'st',label:'상태',h:r=>{const s=iStatus(c,g,r.k.on,'키워드');return`<span class="${s==='운영 가능'?'':'st-off'}">${s}</span>`}},
+    {k:'bid',label:'현재 입찰가(VAT미포함)',r:1,v:r=>r.k.bid??g.bid,h:r=>`<button class="lk u" onclick="modalItemBid('kws','${r.id}')">${fmt(r.k.bid??g.bid)}</button> 원<br><small class="hint">${r.k.bid==null?'기본 입찰가 사용':'키워드 입찰가'}</small>`},
+    ...mcols(),{k:'rank',label:'평균노출순위',r:1,v:r=>r.k.rank,h:r=>r.k.rank}];
+  return`<p class="hint" style="margin-top:0">파워링크 광고그룹 상세 화면은 캡처가 없어 추정으로 구성했습니다. ${EST}</p><div class="toolbar"><button class="btn pri" onclick="modalNewKw()">+ 새 키워드</button>${bulkMenu('kws','선택한 키워드 관리',[['ON',"bulkItem('kws',true)"],['OFF',"bulkItem('kws',false)"],['입찰가 변경',"modalItemBid('kws',null)"],['삭제',"delItems('kws')"]])}${commonTools()}${filterInput('kws')}</div>
+  ${table('kws',cols,rows,{check:true,filterBy:r=>r.k.kw,pre:[sumOf(rows,{kw:`키워드 ${rows.length}개 결과`})],empty:'등록된 키워드가 없습니다.'})}`}
+function tabTad(c,g){
+  const rows=g.tads.map(t=>({id:t.id,t,m:t.m}));
+  const cols=[{k:'on',label:'ON/OFF',h:r=>tg(r.t.on,`togItem('tads','${r.id}')`,r.t.title)},{k:'s',label:'소재',h:r=>`<div style="white-space:normal;min-width:320px"><b style="color:var(--pri);font-weight:500">${esc(r.t.title)}</b><br>${esc(r.t.desc)}<br><small class="hint">${esc(r.t.url)}</small></div>`},
+    {k:'st',label:'상태',h:r=>{const s=iStatus(c,g,r.t.on,'소재');return`<span class="${s==='운영 가능'?'':'st-off'}">${s}</span>`}},{k:'ty',label:'소재 유형',h:r=>r.t.type+' 소재'},...mcols()];
+  return`<div class="toolbar"><button class="btn pri" onclick="modalNewTad()">+ 새 소재</button>${bulkMenu('tads','선택한 소재 관리',[['ON',"bulkItem('tads',true)"],['OFF',"bulkItem('tads',false)"],['삭제',"delItems('tads')"]])}${commonTools()}</div>${table('tads',cols,rows,{check:true,empty:'등록된 소재가 없습니다.'})}
+  <div class="hint" style="margin-top:8px">소재 노출 방식: ${g.showMode==='perf'?'성과 기반 노출':'동일 비중 노출'} · ‘성과 기반 노출’은 그룹 내 소재가 2개 이상일 때 동작합니다.</div>`}
+/* 확장 소재 */
+function tabExt(c,g){
+  const rows=g.exts.map(e=>({id:e.id,e,m:e.m}));
+  const cols=[{k:'on',label:'ON/OFF <span class="inf">i</span>',h:r=>tg(r.e.on,`togItem('exts','${r.id}')`,'확장소재')},{k:'t',label:'확장소재',h:r=>`[문구 1] ${esc(r.e.t1)}<br>[문구 2] ${esc(r.e.t2)}<br><button class="mini" onclick="modalExt('${r.id}')">✎ 편집후 새로 등록</button>`},
+    {k:'st',label:'상태 <span class="inf">i</span>',h:r=>r.e.on?'운영가능':'<span class="st-off">중지: 확장소재 OFF</span>'},{k:'ty',label:'확장 소재 유형 <span class="inf">i</span>',h:r=>r.e.type},{k:'tm',label:'요일/시간 <span class="inf">i</span>',h:r=>`<span class="lk">${r.e.sched||'모든 요일 및 시간'}</span>`},...mcols()];
+  return`<div class="toolbar"><details class="dd"><summary class="btn pri">+ 새 확장 소재 ▾</summary><div class="menu"><button onclick="SOON('네이버 톡톡 확장 소재');this.closest('details').open=false">네이버 톡톡</button><button onclick="modalExt(null);this.closest('details').open=false">추가홍보문구</button></div></details>${bulkMenu('exts','선택한 확장 소재 관리',[['ON',"bulkItem('exts',true)"],['OFF',"bulkItem('exts',false)"],['삭제',"delItems('exts')"]])}${commonTools()}${filterInput('exts')}</div>${table('exts',cols,rows,{check:true,filterBy:r=>r.e.t1+r.e.t2,pre:[sumOf(rows,{t:`확장 소재 ${rows.length} 개 결과`})],empty:'등록된 확장 소재가 없습니다.'})}`}
+/* 제외 검색어 */
+function tabNeg(c,g){
+  const rows=g.neg.map((n,i)=>({id:'n'+i,i,n}));const pl=g.kind==='pl';
+  return`<div class="toolbar"><button class="btn pri" onclick="modalNeg()">+ 제외 ${pl?'키워드':'검색어'} 추가</button><button class="btn" ${nsel('neg')?'':'disabled'} onclick="delNeg()">🗑 삭제</button><span class="hint">광고 노출을 제한하고 싶은 검색어가 있다면 제외 검색어에 추가하시기 바랍니다.</span><span style="margin-left:auto">${g.neg.length}/70</span></div>
+  ${table('neg',[{k:'kw',label:'검색어',v:r=>r.n.kw,h:r=>esc(r.n.kw)},{k:'ty',label:'유형',v:r=>r.n.type,h:r=>r.n.type},{k:'at',label:'등록시각',v:r=>r.n.at,h:r=>r.n.at}],rows,{check:true,empty:"등록한 '제외 키워드'가 없습니다."})}
+  ${pl?'':`<div class="boxopt"><div style="font-size:12px">검색어 없는 경우 광고 노출 제외(검색 네트워크 영역)</div><div style="margin-top:10px;display:flex;gap:20px"><label class="rad"><input type="radio" name="noq" ${g.noQ?'checked':''} onchange="setNoQ(true)"> 사용</label><label class="rad"><input type="radio" name="noq" ${g.noQ?'':'checked'} onchange="setNoQ(false)"> 사용 안 함</label></div></div>`}`}
+function setNoQ(v){const[,g]=cg();g.noQ=v;save();render()}
+function delNeg(){const[,g]=cg();const idx=[...sset('neg')].map(x=>+x.slice(1));g.neg=g.neg.filter((_,i)=>!idx.includes(i));sset('neg').clear();save();render()}
+/* 연령대·성별 */
+function targetTable(id,list,key){
+  const rows=list.map((x,i)=>({id:id+i,i,x,m:x.m,lock:x.fixed}));
+  const cols=[{k:'k',label:'광고 대상 <span class="inf">i</span>',h:r=>r.x.k},{k:'on',label:'광고 노출/제외 <span class="inf">i</span>',h:r=>r.x.fixed?'<span class="st-off">● 노출 제외 <span class="inf">?</span></span>':`<select aria-label="${r.x.k} 노출 여부" style="border:0;background:none" onchange="setT('${key}',${r.i},'on',this.value==='1')"><option value="1" ${r.x.on?'selected':''}>● 광고 노출</option><option value="0" ${r.x.on?'':'selected'}>○ 노출 제외</option></select>`},
+    {k:'w',label:'입찰 가중치 <span class="inf">i</span>',r:1,v:r=>r.x.w,h:r=>r.x.fixed?'100':!r.x.on?'<span class="hint">-</span>':`<button class="lk u" onclick="modalW('${key}',${r.i})">${r.x.w}</button> %`},...mcols()];
+  return table(id,cols,rows,{check:true,pre:[sumOf(rows,{k:'설정한 타겟팅 결과'})]})}
+function setT(key,i,k,v){const[,g]=cg();g[key][i][k]=v;save();render()}
+function bulkT(key,v){const[,g]=cg();[...(SEL[key]||[])].forEach(id=>{const i=+id.slice(key.length);if(!g[key][i].fixed)g[key][i].on=v});save();render()}
+function tabAge(c,g){
+  const btns=`<button class="btn pri" onclick="modalAge()">노출 연령대 변경</button><button class="btn" onclick="bulkT('age',true)" ${nsel('age')?'':'disabled'}>● 광고 노출</button><button class="btn" onclick="bulkT('age',false)" ${nsel('age')?'':'disabled'}>● 노출 제외</button>`;
+  if(!g.ageSet){const t=gm(g);return`<div class="toolbar">${btns}${commonTools()}${filterInput('agef')}</div>${table('age0',[{k:'k',label:'광고 대상 <span class="inf">i</span>',h:()=>'모든 연령대'},{k:'on',label:'광고 노출/제외 <span class="inf">i</span>',h:()=>'<span class="good">●</span> 광고 노출'},{k:'w',label:'입찰 가중치 <span class="inf">i</span>',h:()=>'100'},...mcols()],[{id:'all',m:t}],{check:true,pre:[sumOf([{m:t}],{k:'설정한 타겟팅 결과'})]})}<p class="hint">연령대를 따로 설정하지 않은 상태입니다. 연령대별 성과는 ‘상세 데이터 ▾ › 연령대’에서 볼 수 있고, ‘노출 연령대 변경’에서 연령대를 선택하면 연령대별로 나뉘어 보입니다.</p>`}
+  return`<div class="toolbar">${btns}${commonTools()}${filterInput('agef')}</div>${targetTable('age',g.age,'age')}<p class="hint">14세 미만은 노출이 제외되며 변경할 수 없습니다.</p>`}
+function tabGen(c,g){return`<div class="toolbar"><button class="btn" onclick="bulkT('gen',true)" ${nsel('gen')?'':'disabled'}>● 광고 노출</button><button class="btn" onclick="bulkT('gen',false)" ${nsel('gen')?'':'disabled'}>● 노출 제외</button>${commonTools()}${filterInput('genf')}</div>${targetTable('gen',g.gen,'gen')}`}
+/* 요일/시간대 */
+function dayRanges(row){const r=[];let s=-1;for(let h=0;h<=24;h++){if(h<24&&row[h]){if(s<0)s=h}else if(s>=0){r.push([s,h]);s=-1}}return r}
+function dayLabel(g,d){const r=dayRanges(g.grid[d]);if(r.length===1&&r[0][0]===0&&r[0][1]===24)return DAYS[d]+' 하루종일';if(!r.length)return DAYS[d]+' 노출 안 함';return DAYS[d]+' '+r.map(([s,e])=>`${p2(s)}시~${p2(e)}시`).join(', ')}
+function tabTime(c,g){
+  const tot=gm(g);const rows=g.day.map((m,i)=>({id:'d'+i,i,m}));
+  const pre=[sumOf([{m:tot}],{k:'광고그룹 결과'}),sumOf(g.timeSet?[]:[{m:tot}],{k:'미설정 타겟팅 결과 <span class="inf">?</span>'}),sumOf(g.timeSet?[{m:tot}]:[],{k:'설정한 타겟팅 결과'})];
+  return`<div class="toolbar"><button class="btn pri" onclick="modalTime()">요일/시간대 타겟팅 변경</button><button class="btn" onclick="resetTime()" ${g.timeSet?'':'disabled'}>🗑 삭제</button>${commonTools()}${filterInput('timef')}</div>${table('time',[{k:'k',label:'광고 대상 <span class="inf">i</span>',h:r=>dayLabel(g,r.i)},...mcols()],rows,{check:true,pre})}
+  <p class="hint">판단 연습을 위해 요일별 성과를 항상 표시합니다. 실제 화면에서는 타겟팅을 설정하기 전에는 요일별 행이 0으로 표시됩니다.</p>`}
+function resetTime(){const[,g]=cg();g.grid=Array.from({length:7},()=>Array(24).fill(true));g.timeSet=false;save();render()}
+
+/* ===== 모달 공통 ===== */
+let MODAL=null,FORM=null;
+function openModal(o){MODAL=o;drawModal(true)}
+function drawModal(first){const el=document.getElementById('modal');if(!MODAL){el.innerHTML='';return}
+  const sc=document.querySelector('.modal .mb')?.scrollTop||0;const o=MODAL;
+  el.innerHTML=`<div class="mbg" onmousedown="if(event.target===this)closeM()"><div class="modal ${o.size||''}" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><div class="mh ${o.center?'c':''}">${esc(o.title)}<button onclick="closeM()" aria-label="닫기">×</button></div><div class="mb">${o.body()}</div>${o.foot?o.foot():`<div class="mf"><button onclick="closeM()">취소</button><button class="pri" onclick="${o.save}">${o.saveLabel||'저장'}</button></div>`}</div></div>`;
+  const mb=document.querySelector('.modal .mb');if(mb)mb.scrollTop=first?0:sc;
+  if(first)setTimeout(()=>document.querySelector('.modal input:not([type=radio]):not([type=checkbox]),.modal textarea')?.focus(),20)}
+function closeM(){MODAL=null;FORM=null;drawModal()}
+function rf(){if(MODAL)drawModal();else render()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MODAL)closeM()});
+function cnt(el){const w=el.closest('.inw');const c=w&&w.querySelector('.cnt');if(c)c.innerHTML=`<b>${[...el.value].length}</b>/${el.maxLength}`}
+const bidOk=(b,min=50)=>b>=min&&b<=100000&&b%10===0;
+const amtOk=b=>b>=50&&b<=1000000000&&b%10===0;
+
+/* ===== 광고 만들기: 유형 선택 ===== */
+const SEARCH_TYPES=[['🌐','파워링크','검색어에 맞춰 내 웹사이트를 검색결과 상단과 다양한 서비스에 이미지와 텍스트로 노출해요.'],['🛍','쇼핑검색','내 상품이나 서비스가 네이버쇼핑 검색 상단 등에 표시되는 쇼핑 특화 상품이에요.'],['⌖','플레이스 검색','내 매장이 네이버 지도·플레이스 등에 우선 표시되어 더 많은 고객 방문을 유도할 수 있어요.'],['B','브랜드검색/신제품검색','브랜드 키워드를 검색하면 내 브랜드가 통합검색 상단에 단독 표시되어 각인 효과가 좋아요.'],['▤','파워컨텐츠','통합검색과 다양한 서비스에서 블로그·카페 등 고객이 선호하는 형식으로 상품을 홍보해요.'],['◁','지역소상공인 광고','네이버 콘텐츠 서비스 지면에 업체 정보를 노출하여 지역 고객의 방문을 유도할 수 있어요.'],['▯','디지털옥외광고','지역 기반 오프라인 디지털 옥외 매체를 통해 동영상 광고를 노출해요.']];
+const DISP_TYPES=[['URL','웹사이트 전환','내 웹사이트에서 목표 행동을 할 가능성이 높은 사용자에게 광고 이미지를 보여줘요.'],['APP','앱 전환','앱 설치 및 사용 가능성이 높은 사용자에게 광고 이미지를 노출해요.'],['◎','인지도 및 트래픽','웹사이트·앱 방문을 최대화하기 위해 광고 이미지를 노출해요.'],['▷','동영상 조회','동영상을 네이버의 다양한 영역에 노출해 더 많은 조회를 유도합니다.'],['✓','ADVoost 쇼핑','네이버 쇼핑 상품을 AI가 유저와 지면에 자동 최적화하여 노출 및 판매 성과를 높여줘요.'],['▦','카탈로그 판매','내 상품에 반응한 사용자에게 카탈로그 기반 맞춤형 상품을 노출하여 구매를 유도해요.'],['🛍','쇼핑 고객 확장','내 스토어·상품에 관심을 가질 고객을 자동으로 발굴해 더 많은 잠재고객을 확보하고, 고객 기반을 넓혀줘요.'],['👍','참여 유도','광고용 폼을 랜딩으로 활용하여 설문 참여를 최대화해요.']];
+let CT={tab:'search',pick:null};
+function openCreate(){CT={tab:UI.mode==='display'?'display':'search',pick:null};openModal({title:'',size:'w',body:()=>{const L=CT.tab==='search'?SEARCH_TYPES:DISP_TYPES;
+  return`<div class="ctabs"><button class="${CT.tab==='search'?'act':''}" onclick="CT.tab='search';CT.pick=null;rf()">검색광고</button><button class="${CT.tab==='display'?'act':''}" onclick="CT.tab='display';CT.pick=null;rf()">디스플레이 광고</button></div>${L.map(([i,n,d])=>`<button class="ctype ${CT.pick===n?'on':''}" onclick="CT.pick=${jsq(n)};rf()"><span class="cic">${i}</span><b>${n}</b><span>${d}</span></button>`).join('')}`},
+  foot:()=>`<div class="mf"><button class="${CT.pick?'pri':''}" ${CT.pick?'':'disabled'} onclick="createNext()">다음</button></div>`})}
+function createNext(){const t=CT.pick;closeM();if(t==='쇼핑검색'||t==='파워링크')startCreate(t);else if(t==='ADVoost 쇼핑')startAdv();else SOON(t+' 만들기')}
+
+/* ===== 캠페인 폼 ===== */
+function newCampForm(type){const n=S.camps.filter(c=>c.type===type).length+1;return{name:`${type}#${n}`,budgetMode:'amt',budget:0,even:false,periodMode:'always',start:isoD(TODAY),end:'',adv:true,_e:{}}}
+function campForm(p,o){const e=o._e||{};return`
+  <div class="f"><div class="fl"><span class="req">*</span>캠페인 이름 <span class="inf">?</span></div><div class="inw ${e.name?'err':''}"><input aria-label="캠페인 이름" maxlength="30" value="${esc(o.name)}" oninput="${p}.name=this.value;cnt(this)"><span class="cnt"><b>${[...o.name].length}</b>/30</span></div>${e.name?`<div class="err">${e.name}</div>`:''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>하루 예산 <span class="inf">?</span></div><div class="fd">하루 동안 이 캠페인에서 지불할 의사가 있는 최대 비용을 설정합니다.</div>
+   <div class="rad" style="align-items:flex-start"><input type="radio" name="cbm" aria-label="하루 예산 금액 입력" ${o.budgetMode==='amt'?'checked':''} onchange="${p}.budgetMode='amt';rf()" style="margin-top:12px"><div style="flex:1">
+    <div class="inw ${o.budgetMode!=='amt'?'dis':''} ${e.budget||(o.budgetMode==='amt'&&!o.budget)?'err':''}"><input class="rt" inputmode="numeric" aria-label="하루 예산" ${o.budgetMode!=='amt'?'disabled':''} value="${fmt(o.budget)}" oninput="${p}.budget=num(this.value)" onblur="this.value=fmt(num(this.value))"><span class="u">원</span></div>
+    <div class="hint" style="margin-top:4px">50원에서 1,000,000,000원까지 입력 가능(10원 단위 입력)</div>${e.budget?`<div class="err">${e.budget}</div>`:''}
+    <label class="rad chk" style="margin-top:12px"><input type="checkbox" ${o.even?'checked':''} ${o.budgetMode!=='amt'?'disabled':''} onchange="${p}.even=this.checked"> <b style="font-weight:500">예산을 하루 동안 시간별로 균등하게 배분합니다.</b></label><div class="hint" style="padding-left:24px">시간별 균등 배분된 예산에 따라 시스템이 자동으로 광고의 시간대별 노출 여부를 관리합니다. <span class="lk ul">도움말</span></div></div></div>
+   <label class="rad"><input type="radio" name="cbm" ${o.budgetMode==='none'?'checked':''} onchange="${p}.budgetMode='none';rf()"> 제한없음</label>
+   <div class="redn">경우에 따라 예산을 초과하는 금액이 과금될 수 있습니다. <span class="lk ul">도움말</span></div></div>
+  <div class="sec"><div class="sech" onclick="${p}.adv=!${p}.adv;rf()"><div><h3>고급옵션</h3><div class="fd" style="margin:4px 0 0">고급옵션에서는 캠페인의 기간을 설정/수정할 수 있습니다.</div></div><span>${o.adv?'︿':'﹀'}</span></div>
+   ${o.adv?`<div class="f" style="margin-top:16px"><div class="fl">기간 <span class="inf">?</span></div><div class="fd">해당 캠페인의 광고노출 기간을 설정합니다.</div>
+    <label class="rad"><input type="radio" name="cpm" ${o.periodMode==='always'?'checked':''} onchange="${p}.periodMode='always';rf()"> 오늘부터 종료일 없이 계속노출</label>
+    <label class="rad"><input type="radio" name="cpm" ${o.periodMode==='range'?'checked':''} onchange="${p}.periodMode='range';rf()"> 시작 및 종료 날짜 설정</label>
+    ${o.periodMode==='range'?`<div class="row" style="display:flex;gap:8px;align-items:center;margin-left:24px"><input type="date" aria-label="시작일" value="${o.start}" onchange="${p}.start=this.value" style="border:1px solid var(--line);border-radius:6px;padding:6px"> ~ <input type="date" aria-label="종료일" value="${o.end}" onchange="${p}.end=this.value" style="border:1px solid var(--line);border-radius:6px;padding:6px"></div>${e.period?`<div class="err" style="margin-left:24px">${e.period}</div>`:''}`:''}</div>`:''}</div>`}
+function validCamp(o,selfId){const e={};const n=o.name.trim();if(!n)e.name='캠페인 이름을 입력하세요.';else if(S.camps.some(c=>c.name===n&&c.id!==selfId))e.name='이미 사용 중인 캠페인 이름입니다.';
+  if(o.budgetMode==='amt'&&!amtOk(o.budget))e.budget='하루 예산은 50원~1,000,000,000원, 10원 단위로 입력하세요.';
+  if(o.periodMode==='range'&&(!o.start||!o.end||o.end<o.start))e.period='시작일과 종료일을 확인하세요.';o._e=e;return!Object.keys(e).length}
+function applyCamp(c,o){Object.assign(c,{name:o.name.trim(),budgetMode:o.budgetMode,budget:o.budgetMode==='amt'?o.budget:0,even:o.budgetMode==='amt'&&o.even,periodMode:o.periodMode,start:o.start,end:o.end})}
+function modalCamp(cid){const c=findC(cid);FORM={name:c.name,budgetMode:c.budgetMode,budget:c.budget,even:c.even,periodMode:c.periodMode,start:c.start,end:c.end,adv:true,_e:{}};
+  openModal({title:'캠페인 수정',size:'w',body:()=>`<div class="fd">캠페인 유형: ${c.type} (만든 뒤에는 바꿀 수 없습니다) ${EST}</div>`+campForm('FORM',FORM),save:`saveCamp('${cid}')`})}
+function saveCamp(cid){const c=findC(cid);if(!c){closeM();render();return toast('캠페인을 찾을 수 없습니다. 다시 열어 주세요.')}if(!validCamp(FORM,cid))return rf();applyCamp(c,FORM);save();closeM();render();toast('캠페인 정보를 수정했습니다.')}
+
+/* ===== 광고그룹 폼 ===== */
+function newGroupForm(kind,cname){return{gtype:kind==='pl'?'pl':'',name:`${cname}_광고그룹#1`,mall:'',url:'',bidMode:'manual',bid:kind==='pl'?70:50,budgetMode:kind==='pl'?'amt':'none',budget:0,media:newMedia(),cb:{mode:'none',amt:kind==='pl'?70:50,rate:100},pcW:100,moW:100,ext:{mode:'expand',rate:100,max:true},maxGen:true,showMode:'perf',adv:true,_e:{}}}
+function groupToForm(g){return{gtype:g.kind==='pl'?'pl':g.gtype,name:g.name,mall:g.mall,url:g.url,bidMode:g.bidMode,bid:g.bid,budgetMode:g.budgetMode,budget:g.budget,media:JSON.parse(JSON.stringify(g.media)),cb:{...g.cb},pcW:g.pcW,moW:g.moW,ext:{...g.ext},maxGen:g.maxGen,showMode:g.showMode,adv:true,_e:{}}}
+const ill1='<div class="ill"><i style="width:30px;height:34px"></i><span style="display:grid;gap:4px"><i style="width:44px;height:5px"></i><i style="width:34px;height:5px"></i><i style="width:40px;height:5px"></i></span></div>';
+const ill3='<div class="ill"><span style="display:grid;gap:4px"><i style="width:80px;height:8px"></i><span style="display:flex;gap:4px"><i style="width:24px;height:22px"></i><i style="width:24px;height:22px"></i><i style="width:24px;height:22px"></i></span></span></div>';
+function mediaBlock(p,o,kind){const m=o.media;const e=o._e||{};
+  let h=`<div class="f"><div class="fl">매체 <span class="inf">?</span></div><div class="fd">광고 노출할 매체를 선택하세요.</div><div style="display:flex;gap:18px;flex-wrap:wrap">
+   <label class="rad"><input type="radio" name="mm" ${m.mode==='all'?'checked':''} onchange="${p}.media.mode='all';rf()"> 모든 매체</label>
+   <label class="rad"><input type="radio" name="mm" ${m.mode==='type'?'checked':''} onchange="${p}.media.mode='type';rf()"> 노출 매체 유형 선택 <span class="inf">?</span></label>
+   ${kind==='pl'?`<label class="rad"><input type="radio" name="mm" ${m.mode==='pick'?'checked':''} onchange="${p}.media.mode='pick';rf()"> 노출 매체 개별 선택 <span class="inf">?</span></label>`:''}</div>`;
+  if(m.mode==='all')return h+'</div>';
+  h+='<div class="gbox">';
+  if(m.mode==='type'){h+=`<div style="font-weight:500;font-size:12px">PC/모바일 매체 선택</div><div style="display:flex;gap:16px">${[['all','전체'],['pc','PC'],['mo','모바일']].map(([v,t])=>`<label class="rad"><input type="radio" name="mdev" ${m.dev===v?'checked':''} onchange="${p}.media.dev='${v}';rf()"> ${t}</label>`).join('')}</div>
+    <div style="font-weight:500;font-size:12px;margin-top:8px">세부 매체 유형 선택</div><div class="tree">
+    <label class="chk"><input type="checkbox" ${m.s1&&m.s2?'checked':''} onchange="${p}.media.s1=${p}.media.s2=this.checked;rf()"> 검색 지면 <span class="lk">자세히 보기</span></label>
+    <label class="chk t2"><input type="checkbox" ${m.s1?'checked':''} onchange="${p}.media.s1=this.checked;rf()"> 네이버 및 검색 포털 매체</label><label class="chk t2"><input type="checkbox" ${m.s2?'checked':''} onchange="${p}.media.s2=this.checked;rf()"> 파트너 매체</label>
+    <label class="chk"><input type="checkbox" ${m.c1&&m.c2?'checked':''} onchange="${p}.media.c1=${p}.media.c2=this.checked;rf()"> 추천 및 콘텐츠 지면${kind==='pl'?'':'(일부 업종의 광고는 콘텐츠 매체 노출이 제한됩니다.)'} <span class="lk">자세히 보기</span></label>
+    <label class="chk t2"><input type="checkbox" ${m.c1?'checked':''} onchange="${p}.media.c1=this.checked;rf()"> 네이버 매체</label><label class="chk t2"><input type="checkbox" ${m.c2?'checked':''} onchange="${p}.media.c2=this.checked;rf()"> 파트너 매체</label></div>${e.media?`<div class="err">${e.media}</div>`:''}
+    <div class="hr" style="margin:12px 0"></div><div class="sech" onclick="${p}.media.open=!${p}.media.open;rf()"><b style="font-weight:500;font-size:12px">노출 제한 매체 설정하기</b><span>${m.open?'︿':'﹀'}</span></div>`;
+    if(m.open)h+=mediaPicker(p,m,'restrict','선택한 노출 제한 매체',kind);}
+  else{h+=mediaPicker(p,m,'pick','선택한 노출 매체',kind);if(e.media)h+=`<div class="err">${e.media}</div>`}
+  return h+'</div></div>'}
+function mediaPicker(p,m,key,title,kind){const sel=m[key];const q=(m.q||'').trim();
+  let list=MEDIA.filter(x=>!q||x.n.includes(q)||x.url.includes(q));
+  if(key==='restrict'&&m.inType)list=list.filter(x=>{const net=x.net==='파트너';const s=x.area.includes('검색')&&(net?m.s2:m.s1);const c=x.area.includes('추천')&&(net?m.c2:m.c1);const d=m.dev==='all'||(m.dev==='pc'?x.dev.includes('PC'):x.dev.includes('모바일'));return(s||c)&&d});
+  return`<div style="font-weight:700;margin:12px 0 6px">${title}</div><div class="selbox">${sel.length?sel.map(id=>`<span class="pchip">${esc(MED(id).n)}<button aria-label="${esc(MED(id).n)} 삭제" onclick="${p}.media.${key}=${p}.media.${key}.filter(x=>x!=='${id}');rf()">×</button></span>`).join(''):'<div class="empty" style="padding:14px"><span class="emptyic" style="border-radius:6px">▭</span>데이터 없음</div>'}</div>
+   <div class="hr" style="margin:14px 0"></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><b>검색한 매체</b><button class="btn" onclick="${p}.media.q='';rf()">↻ 전체 주요 매체 리스트 보기</button></div>
+   ${kind==='pl'||key==='pick'?`<div class="inw" style="margin:8px 0;background:var(--panel)"><span class="hint" style="margin-right:8px">매체이름</span><input aria-label="매체 검색" placeholder="매체를 검색 후 추가하세요." value="${esc(m.q)}" onchange="${p}.media.q=this.value;rf()"><span>⌕</span></div>`:''}
+   ${key==='restrict'?`<label class="rad chk" style="font-size:12px"><input type="checkbox" ${m.inType?'checked':''} onchange="${p}.media.inType=this.checked;rf()"> 선택된 유형 내 검색</label>`:''}
+   <div class="mlist">${list.map(x=>{const on=sel.includes(x.mid);return`<div class="mrow"><button class="addb ${on?'del':''}" onclick="${p}.media.${key}=${on?`${p}.media.${key}.filter(y=>y!=='${x.mid}')`:`${p}.media.${key}.concat('${x.mid}')`};rf()">${on?'삭제':'추가'}</button><div>${esc(x.n)}</div><div><span class="url">http://${esc(x.url)}</span><small>(${x.dev} | ${x.area.replace(',',', ')} | ${x.net})</small></div></div>`}).join('')||'<div class="empty">검색 결과가 없습니다.</div>'}</div>
+   <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;font-size:12px"><span class="pill" style="color:var(--pri)">1</span><span class="hint">100 / 페이지</span></div>`}
+function groupForm(p,o,kind,{edit=false}={}){const e=o._e||{};const minBid=kind==='pl'?70:50;
+  let h='';
+  if(kind==='shop'){h+=`<div class="f"><div class="fl">그룹 유형 <span class="inf">?</span></div><div class="fd">광고 그룹 유형을 선택하세요. 선택한 유형은 광고 그룹 생성 후 변경할 수 없습니다.</div>
+   <div class="tcards">${[['mall','쇼핑몰 상품형','쇼핑몰(판매처)을 가진 광고주가 상품의 판매를 유도하기 위해 광고하려 할 때 선택할 수 있는 유형입니다.',ill1],['catalog','제품 카탈로그형','제조사 또는 브랜드 상품의 판매를 유도할 뿐만 아니라 브랜드에 대한 광고 효과를 얻으려 할 때 선택할 수 있는 유형입니다.',ill1],['brand','쇼핑 브랜드형','브랜드 공식몰을 운영하는 광고주가 다양한 소재를 통해 브랜드의 콘텐츠와 제품 라인업을 홍보하려 할 때 선택할 수 있는 유형입니다.',ill3]].map(([v,t,d,il])=>`<label class="tcard ${o.gtype===v?'on':''}" style="${edit?'pointer-events:none;opacity:'+(o.gtype===v?1:.5):''}"><h4><input type="radio" name="gt" ${o.gtype===v?'checked':''} onchange="${p}.gtype='${v}';rf()"> ${t}</h4><p>${d}</p><span class="lk" style="font-size:11.5px">등록 절차 자세히보기</span>${il}</label>`).join('')}</div>${e.gtype?`<div class="err">${e.gtype}</div>`:''}</div>`}
+  h+=`<div class="f"><div class="fl"><span class="req">*</span>광고 그룹 이름</div><div class="inw ${e.name?'err':''}"><input aria-label="광고 그룹 이름" maxlength="30" value="${esc(o.name)}" oninput="${p}.name=this.value;cnt(this)"><span class="cnt"><b>${[...o.name].length}</b>/30</span></div>${e.name?`<div class="err">${e.name}</div>`:''}</div>`;
+  if(kind==='shop')h+=`<div class="f"><div class="fl">쇼핑몰 <span class="inf">?</span></div><select class="selw" aria-label="쇼핑몰" ${edit?'disabled':''} onchange="${p}.mall=this.value"><option value="">쇼핑몰을 선택하세요.</option><option value="haneul" ${o.mall==='haneul'?'selected':''}>하늘농원 (smartstore.example.com/haneul)</option></select>${e.mall?`<div class="err">${e.mall}</div>`:''}</div>`;
+  else h+=`<div class="f"><div class="fl">URL <span class="inf">?</span></div><select class="selw" aria-label="URL" onchange="${p}.url=this.value"><option value="">URL을 선택하세요.</option><option value="https://www.haneul-farm.example" ${o.url==='https://www.haneul-farm.example'?'selected':''}>https://www.haneul-farm.example (하늘농원 공식몰)</option><option value="https://smartstore.example.com/haneul" ${o.url==='https://smartstore.example.com/haneul'?'selected':''}>https://smartstore.example.com/haneul (스마트스토어)</option></select>${e.url?`<div class="err">${e.url}</div>`:''}</div>`;
+  h+=`<div class="f"><div class="fl">기본 입찰가 <span class="inf">?</span></div><div style="font-weight:500;margin:4px 0">광고 클릭당 지불할 의사가 있는 최대 비용을 설정 합니다</div>
+   <div class="fd">기본 입찰가는 광고 그룹에서 키워드 혹은 소재별 입찰가가 설정된 경우를 제외한 모든 키워드와 소재에 적용되는 입찰가입니다.<br>광고 최종 입찰가는 (기본 입찰가 × 각 타겟팅 입찰 가중치 × 매체 입찰 가중치)로 결정됩니다. 최종 입찰가는 최대 10만원(VAT 제외)입니다.<br>여러 타겟팅에 입찰 가중치를 높게 설정한 경우, 기본 입찰가에 가중치가 연속으로 곱해져 큰 금액이 과금될 수 있습니다.<br>최소입찰가는 ${minBid}원(VAT 제외)입니다.</div><span class="lk ul" style="font-size:12px">입찰가 설정 알아보기</span>
+   <div style="display:flex;gap:18px;margin-top:6px"><label class="rad"><input type="radio" name="bm" ${o.bidMode==='manual'?'checked':''} onchange="${p}.bidMode='manual';rf()"> 직접 설정</label><label class="rad"><input type="radio" name="bm" ${o.bidMode==='auto'?'checked':''} onchange="${p}.bidMode='auto';rf()"> 자동입찰 설정${kind==='pl'?'(beta)':''}</label></div>
+   <div class="inw ${o.bidMode==='auto'?'dis':''} ${e.bid?'err':''}"><input class="rt" inputmode="numeric" aria-label="기본 입찰가" ${o.bidMode==='auto'?'disabled':''} value="${fmt(o.bid)}" oninput="${p}.bid=num(this.value)" onblur="this.value=fmt(num(this.value))"><span class="u">원</span></div>
+   <div class="hint" style="margin-top:4px">${minBid}원에서 100,000원까지 입력 가능(10원 단위 입력)</div>${e.bid?`<div class="err">${e.bid}</div>`:''}
+   <div class="fd" style="margin-top:12px"><b style="color:var(--ink);font-weight:500">자동입찰을 사용하는 경우,</b><br>추천 및 콘텐츠 지면 전용 입찰가, PC/모바일 입찰가중치, 각종 타겟팅 입찰가중치, 광고그룹의 기본 입찰가 및 소재의 현재 입찰가는 실제 입찰에 사용되지 않습니다.<br><b style="color:var(--ink);font-weight:500">다만, 아래와 같은 경우 자동입찰이 정상적으로 동작하지 않을 수 있으니 반드시 확인해 주세요.</b><br>· 광고그룹의 하루예산이 설정되지 않은 경우<br>· 전환 로그가 충분하지 않은 경우</div>
+   ${o.bidMode==='auto'&&o.budgetMode!=='amt'?'<div class="redn">자동입찰을 선택했지만 광고그룹 하루예산이 ‘제한없음’입니다. 자동입찰이 정상 동작하지 않을 수 있습니다.</div>':''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>하루 예산 <span class="inf">?</span></div><div class="fd">하루 동안 이 광고그룹에서 지불할 의사가 있는 최대 비용을 설정합니다.</div>
+   <div class="rad" style="align-items:flex-start"><input type="radio" name="gbm" aria-label="하루 예산 금액 입력" ${o.budgetMode==='amt'?'checked':''} onchange="${p}.budgetMode='amt';rf()" style="margin-top:12px"><div style="flex:1"><div class="inw ${o.budgetMode!=='amt'?'dis':''} ${e.budget||(o.budgetMode==='amt'&&!o.budget)?'err':''}"><input class="rt" inputmode="numeric" aria-label="광고그룹 하루 예산" ${o.budgetMode!=='amt'?'disabled':''} value="${fmt(o.budget)}" oninput="${p}.budget=num(this.value)" onblur="this.value=fmt(num(this.value))"><span class="u">원</span></div><div class="hint" style="margin-top:4px">50원에서 1,000,000,000원까지 입력 가능(10원 단위 입력)</div>${e.budget?`<div class="err">${e.budget}</div>`:''}</div></div>
+   <label class="rad"><input type="radio" name="gbm" ${o.budgetMode==='none'?'checked':''} onchange="${p}.budgetMode='none';rf()"> 제한없음</label><div class="redn">경우에 따라 예산을 초과하는 금액이 과금될 수 있습니다. <span class="lk ul">도움말</span></div></div>
+  <div class="sec"><div class="sech" onclick="${p}.adv=!${p}.adv;rf()"><div><h3>고급옵션</h3><div class="fd" style="margin:4px 0 0">광고를 노출할 매체, 추천 및 콘텐츠 지면 전용 입찰가, PC/모바일 입찰 가중치를 설정할 수 있습니다.</div></div><span>${o.adv?'︿':'﹀'}</span></div>`;
+  if(o.adv){h+=mediaBlock(p,o,kind);
+   h+=`<div class="f"><div class="fl">추천/콘텐츠 지면 전용 입찰가 <span class="inf">?</span></div><div class="fd">추천 및 콘텐츠 지면 전용입찰가를 설정하세요.</div>
+    <label class="rad"><input type="radio" name="cb" ${o.cb.mode==='none'?'checked':''} onchange="${p}.cb.mode='none';rf()"> 설정 안 함</label>
+    <div class="wrow" style="grid-template-columns:160px 1fr"><label class="rad"><input type="radio" name="cb" ${o.cb.mode==='amt'?'checked':''} onchange="${p}.cb.mode='amt';rf()"> ${kind==='pl'?'':'콘텐츠 입찰가(금액)'}</label><div class="inw ${o.cb.mode!=='amt'?'dis':''}"><input class="rt" aria-label="콘텐츠 입찰가 금액" ${o.cb.mode!=='amt'?'disabled':''} value="${fmt(o.cb.amt)}" oninput="${p}.cb.amt=num(this.value)"><span class="u">원</span></div></div>
+    ${kind==='pl'?`<div class="hint">70원에서 100,000원까지 입력 가능(10원 단위 입력)</div>`:`<div class="wrow" style="grid-template-columns:160px 1fr"><label class="rad"><input type="radio" name="cb" ${o.cb.mode==='rate'?'checked':''} onchange="${p}.cb.mode='rate';rf()"> 콘텐츠 입찰가(비율)</label><div class="inw ${o.cb.mode!=='rate'?'dis':''}"><input class="rt" aria-label="콘텐츠 입찰가 비율" ${o.cb.mode!=='rate'?'disabled':''} value="${o.cb.rate}" oninput="${p}.cb.rate=num(this.value)"><span class="u">%</span></div></div>`}${e.cb?`<div class="err">${e.cb}</div>`:''}</div>
+   <div class="f"><div class="fl">PC/모바일 입찰가중치 <span class="inf">?</span></div><div class="fd">PC와 모바일 영역에 적용할 입찰가중치를 설정하세요.</div>
+    ${[['pcW','PC 입찰가중치'],['moW','모바일 입찰가중치']].map(([k,t])=>`<div class="wrow"><b style="font-weight:500">${t}</b><div class="inw"><input class="rt" aria-label="${t}" value="${o[k]}" oninput="${p}.${k}=num(this.value)"><span class="u">%</span></div><button class="btn" onclick="${p}.${k}=100;rf()">기본 가중치 적용</button></div>`).join('')}${e.w?`<div class="err">${e.w}</div>`:''}
+    <div class="redn">PC/모바일 입찰가중치는 기본 입찰가, 파워링크 캠페인과 파워컨텐츠 캠페인의 키워드 입찰가와 콘텐츠 매체 전용 입찰가, 쇼핑검색 캠페인의 소재 입찰가와 콘텐츠 매체 전용 입찰가, 플레이스 캠페인의 콘텐츠 매체 전용 입찰가에 모두 적용됩니다.</div></div>`;
+   if(kind==='pl')h+=`<div class="f"><div class="fl">확장 검색 by ADVoost</div>
+    <label class="rad"><input type="radio" name="ex" ${o.ext.mode==='expand'?'checked':''} onchange="${p}.ext.mode='expand';rf()"> <b style="font-weight:500">확장 검색</b></label>
+    <div class="fd" style="padding-left:24px">등록한 키워드와 일치하거나 의미가 유사한 검색어(일치 검색)뿐 아니라, 광고 클릭 이후 연결되는 콘텐츠와 비교하여 연관도가 높은 검색어(확장 검색)에도 광고를 노출합니다.<br>이 때 광고그룹 중 확장 검색에서 사용할 예산 상한 비율을 설정할 수 있습니다.</div>
+    ${o.ext.mode==='expand'?`<div style="padding-left:24px"><div style="font-weight:500;font-size:12px;margin:6px 0">확장 검색 예산 상한 비율</div><div class="inw"><input class="rt" aria-label="확장 검색 예산 상한 비율" value="${o.ext.rate}" oninput="${p}.ext.rate=num(this.value)"><span class="u">%</span></div><div class="hint">1%에서 100%까지 입력 가능(1% 단위 입력)</div>${e.ext?`<div class="err">${e.ext}</div>`:''}
+     <div class="gbox" style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-weight:500">ADVoost Max 설정</b><div class="hint">AI가 광고 소재 문안을 재작성하고 성과에 맞춰 입찰가를 조정합니다.</div></div>${tg(o.ext.max,`${p}.ext.max=!${p}.ext.max;rf()`,'ADVoost Max 설정')}</div></div>`:''}
+    <label class="rad"><input type="radio" name="ex" ${o.ext.mode==='exact'?'checked':''} onchange="${p}.ext.mode='exact';rf()"> <b style="font-weight:500">일치 검색</b></label><div class="fd" style="padding-left:24px">광고그룹에 등록한 키워드와 정확히 일치하거나 일치하지는 않지만 의미상 일치하는 유사 검색어에만 광고를 노출합니다.</div>
+    <div class="infob gray"><ul><li>확장 검색은 광고그룹 예산 상한 비율 내에서 동작합니다.</li><li>확장 검색으로 노출되는 광고의 입찰가는 직접 설정할 수 없으며, 기본 입찰가·추천 및 콘텐츠 지면 전용 입찰가·PC/모바일 입찰 가중치·타겟팅 입찰 가중치는 적용되지 않습니다.</li><li>확장 검색 노출을 원하지 않는 검색어는 별도 제외 키워드로 등록해야 합니다.</li></ul></div></div>
+   <div class="f"><div class="fl">광고 최적화</div><div style="display:flex;align-items:center;gap:10px"><b style="font-weight:500">ADVoost Max 소재 생성</b><span class="good" style="font-weight:700">${o.maxGen?'ON':'OFF'}</span>${tg(o.maxGen,`${p}.maxGen=!${p}.maxGen;rf()`,'ADVoost Max 소재 생성')}</div>
+    <div class="infob"><b>✦ 문구 생성</b><br>광고주님께서 등록하신 소재와 랜딩페이지, 비즈채널 정보 등을 바탕으로 검색 의도에 맞는 문구를 함께 노출합니다.</div>
+    <div class="fd">· ‘문구 생성’ 기능으로 노출되는 문구는 광고주님께서 등록·제공하신 자료를 기반으로 AI 모델이 자동으로 생성하며, 생성된 문구의 정확성 및 적정성을 보장하지 않습니다.<br>· 정확한 광고 정보와 랜딩페이지를 유지해 주시기 바랍니다.</div></div>
+   <div class="f"><div class="fl">소재 노출 방식 변경 <span class="inf">?</span></div><div class="fd">소재 노출 방식을 변경하세요</div>
+    <label class="rad"><input type="radio" name="sm" ${o.showMode==='perf'?'checked':''} onchange="${p}.showMode='perf';rf()"> <b style="font-weight:500">성과 기반 노출</b></label><div class="fd" style="padding-left:24px">성과가 우수한 소재가 우선적으로 노출되도록, 그룹 내 소재의 노출 비중을 자동으로 조절합니다.</div>
+    <label class="rad"><input type="radio" name="sm" ${o.showMode==='even'?'checked':''} onchange="${p}.showMode='even';rf()"> <b style="font-weight:500">동일 비중 노출</b></label><div class="fd" style="padding-left:24px">그룹 내 모든 소재는 동일한 비중으로 노출됩니다.</div>
+    <div class="fd">‘성과 기반 노출’ 기능은 그룹 내 소재가 최소 2개 이상 존재해야 동작합니다.</div></div>`}
+  return h+'</div>'}
+function validGroup(o,kind,c,selfId){const e={};const minBid=kind==='pl'?70:50;const n=o.name.trim();
+  if(kind==='shop'&&!o.gtype)e.gtype='그룹 유형을 선택하세요.';else if(kind==='shop'&&o.gtype!=='mall')e.gtype='제품 카탈로그형·쇼핑 브랜드형은 아직 연습 화면이 없습니다. 쇼핑몰 상품형을 선택하세요.';
+  if(!n)e.name='광고 그룹 이름을 입력하세요.';else if(c&&c.groups.some(g=>g.name===n&&g.id!==selfId))e.name='같은 캠페인에 이미 있는 광고그룹 이름입니다.';
+  if(kind==='shop'&&!o.mall)e.mall='쇼핑몰을 선택하세요.';if(kind==='pl'&&!o.url)e.url='URL을 선택하세요.';
+  if(o.bidMode==='manual'&&!bidOk(o.bid,minBid))e.bid=`기본 입찰가는 ${minBid}원~100,000원, 10원 단위로 입력하세요.`;
+  if(o.budgetMode==='amt'&&!amtOk(o.budget))e.budget='하루 예산은 50원~1,000,000,000원, 10원 단위로 입력하세요.';
+  const m=o.media;if(m.mode==='type'&&!(m.s1||m.s2||m.c1||m.c2))e.media='세부 매체 유형을 하나 이상 선택하세요.';if(m.mode==='pick'&&!m.pick.length)e.media='노출할 매체를 하나 이상 추가하세요.';
+  if(o.cb.mode==='amt'&&!bidOk(o.cb.amt,minBid))e.cb=`콘텐츠 입찰가는 ${minBid}원~100,000원, 10원 단위로 입력하세요.`;if(o.cb.mode==='rate'&&(o.cb.rate<10||o.cb.rate>500))e.cb='콘텐츠 입찰가 비율은 10%~500% 사이로 입력하세요. (교육용 기준)';
+  if([o.pcW,o.moW].some(w=>w<10||w>500))e.w='입찰가중치는 10%~500% 사이로 입력하세요. (교육용 기준)';
+  if(kind==='pl'&&o.ext.mode==='expand'&&(o.ext.rate<1||o.ext.rate>100))e.ext='1%~100% 사이로 입력하세요.';
+  o._e=e;if(Object.keys(e).length){o.adv=true;return false}return true}
+function applyGroup(g,o){Object.assign(g,{name:o.name.trim(),gtype:o.gtype==='pl'?'mall':o.gtype,mall:o.mall,url:o.url||g.url,bidMode:o.bidMode,bid:o.bid,budgetMode:o.budgetMode,budget:o.budgetMode==='amt'?o.budget:0,media:o.media,cb:o.cb,pcW:o.pcW,moW:o.moW,ext:o.ext,maxGen:o.maxGen,showMode:o.showMode})}
+function modalGroup(cid,gid){const c=findC(cid),g=findG(c,gid);FORM=groupToForm(g);
+  openModal({title:'광고그룹 수정',size:'xw',body:()=>`<div class="fd">광고그룹 수정 팝업은 캡처가 없어 ‘새 광고그룹 만들기’ 화면 항목으로 구성했습니다. ${EST}</div>`+groupForm('FORM',FORM,g.kind,{edit:true}),save:`saveGroup('${cid}','${gid}')`})}
+function saveGroup(cid,gid){const c=findC(cid),g=findG(c,gid);if(!g){closeM();render();return toast('광고그룹을 찾을 수 없습니다. 다시 열어 주세요.')}if(!validGroup(FORM,g.kind,c,gid))return rf();applyGroup(g,FORM);save();closeM();render();toast('광고그룹 정보를 수정했습니다.')}
+
+/* ===== 광고 만들기 마법사 ===== */
+let W=null;
+function startCreate(type,cid){const kind=type==='파워링크'?'pl':'shop';
+  W={type,kind,step:cid?2:1,cid:cid||null,gid:null,c:newCampForm(type),g:null,s3:null,made:0};
+  if(cid){W.g=newGroupForm(kind,findC(cid).name);const n=findC(cid).groups.length+1;W.g.name=`${findC(cid).name}_광고그룹#${n}`}
+  go({p:'create'})}
+function wzLeave(){if(!confirm('작성 중인 내용은 저장되지 않습니다. 이미 저장한 단계(캠페인·광고그룹)는 유지됩니다.'))return;W=null;typeFilter=null;go({p:'camps'})}
+function stepper(){const s3=W.kind==='pl'?'키워드/소재':(W.step>=3?'광고 소재':'키워드/소재');const L=['캠페인','광고 그룹',s3,'광고 만들기 완료'];
+  return`<div class="stepper">${L.map((t,i)=>{const n=i+1;const cls=n<W.step?'done':n===W.step?'cur':'';return`<span class="stp ${cls}"><i>${n<W.step?'✓':n}</i>${t}</span>${n<4?'<span class="stpsep">›</span>':''}`}).join('')}</div>`}
+function pageCreate(){if(!W||(W.step>1&&!findC(W.cid))||(W.step>2&&!findG(findC(W.cid),W.gid))){W=null;go({p:'camps'});return''}
+  let body='',foot='';
+  if(W.step===1){const same=S.camps.filter(c=>c.type===W.type);
+    body=`<div class="wzh"><div><h2>${W.type} 캠페인 만들기</h2><p class="desc">캠페인은 일련의 마케팅 활동을 목적(광고의 유형, 기간, 예산) 기준으로 묶어서 관리하는 단위입니다.<br>광고 목적에 따라 광고가 노출되는 위치를 확인한 다음 캠페인 유형을 선택해 캠페인을 생성하세요.</p></div>
+     <details class="dd"><summary class="btn" style="background:var(--sub);border:0">등록 캠페인 불러오기 ▾</summary><div class="menu rt">${same.length?same.map(c=>`<button onclick="wzLoadCamp('${c.id}')">${esc(c.name)}</button>`).join(''):'<div class="hint" style="padding:8px">등록된 캠페인이 없습니다.</div>'}</div></details></div>`+campForm('W.c',W.c);
+    foot=`<button onclick="wzLeave()">취소</button><button class="pri" onclick="wzStep1()">저장하고 계속하기</button>`}
+  else if(W.step===2){const c=findC(W.cid);
+    body=`<p class="desc">광고 그룹은 광고의 운영과 효과 분석, 입찰을 진행하는 단위입니다.<br>광고 그룹을 기준으로 누구에게(타겟팅) 무엇을 보여 줄 것인가(소재)를 확인한 다음 광고 그룹을 생성하세요.</p><span class="lk" style="font-size:12px">자세히 보기</span>
+     <h2 style="font-size:20px;margin:22px 0 0">새 광고그룹 만들기</h2><div class="hint">캠페인: ${esc(c.name)}</div>`+groupForm('W.g',W.g,W.kind);
+    foot=`<button onclick="wzPrev()">이전 단계</button><button onclick="wzLeave()">취소</button><button class="pri" onclick="wzStep2()">저장하고 계속하기</button>`}
+  else if(W.step===3){if(W.kind==='shop'){body=shopStep3();foot=`<button onclick="wzPrev()">이전 단계</button><button onclick="wzLeave()">취소</button><button class="pri" ${W.s3.sel.length?'':'disabled'} onclick="wzMakeShop()">광고 만들기</button>`}
+    else{body=plStep3();foot=`<button onclick="wzPrev()">이전 단계</button><button onclick="wzLeave()">취소</button><button id="mkBtn" class="pri" ${plReady()?'':'disabled'} onclick="wzMakePl()">광고 만들기</button>`}}
+  else{const c=findC(W.cid),g=findG(c,W.gid);
+    body=`<div class="done"><div class="ok">✓</div><h2 style="margin:0">광고 만들기가 완료되었습니다. ${EST}</h2><p class="desc">등록한 소재는 검토를 거친 뒤 노출됩니다. (연습 광고센터에서는 바로 ‘운영 가능’으로 표시됩니다.)</p>
+     <dl><dt>캠페인</dt><dd>${esc(c.name)}</dd><dt>광고그룹</dt><dd>${esc(g.name)}</dd><dt>${W.kind==='pl'?'키워드 / 소재':'등록한 소재'}</dt><dd>${W.kind==='pl'?`${g.kws.length}개 / ${g.tads.length}개`:`${g.ads.length}개`}</dd></dl></div>`;
+    foot=`<button onclick="startCreate('${W.type}','${c.id}')">이 캠페인에 광고그룹 추가</button><button class="pri" onclick="const a='${c.id}',b='${g.id}';W=null;openGroup(a,b)">광고그룹으로 이동</button>`}
+  return`<div class="wz">${W.step<4?`<button class="wzback" onclick="${W.step===1?'wzLeave()':'wzPrev()'}">← 돌아가기</button>`:''}${stepper()}${body}<div class="wzfoot">${foot}</div></div>`}
+function wzLoadCamp(cid){W.cid=cid;W.step=2;const c=findC(cid);W.g=newGroupForm(W.kind,c.name);W.g.name=`${c.name}_광고그룹#${c.groups.length+1}`;render();window.scrollTo&&window.scrollTo(0,0)}
+function wzPrev(){if(W.step===2){if(W.cid){const c=findC(W.cid);W.c={...newCampForm(W.type),name:c.name,budgetMode:c.budgetMode,budget:c.budget,even:c.even,periodMode:c.periodMode,start:c.start,end:c.end}}W.step=1}else if(W.step===3){W.step=2;if(W.gid)W.g=groupToForm(findG(findC(W.cid),W.gid))}render();window.scrollTo&&window.scrollTo(0,0)}
+function wzStep1(){if(W.cid&&!findC(W.cid))W.cid=null;if(!validCamp(W.c,W.cid))return render();
+  if(W.cid)applyCamp(findC(W.cid),W.c);else{const c=mkCamp(W.c.name.trim(),W.type,'검색광고',{m:Z(),share:Array(7).fill(1/7)},[]);applyCamp(c,W.c);S.camps.push(c);W.cid=c.id}
+  save();if(!W.g)W.g=newGroupForm(W.kind,findC(W.cid).name);W.step=2;render();window.scrollTo&&window.scrollTo(0,0);toast('캠페인을 저장했습니다.')}
+function wzStep2(){const c=findC(W.cid);if(!c){W=null;toast('캠페인을 찾을 수 없어 처음부터 다시 시작합니다.');return go({p:'camps'})}if(!validGroup(W.g,W.kind,c,W.gid))return render();
+  let g=W.gid&&findG(c,W.gid);if(!g){g=baseGroup(W.kind,W.g.name,W.g.bid);g.share=Array(7).fill(1/7);g.age=AGES.map((k,i)=>({k,on:i!==0,fixed:i===0,w:100,m:Z()}));g.gen=['남성','여성','알 수 없음'].map(k=>({k,on:true,w:100,m:Z()}));g.day=DAYS.map(Z);c.groups.push(g);W.gid=g.id}
+  applyGroup(g,W.g);save();W.step=3;
+  W.s3=W.kind==='shop'?{field:'name',op:'AND',q:'',order:'recent',useCat:false,cat1:'',cat2:'',incBad:false,exclIn:false,searched:false,page:1,sel:[],view:'grid'}:{kw:'',tab:'grp',kq:'',kqRun:'',adType:'single',proto:'https://',pc:(g.url||'').replace(/^https?:\/\//,''),mo:(g.url||'').replace(/^https?:\/\//,''),title:'',desc:'',review:'no',rtext:''};
+  render();window.scrollTo&&window.scrollTo(0,0);toast('광고그룹을 저장했습니다.')}
+/* 쇼핑 3단계 */
+const CATS=[...new Set(PRODUCTS.map(p=>p.cat.split('>').slice(0,2).join('>')))];
+function shopSearch(){const s=W.s3;const terms=s.q.split(',').map(t=>t.trim()).filter(Boolean);const g=findG(findC(W.cid),W.gid);
+  let L=PRODUCTS.filter(p=>{if(!s.incBad&&!p.ok)return false;if(s.exclIn&&g.ads.some(a=>a.pid===p.pid))return false;if(s.useCat&&s.cat1&&!p.cat.startsWith(s.cat1))return false;
+    if(!terms.length)return true;const v=s.field==='name'?p.name:s.field==='shop'?p.shopId:p.mallId;return s.op==='AND'?terms.every(t=>v.includes(t)):terms.some(t=>v.includes(t))});
+  if(s.order==='recent')L.sort((a,b)=>b.inflow-a.inflow);else if(s.order==='name')L.sort((a,b)=>a.name.localeCompare(b.name,'ko'));else L.sort((a,b)=>a.price-b.price);return L}
+function shopStep3(){const s=W.s3;const res=s.searched?shopSearch():[];const pages=Math.max(1,Math.ceil(res.length/10));if(s.page>pages)s.page=pages;const pg=res.slice((s.page-1)*10,s.page*10);
+  return`<h2 style="font-size:20px;margin:0 0 20px">광고만들기 (소재)</h2>
+  <div style="display:flex;justify-content:space-between"><div class="fl" style="font-size:16px">상품 검색</div><span class="lk" style="font-size:12px">자세히 보기</span></div><div class="fd">검색할 조건을 입력하세요. (두 개 이상의 기준도 선택 가능)</div>
+  <div class="searchbox"><div class="fl"><span class="req">*</span>검색 조건 설정</div>
+   <div class="row"><select aria-label="검색 기준" onchange="W.s3.field=this.value">${[['name','상품명'],['shop','쇼핑상품 ID'],['mall','몰상품 ID']].map(([v,t])=>`<option value="${v}" ${s.field===v?'selected':''}>${t}</option>`).join('')}</select><span>쉼표 입력시</span><select aria-label="쉼표 조건" onchange="W.s3.op=this.value"><option ${s.op==='AND'?'selected':''}>AND</option><option ${s.op==='OR'?'selected':''}>OR</option></select></div>
+   <input type="text" aria-label="검색어" placeholder="전체 상품명 또는 상품명의 일부를 입력하여 검색할 수 있습니다. 쉼표(,)로 구분한 키워드를 모두 포함하는 상품을 검색합니다." value="${esc(s.q)}" oninput="W.s3.q=this.value" onkeydown="if(event.key==='Enter'){W.s3.searched=true;W.s3.page=1;render()}">
+   <div class="row"><span>불러오기 조건</span><select aria-label="불러오기 조건" onchange="W.s3.order=this.value">${[['recent','최신 유입일순'],['name','상품명순'],['price','낮은 가격순']].map(([v,t])=>`<option value="${v}" ${s.order===v?'selected':''}>${t}</option>`).join('')}</select></div>
+   <div style="font-weight:700;margin-top:14px">추가 검색 조건 설정</div>
+   <div class="row"><label class="rad chk"><input type="checkbox" ${s.useCat?'checked':''} onchange="W.s3.useCat=this.checked;render()"> 카테고리</label><select aria-label="네이버쇼핑 카테고리" ${s.useCat?'':'disabled'} onchange="W.s3.cat1=this.value"><option value="">네이버쇼핑 카테고리</option>${CATS.map(c=>`<option value="${c}" ${s.cat1===c?'selected':''}>${c.replace('>',' > ')}</option>`).join('')}</select><select aria-label="전체 카테고리" disabled><option>전체 카테고리</option></select></div>
+   <label class="rad chk"><input type="checkbox" ${s.incBad?'checked':''} onchange="W.s3.incBad=this.checked"> 등록 불가한 상품도 포함하여 검색 <span class="inf">?</span></label>
+   <p style="font-weight:500;margin:14px 0 4px">네이버 쇼핑에 이미 노출되고 있는 상품이라도 <span class="bad">광고 등록 기준을 충족하지 못하는 상품이라면 광고 노출이 제한</span>될 수 있습니다.</p><div class="fd">반드시 등록 전에 광고 등록 기준을 확인해 주세요.</div>
+   <div style="font-size:12px;line-height:1.9"><span class="lk ul">공통 등록기준</span><br><span class="lk ul">상품이미지 등록기준</span><br><span class="lk ul">상품명 등록기준</span></div>
+   <div class="fd" style="margin-top:8px">광고 등록 및 노출제한 주의사항<br>· 면세점 카테고리에 속하면 상품은 광고할 수 없고 검색되지 않습니다.<br>· 판매조건 등 상품 자체의 속성과 무관한 내용, 동일한 문구의 반복, 특수문자(★,♥ 등)가 상품명에 확인된 경우, 광고가 노출제한될 수 있습니다.<br>· 합성 이미지, 과도하게 분할된 이미지, 로고 외의 다른 텍스트를 포함한 이미지는 노출제한될 수 있습니다.</div>
+   <div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><button class="btn" style="padding:9px 24px;background:var(--line);border:0" onclick="Object.assign(W.s3,{q:'',useCat:false,cat1:'',incBad:false});render()">↻ 입력값 지우기</button><button class="btn pri" style="padding:9px 40px" onclick="W.s3.searched=true;W.s3.page=1;render()">검색하기</button></div></div>
+  <div class="fl" style="font-size:16px;margin-top:26px">검색 결과</div>
+  <div class="toolbar"><label class="rad chk" style="font-size:12px"><input type="checkbox" ${s.exclIn?'checked':''} onchange="W.s3.exclIn=this.checked;render()"> 그룹 내 등록상품 제외</label><button class="btn" style="border-color:var(--pri);color:var(--pri)" ${res.length?'':'disabled'} onclick="addAllSearched()">+ 검색한 상품 전체 추가</button></div>
+  <div class="tbl-wrap" style="border:1px solid var(--line)"><table><thead><tr><th><button class="lk" onclick="addPage()">+ 전체 추가</button></th><th>등록가능여부</th><th>이미지</th><th>상품명 (쇼핑몰카테고리 / 네이버쇼핑카테고리)</th><th>가격</th><th>쇼핑상품 ID</th></tr></thead><tbody>
+   ${!s.searched?`<tr><td colspan="6" class="empty">검색 조건을 입력하고 ‘검색하기’를 눌러 주세요. 검색어 없이 누르면 전체 상품이 나옵니다.</td></tr>`:pg.length?pg.map(p=>{const inSel=s.sel.includes(p.pid);return`<tr><td>${p.ok?(inSel?'<span class="hint">추가됨</span>':`<button class="lk" onclick="W.s3.sel.push('${p.pid}');render()">+ 추가</button>`):''}</td><td>${p.ok?'등록가능':`<span class="bad" title="${esc(p.why)}">등록불가</span><br><small class="hint" style="white-space:normal">${esc(p.why)}</small>`}</td><td>${thumb(p,48)}</td><td style="white-space:normal;min-width:260px"><span class="lk">${esc(p.name)}</span><br><small class="hint">· ${esc(p.cat.replace(/>/g,'>'))}<br>· ${esc(p.cat.replace(/>/g,' > '))}</small></td><td class="r">${fmt(p.price)}원</td><td>${p.shopId}</td></tr>`}).join(''):`<tr><td colspan="6" class="empty"><span class="emptyic">!</span>검색 결과가 없습니다.</td></tr>`}
+  </tbody></table></div>
+  ${s.searched&&res.length?`<div style="display:flex;justify-content:center;gap:6px;align-items:center;margin-top:10px">${Array.from({length:pages},(_,i)=>`<button class="btn" style="${s.page===i+1?'color:var(--pri);border-color:var(--pri)':''}" onclick="W.s3.page=${i+1};render()">${i+1}</button>`).join('')}<span class="hint">행표시: 10</span></div>`:''}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:26px"><div class="fl" style="font-size:16px">선택한 상품 (${s.sel.length}/1000)</div><div style="display:flex;gap:6px"><button class="btn red" ${s.sel.length?'':'disabled'} onclick="W.s3.sel=[];render()">🗑 모두 삭제</button><button class="btn ${s.view==='list'?'soft':''}" aria-label="목록 보기" onclick="W.s3.view='list';render()">☰</button><button class="btn ${s.view==='grid'?'soft':''}" aria-label="바둑판 보기" onclick="W.s3.view='grid';render()">▦</button></div></div>
+  <div class="selbox" style="margin-top:8px">${s.sel.length?(s.view==='grid'?s.sel.map(pid=>{const p=P(pid);return`<span class="ptile">${thumb(p)}<span>${esc(p.name)}</span><button aria-label="${esc(p.name)} 빼기" onclick="W.s3.sel=W.s3.sel.filter(x=>x!=='${pid}');render()">×</button></span>`}).join(''):s.sel.map(pid=>`<div class="mrow" style="grid-template-columns:1fr auto"><span>${esc(P(pid).name)}</span><button class="lk" onclick="W.s3.sel=W.s3.sel.filter(x=>x!=='${pid}');render()">삭제</button></div>`).join('')):'<div class="empty" style="padding:14px">선택한 상품이 없습니다.</div>'}</div>`}
+function addAllSearched(){shopSearch().filter(p=>p.ok&&!W.s3.sel.includes(p.pid)).forEach(p=>W.s3.sel.push(p.pid));render()}
+function addPage(){const res=shopSearch();res.slice((W.s3.page-1)*10,W.s3.page*10).filter(p=>p.ok&&!W.s3.sel.includes(p.pid)).forEach(p=>W.s3.sel.push(p.pid));render()}
+function wzMakeShop(){const g=findG(findC(W.cid),W.gid);let n=0;W.s3.sel.forEach(pid=>{if(!g.ads.some(a=>a.pid===pid)){g.ads.push({id:nid('ad'),pid,on:true,bid:null,m:Z(),mr:'-',pr:'-'});n++}});save();W.step=4;render();window.scrollTo&&window.scrollTo(0,0);toast(`소재 ${n}개를 등록했습니다.`)}
+/* 파워링크 3단계 */
+const REL_BASE=['한과선물세트','약과선물','전통한과','명절선물','추석선물세트','설선물세트','상견례선물','회사선물','부모님선물','답례품','수제약과','개성약과','유과','강정','정과','유자청','생강청','수제청','전통과자','한과'];
+function relOf(words){return words.map(k=>{const h=hash(k);return{k,pc:h%9000<200?'< 10':fmt(h%9000*1.3),mo:fmt((h>>>8)%60000)}})}
+function kwList(){return[...new Set(W.s3.kw.split('\n').map(s=>s.trim()).filter(Boolean))]}
+function plStep3(){const s=W.s3;const kws=kwList();const g=findG(findC(W.cid),W.gid);
+  const rel=s.tab==='grp'?relOf(REL_BASE):(s.kqRun?relOf([s.kqRun,s.kqRun+'추천',s.kqRun+'선물',s.kqRun+'가격',s.kqRun+'세트','수제'+s.kqRun,s.kqRun+'쇼핑몰',s.kqRun+'택배']):[]);
+  const tl=titleLen(s.title),dl=titleLen(s.desc);
+  return`<h2 style="font-size:20px;margin:0 0 20px">광고만들기 (키워드/소재)</h2>
+  <div class="infob">내 비즈니스에 관심이 있는 잠재 고객이 검색할 만한 키워드를 선택하세요. <span class="lk ul">자세히 보기</span></div>
+  <div class="infob">키워드를 직접 입력하거나 오른쪽 연관 키워드를 참고할 수 있습니다. 더 다양한 연관 키워드를 보기 원하면 키워드 도구로 이동하세요. <span class="lk ul" onclick="SOON('키워드 도구')">키워드 도구</span></div>
+  <div class="kwcols" style="margin-top:14px"><div class="kwl"><div class="h"><b style="font-weight:500">선택한 키워드(${kws.length} / 100)</b><button class="btn" onclick="W.s3.kw='';render()">↻ 지우기</button></div>
+   <textarea aria-label="선택한 키워드" placeholder="한 줄에 하나씩 입력하거나, 오른쪽에서 추가하세요." oninput="W.s3.kw=this.value;updMake()" onchange="render()">${esc(s.kw)}</textarea><div class="f2"><span class="lk" onclick="NA()">추가 실적 예상하기 <span class="inf">?</span></span></div></div>
+   <div class="kwr"><div class="pilltab"><button class="${s.tab==='grp'?'act':''}" onclick="W.s3.tab='grp';render()">광고그룹기준 연관키워드</button><button class="${s.tab==='kw'?'act':''}" onclick="W.s3.tab='kw';render()">키워드기준 연관키워드</button></div>
+    ${s.tab==='kw'?`<div style="display:flex;gap:6px;margin-bottom:8px"><input aria-label="연관 키워드 조회" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:7px 10px" placeholder="키워드를 입력하세요" value="${esc(s.kq)}" oninput="W.s3.kq=this.value" onkeydown="if(event.key==='Enter'){W.s3.kqRun=this.value.trim();render()}"><button class="btn" onclick="W.s3.kqRun=W.s3.kq.trim();render()">조회</button></div>`:''}
+    <div class="tbl-wrap" style="border:1px solid var(--line);max-height:330px;overflow:auto"><table><thead><tr><th><button class="lk" onclick="relAddAll(${jsq(rel.map(r=>r.k).join('|'))})">전체 추가</button></th><th>키워드</th><th class="r">월간검색수<br>PC</th><th class="r">월간검색수<br>모바일</th></tr></thead><tbody>
+    ${rel.length?rel.map(r=>`<tr><td>${kws.includes(r.k)?'<span class="hint">추가됨</span>':g.kws.some(k=>k.kw===r.k)?'<span class="hint">등록됨</span>':`<button class="lk" onclick="relAdd(${jsq(r.k)})">추가</button>`}</td><td>${esc(r.k)}</td><td class="r">${r.pc}</td><td class="r">${r.mo}</td></tr>`).join(''):`<tr><td colspan="4" class="empty"><span class="emptyic">!</span>연관 키워드가 없습니다.<br><br>이미 등록된 키워드인지 확인하거나<br>키워드를 직접 입력해 연관 키워드를 조회해 보세요.</td></tr>`}</tbody></table></div>
+    <div class="hint" style="margin-top:6px">월간검색수는 교육용 가상 수치입니다.</div></div></div>
+  ${kws.some(k=>[...k].length>25)?'<div class="err">키워드는 25자 이내로 입력하세요.</div>':''}${kws.length>100?'<div class="err">키워드는 최대 100개까지 등록할 수 있습니다.</div>':''}
+  <div class="sec"></div>
+  <div class="f"><div class="fl"><span class="req">*</span>소재 유형</div><div class="fd">등록할 소재 유형을 선택하세요.</div>
+   <div class="tcards" style="grid-template-columns:1fr 1fr">${[['resp','반응형 소재','여러 개의 제목과 설명이 노출되는 광고.<br>최대 15개의 제목과 4개의 설명을 등록할 수 있으며, 제목과 설명 입력을 돕는 생성형 AI의 아이디어 제공 기능을 사용할 수 있습니다.'],['single','단일형 소재','제목 1개와 설명 1개가 노출되는 광고']].map(([v,t,d])=>`<label class="tcard ${s.adType===v?'on':''}" style="background:var(--sub)"><h4><input type="radio" name="at" ${s.adType===v?'checked':''} onchange="W.s3.adType='${v}';render()"> ${t}</h4><p style="text-align:center">${d}</p>${ill1}</label>`).join('')}</div>
+   ${s.adType==='resp'?'<div class="redn">반응형 소재 입력 화면은 캡처를 받으면 추가합니다. 지금은 단일형 소재로 연습하세요.</div>':''}</div>
+  ${s.adType==='single'?`
+  <div class="f"><div class="fl"><span class="req">*</span>사이트 이름 <span class="inf">?</span></div><div class="inw dis"><input disabled aria-label="사이트 이름" value="하늘농원 공식몰"><span class="cnt"><b>7</b>/10</span></div></div>
+  <div class="f"><div class="fl"><span class="req">*</span>표시 URL (PC) <span class="inf">?</span></div><div class="inw dis"><input disabled aria-label="표시 URL PC" value="${esc(g.url)}"></div></div>
+  <div class="f"><div class="fl"><span class="req">*</span>연결 URL (PC) <span class="inf">?</span></div><div style="display:flex;gap:6px"><select class="selw" style="width:110px" aria-label="프로토콜" onchange="W.s3.proto=this.value"><option ${s.proto==='https://'?'selected':''}>https://</option><option ${s.proto==='http://'?'selected':''}>http://</option></select><div class="inw" style="flex:1"><input aria-label="연결 URL PC" value="${esc(s.pc)}" oninput="W.s3.pc=this.value;updMake()" onchange="render()"></div></div>${s.pc&&!urlOk(s.pc,g.url)?'<div class="err">표시 URL과 같은 도메인의 주소를 입력하세요.</div>':''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>표시 URL (모바일) <span class="inf">?</span></div><div class="inw dis"><input disabled aria-label="표시 URL 모바일" value="${esc(g.url)}"></div></div>
+  <div class="f"><div class="fl"><span class="req">*</span>연결 URL (모바일) <span class="inf">?</span></div><div style="display:flex;gap:6px"><select class="selw" style="width:110px" aria-label="프로토콜 모바일"><option>https://</option><option>http://</option></select><div class="inw" style="flex:1"><input aria-label="연결 URL 모바일" value="${esc(s.mo)}" oninput="W.s3.mo=this.value;updMake()" onchange="render()"></div></div>${s.mo&&!urlOk(s.mo,g.url)?'<div class="err">표시 URL과 같은 도메인의 주소를 입력하세요.</div>':''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>제목</div><div style="display:flex;gap:6px"><div class="inw ${tl<1||tl>15?'err':''}" style="flex:1"><input id="adTitle" aria-label="제목" maxlength="60" value="${esc(s.title)}" oninput="W.s3.title=this.value;liveLen(this,15);updMake()" onchange="render()"><span class="cnt"><b>${tl}</b>/15</span></div><button class="btn pri" onclick="modalKwIns('title')">+ 키워드삽입</button></div>${tl<1?'<div class="err">1자 이상 입력하세요.</div>':tl>15?'<div class="err">15자 이내로 입력하세요.</div>':''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>설명</div><div style="display:flex;gap:6px"><div class="inw ${dl<20||dl>45?'err':''}" style="flex:1"><input id="adDesc" aria-label="설명" maxlength="120" value="${esc(s.desc)}" oninput="W.s3.desc=this.value;liveLen(this,45);updMake()" onchange="render()"><span class="cnt"><b>${dl}</b>/45</span></div><button class="btn pri" onclick="modalKwIns('desc')">+ 키워드삽입</button></div>${dl<20?'<div class="err">20자 이상 입력하세요.</div>':dl>45?'<div class="err">45자 이내로 입력하세요.</div>':''}</div>
+  <div class="sec"><h3 style="font-size:18px;margin:0">검토 요청</h3><div class="fd" style="margin-top:6px">소재 등록시 검토 담당자에게 전달할 서류나 내용이 있나요?</div><div style="display:flex;gap:18px"><label class="rad"><input type="radio" name="rv" ${s.review==='yes'?'checked':''} onchange="W.s3.review='yes';render()"> 네</label><label class="rad"><input type="radio" name="rv" ${s.review==='no'?'checked':''} onchange="W.s3.review='no';render()"> 아니오</label></div>
+   ${s.review==='yes'?`<textarea aria-label="검토 요청 내용" style="width:100%;min-height:80px;border:1px solid var(--line);border-radius:6px;padding:8px" placeholder="검토 담당자에게 전달할 내용을 입력하세요. ${'(추정)'}" oninput="W.s3.rtext=this.value">${esc(s.rtext)}</textarea>`:''}</div>`:''}
+  ${!plReady()?`<div class="hint" style="margin-top:10px">‘광고 만들기’ 조건: 키워드 1개 이상, 제목 1~15자, 설명 20~45자, 연결 URL 입력.</div>`:''}`}
+function updMake(){const b=document.getElementById('mkBtn');if(b)b.disabled=!plReady()}
+function titleLen(t){return[...String(t).replace(/\{키워드:([^}]*)\}/g,'$1')].length}
+function liveLen(el,max){const w=el.closest('.inw');const n=titleLen(el.value);w.querySelector('.cnt').innerHTML=`<b>${n}</b>/${max}`}
+function urlOk(u,base){const d=String(base).replace(/^https?:\/\//,'').split('/')[0];return String(u).replace(/^https?:\/\//,'').startsWith(d)}
+function plReady(){const s=W.s3;const g=findG(findC(W.cid),W.gid);const kws=kwList();const tl=titleLen(s.title),dl=titleLen(s.desc);
+  return s.adType==='single'&&kws.length>=1&&kws.length<=100&&kws.every(k=>[...k].length<=25)&&tl>=1&&tl<=15&&dl>=20&&dl<=45&&s.pc&&s.mo&&urlOk(s.pc,g.url)&&urlOk(s.mo,g.url)}
+function relAdd(k){const l=kwList();if(!l.includes(k))W.s3.kw=l.concat(k).join('\n');render()}
+function relAddAll(str){const l=kwList();str.split('|').forEach(k=>{if(k&&!l.includes(k))l.push(k)});W.s3.kw=l.join('\n');render()}
+function modalKwIns(field){FORM={alt:''};openModal({title:'키워드 삽입 '+'',body:()=>`<p class="desc">검색한 키워드가 제목·설명에 자동으로 들어갑니다. 글자 수 제한을 넘는 키워드가 검색되면 아래 ‘대체 키워드’가 대신 노출됩니다. ${EST}</p><div class="fld"><label>대체 키워드</label><input type="text" aria-label="대체 키워드" maxlength="15" oninput="FORM.alt=this.value"></div><div id="merr" class="err"></div>`,save:`insKw('${field}')`,saveLabel:'삽입'})}
+function insKw(field){const a=FORM.alt.trim();if(!a){document.getElementById('merr').textContent='대체 키워드를 입력하세요.';return}W.s3[field]+=`{키워드:${a}}`;closeM();render()}
+function wzMakePl(){if(!plReady())return;const g=findG(findC(W.cid),W.gid);const s=W.s3;let n=0;
+  kwList().forEach(k=>{if(!g.kws.some(x=>x.kw===k)){g.kws.push({id:nid('k'),kw:k,on:true,bid:null,m:Z(),rank:'-'});n++}});
+  g.tads.push({id:nid('ta'),on:true,type:'단일형',title:s.title,desc:s.desc,url:s.proto+s.pc,m:Z()});save();W.step=4;render();window.scrollTo&&window.scrollTo(0,0);toast(`키워드 ${n}개와 소재 1개를 등록했습니다.`)}
+
+/* ===== ADVoost 쇼핑 (디스플레이) ===== */
+let A=null;
+function startAdv(){const d=new Date();A={step:1,name:`ADVoost 쇼핑#${String(d.getFullYear()).slice(2)}${p2(d.getMonth()+1)}${p2(d.getDate())}${p2(d.getHours())}${p2(d.getMinutes())}`,url:'',brand:'',track:'',budget:300000,boostOff:false,start:isoD(TODAY),end:'',noEnd:true,sched:'always',more:true,_e:{}};go({p:'adv'})}
+function pageAdv(){if(!A){go({p:'camps'});return''}const e=A._e;
+  if(A.step===2)return`<div class="wz"><div class="done"><div class="ok" style="background:var(--violet)">…</div><h2 style="margin:0">다음 단계(애셋 그룹 설정) 화면은 아직 없습니다</h2><p class="desc">ADVoost 쇼핑 캠페인 만들기 1단계까지 연습할 수 있습니다. 다음 단계 화면을 캡처해 주시면 이어서 만듭니다.<br>연습 광고센터에서는 이 상태로 캠페인을 저장하지 않습니다.</p></div><div class="wzfoot"><button onclick="A.step=1;render()">이전 단계</button><button class="pri" onclick="A=null;typeFilter='ADVoost 쇼핑';go({p:'camps'})">ADVoost 쇼핑 목록으로</button></div></div>`;
+  return`<div class="wz"><div class="gbox" style="display:inline-block;font-size:12px;margin-bottom:14px"><b>● 캠페인 이름</b><br>· 캠페인 설정<br>· 게재 일정</div>
+  <div class="wzh"><div><h2>ADVoost 쇼핑 캠페인 만들기</h2><p class="desc">캠페인 목적은 광고를 본 사람들에게 유도하고자 하는 행동이며, 목적에 따라 옵션이 다르게 제공될 수 있습니다.<br>캠페인 목적 및 대표URL 등은 캠페인 저장 후 수정이 불가하므로 광고 목적에 따라 정확히 설정해 주세요.</p></div><details class="dd"><summary class="btn" style="background:var(--sub);border:0">기존 캠페인 불러오기 ▾</summary><div class="menu rt"><div class="hint" style="padding:8px">불러올 캠페인이 없습니다.</div></div></details></div>
+  <div class="f"><div class="fl" style="justify-content:space-between"><span><span class="req">*</span>캠페인 이름</span><span class="hint" style="font-weight:400"><span class="req">*</span> 표기는 필수 입력 항목입니다.</span></div><div class="inw ${e.name?'err':''}"><input aria-label="캠페인 이름" maxlength="128" value="${esc(A.name)}" oninput="A.name=this.value;cnt(this)"><span class="cnt"><b>${[...A.name].length}</b>/128</span></div>${e.name?`<div class="err">${e.name}</div>`:''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>대표 URL</div><div class="fd">대표 URL은 광고주 브랜드의 사이트 주소를 의미하며, 광고주 정보 확인 및 광고 전송 제어를 위한 용도로 사용됩니다.<br>승인된 비즈채널 URL만 선택하실 수 있습니다.<br>대표 URL로 선택된 비즈 채널에 인증된 네이버 쇼핑몰의 상품 정보를 활용하여 광고가 집행됩니다. <span class="lk ul">비즈채널 관리 바로가기</span></div>
+   <select class="selw" aria-label="대표 URL" onchange="A.url=this.value"><option value="">대표 URL을 선택하세요.</option><option value="s" ${A.url?'selected':''}>https://smartstore.example.com/haneul</option></select>${e.url?`<div class="err">${e.url}</div>`:''}
+   <div class="infob gray" style="margin-top:10px"><ul><li>ADVoost 쇼핑 캠페인 등록 시 동일한 스토어에 대한 부스트 업 캠페인이 자동 생성됩니다. 부스트 업 캠페인은 ADVoost 쇼핑 캠페인의 예산 일부를 사용해 네이버 외 더 다양한 외부 매체에 광고를 노출합니다.</li><li>일부 외부 매체의 경우 광고 소재가 해당 매체에 맞게 전송되며, 광고 지표 및 광고비는 리포트에 실시간 반영되지 않을 수 있으므로 유의해 주시기 바랍니다.</li></ul></div></div>
+  <div class="f"><div class="fl">브랜드</div><div class="fd">여러 브랜드를 보유하신 경우, 본 캠페인의 대상 브랜드를 선택해 주세요. <span class="lk ul">브랜드 설정하기</span></div><select class="selw" aria-label="브랜드"><option>브랜드 미설정</option></select></div>
+  <div class="f"><div class="fl"><span class="req">*</span>전환 추적 대상</div><div class="fd">선택한 전환 추적 대상을 기준으로 보고서를 제공합니다. <span class="lk ul">전환 추적 관리 바로가기</span></div><select class="selw" aria-label="전환 추적 대상" onchange="A.track=this.value"><option value="">전환 추적 대상을 선택하세요.</option><option value="s" ${A.track?'selected':''}>하늘농원 (https://smartstore.example.com/haneul)</option></select>${e.track?`<div class="err">${e.track}</div>`:''}</div>
+  <div class="f"><div class="fl"><span class="req">*</span>최적화 전환 유형</div><select class="selw" disabled aria-label="최적화 전환 유형"><option>구매완료</option></select>
+   <div class="infob gray" style="margin-top:8px">· 학습 완료를 위해 전환 가치 최대화 입찰 전략은 1주 이내 유효한 전환 가치를 가진 구매 완료 전환 30건이 필요합니다. 원활한 학습을 위해 광고 집행 중 잦은 설정 변경은 지양해 주세요.<br>(캠페인 또는 애셋 그룹 장시간 OFF, 애셋 그룹 및 아이템 세트 설정 변경 등)</div></div>
+  <div class="f"><div class="fl"><span class="req">*</span>예산 <span class="inf">?</span></div><div class="fd">예산이 너무 작을 경우 자동입찰 머신러닝에 필요한 학습이 충분히 이루어지지 않을 수 있습니다. 적절한 예산을 설정해 주세요.</div>
+   <div style="display:flex;gap:10px;align-items:center"><span>하루예산</span><div class="inw ${e.budget?'err':''}" style="flex:1"><input class="rt" aria-label="하루예산" value="${fmt(A.budget)}" oninput="A.budget=num(this.value)" onblur="this.value=fmt(num(this.value))"><span class="u">원</span></div></div>${e.budget?`<div class="err">${e.budget}</div>`:''}
+   ${A.boostOff?'':`<div class="infob" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>애드부스트 캠페인의 예산을 부스트 업 캠페인과 공유해 운영할 수 있습니다.</b><br>부스트 업 캠페인을 켜고, 검증된 외부 지면에서 구매 가능성이 높은 고객들을 더 많이 만나보세요.</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><button class="bx lk" aria-label="안내 닫기" onclick="A.boostOff=true;render()">×</button><button class="btn pri" onclick="toast('부스트 업 캠페인을 켰습니다. (연습)')">캠페인 켜기</button></div></div>`}</div>
+  <div class="sec"><div class="sech" onclick="A.more=!A.more;render()"><h3>캠페인 추가 설정</h3><span>${A.more?'︿':'﹀'}</span></div>
+   ${A.more?`<div class="f"><div class="fl"><span class="req">*</span>기간 <span class="inf">?</span></div><div style="font-size:12px;margin:8px 0 4px">시작일시</div><input type="date" aria-label="시작일시" value="${A.start}" onchange="A.start=this.value" style="border:1px solid var(--line);border-radius:6px;padding:8px">
+    <div style="font-size:12px;margin:12px 0 4px">종료일시</div><input type="date" aria-label="종료일시" value="${A.end}" ${A.noEnd?'disabled':''} onchange="A.end=this.value" style="border:1px solid var(--line);border-radius:6px;padding:8px">
+    <label class="rad chk"><input type="checkbox" ${A.noEnd?'checked':''} onchange="A.noEnd=this.checked;render()"> 없음(계속 게재) <span class="inf">?</span></label>${e.end?`<div class="err">${e.end}</div>`:''}</div>
+   <div class="f"><div class="fl"><span class="req">*</span>상세 일정 <span class="inf">?</span></div><div style="display:flex;gap:18px;flex-wrap:wrap"><label class="rad"><input type="radio" name="sc" ${A.sched==='always'?'checked':''} onchange="A.sched='always';render()"> 항상 게재</label><label class="rad"><input type="radio" name="sc" ${A.sched==='set'?'checked':''} onchange="A.sched='set';render()"> 요일 및 시간 설정에 따라 게재 ﹀</label></div>${A.sched==='set'?`<div class="hint">요일 및 시간 설정 화면은 캡처를 받으면 추가합니다.</div>`:''}</div>`:''}</div>
+  <div class="wzfoot"><button onclick="if(confirm('작성 중인 내용은 저장되지 않습니다.')){A=null;go({p:'camps'})}">취소</button><button class="pri" onclick="advNext()">다음</button></div></div>`}
+function advNext(){const e={};if(!A.name.trim())e.name='캠페인 이름을 입력하세요.';if(!A.url)e.url='대표 URL을 선택하세요.';if(!A.track)e.track='전환 추적 대상을 선택하세요.';if(A.budget<1000)e.budget='하루예산을 입력하세요. (교육용 최소 1,000원)';if(!A.noEnd&&(!A.end||A.end<A.start))e.end='종료일시를 확인하세요.';A._e=e;if(Object.keys(e).length)return render();A.step=2;render();window.scrollTo&&window.scrollTo(0,0)}
+
+/* ===== 권한 관리 ===== */
+let SHOWID=false;
+const maskId=id=>SHOWID?id:id.slice(0,3)+'*'.repeat(Math.max(3,id.length-3));
+function pagePerm(){const got=V.s!=='inv';
+  let tbl;if(V.t!=='mem')tbl=`<div class="empty"><span class="emptyic">!</span>${V.t==='ad'?'광고 계정 연동':'관리 계정 연동'} 화면은 캡처를 받으면 추가합니다.</div>`;
+  else if(got)tbl=table('mem',[{k:'id',label:'회원 ID',h:r=>maskId(r.x.id)},{k:'lv',label:'권한 레벨 '+EST,h:r=>r.x.level==='마스터'?'마스터':`<select aria-label="권한 레벨" style="border:0;background:none" onchange="S.members[${r.i}].level=this.value;save();toast('권한 레벨을 변경했습니다.')">${['관리','운영','조회'].map(l=>`<option ${r.x.level===l?'selected':''}>${l}</option>`).join('')}</select>`},{k:'j',label:'가입 일자',h:r=>r.x.joined},{k:'s',label:'회원 상태',h:r=>r.x.status},{k:'m',label:'관리',h:r=>r.x.level==='마스터'?'<span class="hint">-</span>':`<button class="btn" onclick="delMember(${r.i})">권한 해제</button>`}],S.members.map((x,i)=>({id:'m'+i,i,x})));
+  else tbl=table('inv',[{k:'id',label:'회원 ID',h:r=>maskId(r.x.id)},{k:'lv',label:'권한 레벨 '+EST,h:r=>r.x.level},{k:'d',label:'초대 일자',h:r=>r.x.at},{k:'s',label:'상태',h:()=>'수락 대기'},{k:'m',label:'관리',h:r=>`<button class="btn" onclick="cancelInv(${r.i})">초대 취소</button> <button class="btn soft" onclick="acceptInv(${r.i})">수락 처리(연습)</button>`}],S.invites.map((x,i)=>({id:'v'+i,i,x})),{empty:'초대 중인 회원이 없습니다.'});
+  return`<div class="hint">광고 계정 관리</div><div class="ttl" style="margin-top:2px">권한 관리</div>
+  <div class="ptabs">${[['mem','회원 관리'],['ad','광고 계정 연동'],['mgr','관리 계정 연동']].map(([k,t])=>`<button class="${V.t===k?'act':''}" onclick="V.t='${k}';render()">${t}</button>`).join('')}</div>
+  ${V.t==='mem'?`<div class="pseg"><button class="${got?'act':''}" onclick="V.s='got';render()">권한 받은 회원</button><button class="${got?'':'act'}" onclick="V.s='inv';render()">초대 중인 회원</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:26px 0 8px;flex-wrap:wrap;gap:8px"><span>${got?`권한 받은 회원 <b class="good">${S.members.length}</b>`:`초대 중인 회원 <b class="good">${S.invites.length}</b>`}</span><span style="display:flex;gap:6px"><button class="btn" onclick="SHOWID=!SHOWID;render()">${SHOWID?'◎ 정보 가리기':'⊘ 가려진 정보 보기'}</button><button class="btn pri" onclick="modalInvite()">+ 회원 초대</button></span></div>`:''}
+  <div class="card" style="padding:0">${tbl}</div>
+  <div class="infob gray" style="margin-top:14px">연습 흐름: ‘회원 초대’ → 네이버 ID 입력 → ‘가입 여부 조회’ → 확인 → ‘초대 중인 회원’에서 상태 확인 → 상대가 수락하면 ‘권한 받은 회원’으로 이동합니다. 실제로는 초대받은 사람이 직접 수락해야 하며, 여기서는 ‘수락 처리(연습)’ 버튼으로 대신합니다. 권한 레벨 명칭은 교육용 예시입니다.</div>`}
+function delMember(i){if(!confirm('이 회원의 권한을 해제합니다.'))return;S.members.splice(i,1);save();render()}
+function cancelInv(i){S.invites.splice(i,1);save();render();toast('초대를 취소했습니다.')}
+function acceptInv(i){const v=S.invites.splice(i,1)[0];S.members.push({id:v.id,level:v.level,joined:dstr(new Date()),status:'정상'});save();V.s='got';render();toast('초대가 수락되어 권한 받은 회원에 추가되었습니다.')}
+function modalInvite(){FORM={id:'',ok:false,msg:'',level:'운영'};openModal({title:'회원 초대',body:()=>`<p class="desc" style="color:var(--ink)">회원으로 초대할 회원 ID(네이버ID)를 정확히 입력해 주세요.</p>
+  <div style="display:flex;gap:6px"><input aria-label="초대할 네이버 ID" style="flex:1;border:1px solid var(--line);border-radius:4px;padding:8px 10px" placeholder="초대받을 회원 ID(네이버ID) 를 입력해주세요" value="${esc(FORM.id)}" oninput="FORM.id=this.value.trim();FORM.ok=false;document.getElementById('lkup').disabled=!this.value.trim();document.getElementById('invOk').disabled=true;document.getElementById('invMsg').textContent=''"><button id="lkup" class="btn" ${FORM.id?'':'disabled'} onclick="lookupId()">가입 여부 조회</button></div>
+  <div id="invMsg" class="${FORM.ok?'good':'err'}" style="margin-top:6px;font-size:12px">${esc(FORM.msg)}</div>
+  <div class="fld"><label>권한 레벨 ${EST}</label><select aria-label="권한 레벨" onchange="FORM.level=this.value">${['관리','운영','조회'].map(l=>`<option ${FORM.level===l?'selected':''}>${l}</option>`).join('')}</select></div>`,
+  foot:()=>`<div class="mf" style="justify-content:center"><button style="flex:0 0 120px;border:1px solid var(--line);background:var(--panel)" onclick="closeM()">취소</button><button id="invOk" class="${FORM.ok?'pri':''}" style="flex:0 0 120px" ${FORM.ok?'':'disabled'} onclick="sendInvite()">확인</button></div>`})}
+function lookupId(){const id=FORM.id;if(S.members.some(m=>m.id===id)){FORM.ok=false;FORM.msg='이미 권한을 받은 회원입니다.'}else if(S.invites.some(m=>m.id===id)){FORM.ok=false;FORM.msg='이미 초대 중인 회원입니다.'}else if(/^[a-z0-9_-]{5,20}$/.test(id)){FORM.ok=true;FORM.msg='가입된 네이버 회원입니다. 확인을 누르면 초대를 보냅니다.'}else{FORM.ok=false;FORM.msg='가입 정보를 찾을 수 없는 ID입니다. 네이버 ID(영문 소문자·숫자·_·-, 5~20자)를 정확히 입력하세요. (연습용 규칙)'}drawModal()}
+function sendInvite(){if(!FORM.ok)return;S.invites.push({id:FORM.id,level:FORM.level,at:dstr(new Date())});save();closeM();V.s='inv';render();toast('초대를 보냈습니다.')}
+
+/* ===== 기타 모달 ===== */
+function merr(t){const e=document.getElementById('merr');if(e)e.textContent=t}
+function modalBid(cid,gid){const c=findC(cid);const g=gid&&findG(c,gid);const min=c.type==='파워링크'?70:50;FORM={bid:g?g.bid:''};
+  openModal({title:'기본 입찰가 변경',body:()=>`<p>${gid?esc(g.name):`선택한 광고그룹 ${sset('grps').size}개`}의 기본 입찰가를 변경합니다. ${EST}</p><div class="fld"><label>기본 입찰가</label><div><input type="number" aria-label="기본 입찰가" step="10" value="${FORM.bid}" oninput="FORM.bid=num(this.value)"> 원<div class="hint">${min}원 ~ 100,000원, 10원 단위</div></div></div><div id="merr" class="err"></div>`,save:`saveBid('${cid}',${gid?`'${gid}'`:'null'},${min})`})}
+function saveBid(cid,gid,min){const c=findC(cid);if(!bidOk(FORM.bid,min))return merr(`${min}원~100,000원, 10원 단위로 입력하세요.`);(gid?[gid]:[...sset('grps')]).forEach(id=>{const g=findG(c,id);g.bid=FORM.bid;g.bidMode='manual'});save();closeM();render();toast('기본 입찰가를 변경했습니다.')}
+function modalItemBid(list,id){const[c,g]=cg();const a=id&&itemById(list,id);const w=list==='kws'?'키워드':'소재';const min=g.kind==='pl'?70:50;FORM={own:!!(a&&a.bid!=null),bid:a&&a.bid!=null?a.bid:g.bid};
+  openModal({title:`${w} 입찰가 변경`,body:()=>`<p>${a?esc(a.kw||P(a.pid).name):`선택한 ${w} ${sset(list).size}개`} ${EST}</p>
+  <label class="rad"><input type="radio" name="ab" ${FORM.own?'':'checked'} onchange="FORM.own=false"> 광고그룹 기본 입찰가 사용 (${fmt(g.bid)}원)</label><label class="rad"><input type="radio" name="ab" ${FORM.own?'checked':''} onchange="FORM.own=true"> ${w} 입찰가 직접 입력</label>
+  <div style="margin-left:24px"><input type="number" aria-label="입찰가" step="10" value="${FORM.bid}" oninput="FORM.bid=num(this.value)" style="border:1px solid var(--line);border-radius:5px;padding:7px 10px"> 원</div><div id="merr" class="err"></div>`,save:`saveItemBid('${list}',${id?`'${id}'`:'null'},${min})`})}
+function saveItemBid(list,id,min){if(FORM.own&&!bidOk(FORM.bid,min))return merr(`${min}원~100,000원, 10원 단위로 입력하세요.`);(id?[id]:[...sset(list)]).forEach(x=>itemById(list,x).bid=FORM.own?FORM.bid:null);save();closeM();render();toast('입찰가를 변경했습니다.')}
+function modalNewAd(){const[,g]=cg();const left=PRODUCTS.filter(p=>p.ok&&!g.ads.some(a=>a.pid===p.pid));FORM={sel:[]};
+  openModal({title:'새 소재',size:'w',body:()=>`<p class="hint">연결된 쇼핑몰(하늘농원)의 상품 중 광고할 상품을 선택하세요. 상품 검색까지 연습하려면 ‘광고 만들기’ 3단계를 이용하세요. ${EST}</p>${left.length?left.map(p=>`<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" ${FORM.sel.includes(p.pid)?'checked':''} onchange="this.checked?FORM.sel.push('${p.pid}'):FORM.sel=FORM.sel.filter(x=>x!=='${p.pid}')">${thumb(p,36)}<span>${esc(p.name)}<br><small class="hint">${fmt(p.price)}원 · ${esc(p.cat.replace(/>/g,' > '))}</small></span></label>`).join(''):'<div class="empty">추가할 수 있는 상품이 없습니다.</div>'}<div id="merr" class="err"></div>`,save:'saveNewAd()',saveLabel:'소재 등록'})}
+function saveNewAd(){const[,g]=cg();if(!FORM.sel.length)return merr('상품을 하나 이상 선택하세요.');FORM.sel.forEach(pid=>g.ads.push({id:nid('ad'),pid,on:true,bid:null,m:Z(),mr:'-',pr:'-'}));const n=FORM.sel.length;save();closeM();render();toast(`소재 ${n}개를 등록했습니다. 성과는 운영 후 쌓입니다.`)}
+function modalNewKw(){FORM={t:''};openModal({title:'새 키워드',body:()=>`<p class="hint">한 줄에 하나씩 입력하세요. ${EST}</p><textarea aria-label="키워드" style="width:100%;height:160px;border:1px solid var(--line);border-radius:6px;padding:10px" oninput="FORM.t=this.value"></textarea><div id="merr" class="err"></div>`,save:'saveNewKw()',saveLabel:'키워드 추가'})}
+function saveNewKw(){const[,g]=cg();const L=[...new Set(FORM.t.split('\n').map(s=>s.trim()).filter(Boolean))].filter(k=>!g.kws.some(x=>x.kw===k));if(!L.length)return merr('새로 추가할 키워드가 없습니다.');if(L.some(k=>[...k].length>25))return merr('키워드는 25자 이내로 입력하세요.');L.forEach(k=>g.kws.push({id:nid('k'),kw:k,on:true,bid:null,m:Z(),rank:'-'}));save();closeM();render();toast(`키워드 ${L.length}개를 추가했습니다.`)}
+function modalNewTad(){const[,g]=cg();FORM={title:'',desc:''};openModal({title:'새 소재 (단일형)',body:()=>`<p class="hint">${EST} 광고 만들기 3단계와 같은 기준(제목 1~15자, 설명 20~45자)입니다.</p><div class="f" style="margin:12px 0"><div class="fl">제목</div><div class="inw"><input aria-label="제목" maxlength="60" oninput="FORM.title=this.value;liveLen(this,15)"><span class="cnt"><b>0</b>/15</span></div></div><div class="f" style="margin:12px 0"><div class="fl">설명</div><div class="inw"><input aria-label="설명" maxlength="120" oninput="FORM.desc=this.value;liveLen(this,45)"><span class="cnt"><b>0</b>/45</span></div></div><div id="merr" class="err"></div>`,save:'saveNewTad()'})}
+function saveNewTad(){const[,g]=cg();const tl=titleLen(FORM.title),dl=titleLen(FORM.desc);if(tl<1||tl>15)return merr('제목은 1~15자로 입력하세요.');if(dl<20||dl>45)return merr('설명은 20~45자로 입력하세요.');g.tads.push({id:nid('ta'),on:true,type:'단일형',title:FORM.title,desc:FORM.desc,url:g.url,m:Z()});save();closeM();render();toast('소재를 등록했습니다.')}
+function modalExt(id){const[,g]=cg();const e=id&&itemById('exts',id);FORM={t1:e?e.t1:'',t2:e?e.t2:'',more:false,per:'always',sched:'all'};
+  const p=g.kind==='shop'&&g.ads[0]?P(g.ads[0].pid):PRODUCTS[0];
+  openModal({title:'새 확장 소재 추가 (추가홍보문구)',size:'w',body:()=>`
+  <div class="f" style="margin:10px 0 18px"><div class="fl">문구 1(필수) <span class="inf">?</span></div><div class="inw"><input aria-label="문구 1" maxlength="10" value="${esc(FORM.t1)}" oninput="FORM.t1=this.value;cnt(this);pv()"><span class="cnt"><b>${[...FORM.t1].length}</b>/10</span></div></div>
+  <div class="f" style="margin:10px 0 18px"><div class="fl">문구 2(선택) <span class="inf">?</span></div><div class="inw"><input aria-label="문구 2" maxlength="30" value="${esc(FORM.t2)}" oninput="FORM.t2=this.value;cnt(this)"><span class="cnt"><b>${[...FORM.t2].length}</b>/30</span></div></div>
+  <div class="fl">미리보기</div><div class="tbl-wrap" style="border:1px solid var(--line)"><table><thead><tr><th style="text-align:center">세로형</th><th style="text-align:center">가로형</th></tr></thead><tbody><tr>
+   <td style="text-align:center;vertical-align:top;white-space:normal"><div style="display:inline-block;text-align:left;width:130px">${thumb(p,90)}<div class="pvt" style="color:var(--orange);font-size:11px;margin-top:4px">${esc(FORM.t1||'문구 1')}</div><div style="font-size:11.5px">${esc(p.name)}</div><b>${fmt(p.price)}원</b><div class="hint">광고 · 하늘농원</div></div></td>
+   <td style="vertical-align:top;white-space:normal"><div style="display:flex;gap:10px">${thumb(p,80)}<div><div class="pvt" style="color:var(--orange);font-size:11px">${esc(FORM.t1||'문구 1')}</div><div class="good" style="font-size:13px">${esc(p.name)}</div><b>${fmt(p.price)}원</b> <span class="hint">${p.ship?'배송비 '+fmt(p.ship)+'원':'무료배송'}</span><div class="hint">광고 · 하늘농원</div></div></div></td></tr></tbody></table></div>
+  <p class="hint">ⓘ 해당 소재의 미리보기 참고용 화면이며, 실제 광고 노출매체, 기기 및 상품정보 등에 따라 달라질 수 있습니다.</p>
+  <div class="sec" style="margin-top:14px"><div class="sech" onclick="FORM.more=!FORM.more;drawModal()"><div><h3 style="font-size:16px">고급옵션</h3><div class="fd" style="margin:2px 0 0">확장 소재의 노출 일정과 노출 기간을 설정할 수 있습니다.</div></div><span>${FORM.more?'︿':'﹀'}</span></div>
+   ${FORM.more?`<div style="margin-top:10px">${EST}<div class="fl" style="margin-top:8px">노출 기간</div><label class="rad"><input type="radio" name="ep" ${FORM.per==='always'?'checked':''} onchange="FORM.per='always'"> 계속 노출</label><label class="rad"><input type="radio" name="ep" ${FORM.per==='range'?'checked':''} onchange="FORM.per='range'"> 기간 설정</label>
+    <div class="fl" style="margin-top:8px">요일/시간</div><label class="rad"><input type="radio" name="es" ${FORM.sched==='all'?'checked':''} onchange="FORM.sched='all'"> 모든 요일 및 시간</label><label class="rad"><input type="radio" name="es" ${FORM.sched==='wk'?'checked':''} onchange="FORM.sched='wk'"> 평일(월~금)만</label></div>`:''}</div><div id="merr" class="err"></div>`,save:`saveExt(${id?`'${id}'`:'null'})`})}
+function pv(){document.querySelectorAll('.pvt').forEach(el=>el.textContent=FORM.t1||'문구 1')}
+function saveExt(id){const[,g]=cg();const t1=FORM.t1.trim(),t2=FORM.t2.trim();if(!t1)return merr('문구 1을 입력하세요.');g.exts.push({id:nid('ex'),type:'추가홍보문구',t1,t2,on:true,sched:FORM.sched==='wk'?'평일(월~금)':'',m:Z()});save();closeM();render();toast(id?'편집한 내용으로 새 확장 소재를 등록했습니다.':'확장 소재를 등록했습니다.')}
+/* 제외 검색어 추가 */
+let NG={text:'',type:'일치',sort:{k:'imp',d:-1}};
+function modalNeg(){NG={text:'',type:'일치',sort:{k:'imp',d:-1}};const[,g]=cg();openModal({title:`노출 제외 ${g.kind==='pl'?'키워드':'검색어'} 추가`,size:'w',body:negBody,save:'saveNeg()'})}
+function negLines(){return[...new Set(NG.text.split('\n').map(s=>s.trim()).filter(Boolean))]}
+function negBody(){const[,g]=cg();const lines=negLines();const exist=g.neg.map(n=>n.kw);const already=lines.filter(l=>exist.includes(l)).length;
+  const t=[...g.terms].sort((a,b)=>{const k=NG.sort.k;const x=a[k],y=b[k];return(x>y?1:x<y?-1:0)*NG.sort.d});
+  const th=(k,l)=>`<th class="s ${k!=='kw'?'r':''}" onclick="NG.sort={k:'${k}',d:NG.sort.k==='${k}'?-NG.sort.d:-1};drawModal()">${l}<span class="ar">${NG.sort.k===k?(NG.sort.d>0?'▲':'▼'):'↕'}</span></th>`;
+  return`<p style="margin:0 0 10px">광고 노출을 원하지 않는 검색어를 설정할 수 있습니다.<br>상품이 노출되었던 검색어를 참고하여 제외 검색어에 추가하세요. (검색 매체 전용) <span class="lk ul">도움말</span></p>
+  <div class="negbox"><div style="display:flex;align-items:center"><b style="flex:1;text-align:center;font-weight:500;font-size:14px" id="ngh">선택한 검색어(${lines.length}/70)</b><button class="btn" onclick="NG.text='';drawModal()">↻ 모두 지우기</button></div>
+  <div style="margin:8px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap">검색 유형 : <label class="rad" style="margin:0"><input type="radio" name="nt" ${NG.type==='일치'?'checked':''} onchange="NG.type='일치'"> 일치</label><label class="rad" style="margin:0"><input type="radio" name="nt" ${NG.type==='구문'?'checked':''} onchange="NG.type='구문'"> 구문</label><span class="hint">일치: 검색어가 정확히 같을 때 제외 · 구문: 해당 문구가 포함되면 제외</span></div>
+  <textarea aria-label="제외할 검색어" placeholder="검색어를 한줄에 하나씩 입력 하세요." oninput="NG.text=this.value;updNegCount()">${esc(NG.text)}</textarea>
+  <div class="hint" id="ngc">이미 등록한 검색어 ${already} 개 / 새로 등록한 검색어 ${lines.length-already} 개</div></div>
+  <div style="display:flex;justify-content:center;gap:10px;align-items:center;margin:14px 0 8px;flex-wrap:wrap"><span>${R30}</span><span>→</span><span>${RANGE[1]}</span><span class="hint">기간의 검색어</span></div>
+  <div class="tbl-wrap"><table><thead><tr><th><button class="lk" onclick="negAddAll()">+전체추가</button></th>${th('kw','검색어')}${th('imp','노출수')}${th('clk','클릭수')}${th('cost','총비용')}${th('cvr','직접전환율(%)')}</tr></thead><tbody>
+  ${t.length?t.map(x=>`<tr><td><button class="lk" onclick="negAdd(${jsq(x.kw)})">+추가</button></td><td>${esc(x.kw)}</td><td class="r">${fmt(x.imp)}</td><td class="r">${fmt(x.clk)}</td><td class="r">${fmt(x.cost)}원</td><td class="r">${x.cvr.toFixed(2)} %</td></tr>`).join(''):'<tr><td colspan="6" class="empty">해당 기간에 노출된 검색어가 없습니다.</td></tr>'}</tbody></table></div><div id="merr" class="err"></div>`}
+function updNegCount(){const[,g]=cg();const l=negLines();const ex=g.neg.map(n=>n.kw);const a=l.filter(x=>ex.includes(x)).length;document.getElementById('ngc').textContent=`이미 등록한 검색어 ${a} 개 / 새로 등록한 검색어 ${l.length-a} 개`;document.getElementById('ngh').textContent=`선택한 검색어(${l.length}/70)`}
+function negAdd(kw){const l=negLines();if(!l.includes(kw))NG.text=l.concat(kw).join('\n');drawModal()}
+function negAddAll(){const[,g]=cg();NG.text=[...new Set(negLines().concat(g.terms.map(t=>t.kw)))].join('\n');drawModal()}
+function saveNeg(){const[,g]=cg();const ex=g.neg.map(n=>n.kw);const ad=negLines().filter(l=>!ex.includes(l));if(!ad.length)return merr('새로 등록할 검색어가 없습니다.');if(g.neg.length+ad.length>70)return merr(`제외 검색어는 광고그룹당 최대 70개입니다. (현재 ${g.neg.length}개)`);const at=nowStr();ad.forEach(kw=>g.neg.push({kw,type:NG.type,at}));save();closeM();render();toast(`제외 검색어 ${ad.length}개를 등록했습니다.`)}
+function modalW(key,i){const[,g]=cg();const x=g[key][i];FORM={w:x.w};openModal({title:'입찰 가중치 변경',body:()=>`<p>${esc(x.k)}</p><div class="fld"><label>입찰 가중치</label><div><input type="number" aria-label="입찰 가중치" step="10" value="${x.w}" oninput="FORM.w=num(this.value)"> %<div class="hint">10% ~ 500%, 10% 단위 ${EST}</div></div></div><div id="merr" class="err"></div>`,save:`saveW('${key}',${i})`})}
+function saveW(key,i){const w=FORM.w;if(w<10||w>500||w%10)return merr('10%~500%, 10% 단위로 입력하세요.');const[,g]=cg();g[key][i].w=w;save();closeM();render();toast('입찰 가중치를 변경했습니다.')}
+function modalAge(){const[,g]=cg();FORM={mode:g.ageSet?'set':'all',on:g.age.map(a=>a.on)};
+  openModal({title:'노출 연령대 변경',body:()=>`<p class="hint">노출 연령대 변경 팝업은 캡처가 없어 추정으로 구성했습니다. ${EST}</p><label class="rad"><input type="radio" name="am" ${FORM.mode==='all'?'checked':''} onchange="FORM.mode='all';drawModal()"> 모든 연령대</label><label class="rad"><input type="radio" name="am" ${FORM.mode==='set'?'checked':''} onchange="FORM.mode='set';drawModal()"> 노출 연령대 설정</label>
+  ${FORM.mode==='set'?`<div class="gbox" style="display:grid;grid-template-columns:1fr 1fr;gap:2px 10px">${g.age.map((a,i)=>`<label class="rad chk" style="margin:4px 0"><input type="checkbox" ${FORM.on[i]?'checked':''} ${a.fixed?'disabled':''} onchange="FORM.on[${i}]=this.checked"> ${a.k}${a.fixed?' <span class="hint">(노출 제외 고정)</span>':''}</label>`).join('')}</div>`:''}<div id="merr" class="err"></div>`,save:'saveAge()',saveLabel:'변경'})}
+function saveAge(){const[,g]=cg();if(FORM.mode==='all'){g.ageSet=false;g.age.forEach(a=>{if(!a.fixed){a.on=true;a.w=100}})}else{if(!FORM.on.some((v,i)=>v&&!g.age[i].fixed))return merr('연령대를 하나 이상 선택하세요.');g.ageSet=true;g.age.forEach((a,i)=>{if(!a.fixed)a.on=FORM.on[i]})}save();closeM();render();toast('노출 연령대를 변경했습니다.')}
+/* 요일/시간대 모달 */
+let TM=null;
+function modalTime(){const[,g]=cg();TM={mode:g.timeSet?'set':'all',cells:g.timeSet?g.grid.map(r=>[...r]):Array.from({length:7},()=>Array(24).fill(false)),day:'all',s:0,e:1};
+  openModal({title:'노출 요일/시간대 변경',size:'w',body:timeBody,foot:()=>`<div class="mf"><button onclick="closeM()">취소</button><button class="pri" onclick="saveTime()">변경</button></div>`})}
+function timeBody(){const set=TM.mode==='set';const rules=[];if(set)TM.cells.forEach((row,d)=>dayRanges(row).forEach(([s,e])=>rules.push({d,s,e})));
+  const shown=set?TM.cells:Array.from({length:7},()=>Array(24).fill(true));
+  return`<div style="font-weight:700;margin-top:4px">노출 요일/시간대 변경</div><div class="fd">광고를 노출할 요일/시간대를 설정하세요.</div>
+  <label class="rad"><input type="radio" name="tmm" ${set?'':'checked'} onchange="TM.mode='all';drawModal()"> 모든 요일/시간대</label><label class="rad"><input type="radio" name="tmm" ${set?'checked':''} onchange="TM.mode='set';drawModal()"> 노출 요일/시간대 설정</label>
+  ${set?`<div class="tmsel"><select aria-label="요일" onchange="TM.day=this.value">${[['all','모든 요일'],['wd','평일(월~금)'],['we','주말(토~일)'],...DAYS.map((d,i)=>[String(i),d])].map(([v,t])=>`<option value="${v}" ${TM.day===v?'selected':''}>${t}</option>`).join('')}</select>
+   <select aria-label="시작 시각" onchange="TM.s=+this.value">${Array.from({length:24},(_,h)=>`<option value="${h}" ${TM.s===h?'selected':''}>${p2(h)} 시</option>`).join('')}</select> - <select aria-label="종료 시각" onchange="TM.e=+this.value">${Array.from({length:24},(_,h)=>h+1).map(h=>`<option value="${h}" ${TM.e===h?'selected':''}>${p2(h)} 시</option>`).join('')}</select>
+   <button class="btn soft" onclick="tmAdd()">추가</button></div><div id="merr" class="err" style="margin-left:24px"></div>`:''}
+  <div class="tmw"><div class="tmbox"><div class="h"><span>광고 노출 요일/시간대</span>${set?'<button class="lk" onclick="TM.cells=TM.cells.map(r=>r.map(()=>false));drawModal()">모두 지우기</button>':''}</div>
+   ${set&&rules.length?rules.map(r=>`<div class="tmrule"><span>${DAYS[r.d]} ${p2(r.s)}시 ~ ${p2(r.e)}시</span><button aria-label="삭제" onclick="tmDel(${r.d},${r.s},${r.e})">×</button></div>`).join(''):`<div class="empty" style="padding-top:60px"><span class="emptyic">◷</span>${set?'노출할 요일/시간대를 추가하세요.':'모든 요일/시간대에 노출됩니다.'}</div>`}</div>
+   <div class="tmbox"><div class="h"><span>광고 노출 요일/시간대</span>${set?'<span class="hint" style="font-weight:400">칸을 눌러 1시간씩 켜고 끌 수 있습니다</span>':''}</div>
+    <div class="vgrid"><span></span>${DSH.map(d=>`<span>${d}</span>`).join('')}${Array.from({length:24},(_,h)=>`<span class="hl">${h%3===0?p2(h)+'시':''}</span>${DSH.map((_,d)=>`<button class="${shown[d][h]?'on':''} ${set&&shown[d][h]?'pk':''}" aria-label="${DAYS[d]} ${h}시" ${set?`onclick="TM.cells[${d}][${h}]=!TM.cells[${d}][${h}];drawModal()"`:'disabled'}></button>`).join('')}`).join('')}</div></div></div>`}
+function tmAdd(){if(TM.e<=TM.s)return merr('종료 시각은 시작 시각보다 늦어야 합니다.');const ds=TM.day==='all'?[0,1,2,3,4,5,6]:TM.day==='wd'?[0,1,2,3,4]:TM.day==='we'?[5,6]:[+TM.day];ds.forEach(d=>{for(let h=TM.s;h<TM.e;h++)TM.cells[d][h]=true});drawModal()}
+function tmDel(d,s,e){for(let h=s;h<e;h++)TM.cells[d][h]=false;drawModal()}
+function saveTime(){const[,g]=cg();if(TM.mode==='all'||TM.cells.every(r=>r.every(Boolean))){g.grid=Array.from({length:7},()=>Array(24).fill(true));g.timeSet=false}else{if(!TM.cells.some(r=>r.some(Boolean)))return merr('노출할 요일/시간대를 하나 이상 추가하세요.');g.grid=TM.cells;g.timeSet=true}save();closeM();render();toast('요일/시간대 타겟팅을 변경했습니다.')}
+/* 열 맞춤 설정 모달 */
+let CM=null,DRAG=null;
+function openColModal(){document.querySelectorAll('details[open]').forEach(d=>d.open=false);CM={cols:[...COLS],q:'',keep:false};openModal({title:'열 맞춤 설정',size:'w',center:true,body:colBody,foot:()=>`<div class="mf" style="border-top:1px solid var(--line)"><label class="rad chk" style="flex:1"><input type="checkbox" ${CM.keep?'checked':''} onchange="CM.keep=this.checked"> 열 설정으로 저장</label><button style="flex:0 0 70px;border:1px solid var(--line);background:var(--panel)" onclick="closeM()">취소</button><button class="pri" style="flex:0 0 70px" onclick="applyCols()">확인</button></div>`})}
+function colBody(){const q=CM.q.trim();
+  return`<div class="colw" style="margin:-10px -24px"><div class="l"><div class="colsearch"><span>⌕</span><input aria-label="지표 및 열 설정 검색" placeholder="지표 및 열 설정 검색" value="${esc(CM.q)}" oninput="CM.q=this.value;clearTimeout(window._cq);window._cq=setTimeout(()=>{drawModal();if(!CM||!MODAL)return;const i=document.querySelector('.colsearch input');if(!i)return;i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div><div class="ctree">
+   ${MGROUPS.map(([g,t])=>{const ks=MET.filter(m=>m.g===g&&(!q||m.label.includes(q)));if(!ks.length)return'';const n=ks.filter(m=>CM.cols.includes(m.k)).length;return`<label><span>▾</span><input type="checkbox" ${n===ks.length?'checked':''} onchange="cmGroup('${g}',this.checked)"> ${t}</label>${ks.map(m=>`<label class="c2"><input type="checkbox" ${CM.cols.includes(m.k)?'checked':''} onchange="cmTog('${m.k}',this.checked)"> ${m.label} <span class="inf">i</span></label>`).join('')}`}).join('')}</div></div>
+  <div class="r"><div class="hint" style="margin-bottom:10px">${CM.cols.length}개 열이 선택되었습니다. 끌어서 순서를 바꿀 수 있습니다.</div>
+   ${CM.cols.map((k,i)=>`<div class="colitem" draggable="true" ondragstart="DRAG=${i};this.classList.add('drag')" ondragend="this.classList.remove('drag')" ondragover="event.preventDefault()" ondrop="cmDrop(${i})"><span class="gr">⋮⋮</span>${MK(k).label}<button class="x" aria-label="${MK(k).label} 빼기" onclick="cmTog('${k}',false)">×</button></div>`).join('')}</div></div>`}
+function cmTog(k,v){if(v&&!CM.cols.includes(k))CM.cols.push(k);if(!v)CM.cols=CM.cols.filter(x=>x!==k);drawModal()}
+function cmGroup(g,v){MET.filter(m=>m.g===g).forEach(m=>{if(v&&!CM.cols.includes(m.k))CM.cols.push(m.k);if(!v)CM.cols=CM.cols.filter(x=>x!==m.k)});drawModal()}
+function cmDrop(i){if(DRAG==null||DRAG===i)return;const k=CM.cols.splice(DRAG,1)[0];CM.cols.splice(i,0,k);DRAG=null;drawModal()}
+function applyCols(){if(!CM.cols.length){toast('열을 하나 이상 선택하세요.');return}COLS=[...CM.cols];if(CM.keep)saveCols();closeM();render();toast(CM.keep?'열 설정을 저장했습니다.':'열 설정을 적용했습니다. (저장하지 않으면 새로고침 시 이전 설정으로 돌아갑니다)')}
+
+/* ===== 렌더 ===== */
+function render(){
+  document.getElementById('side').innerHTML=side();
+  document.getElementById('bmTop').textContent=fmt(S.bm)+'원';
+  document.getElementById('scnTag').innerHTML=(UI.view?`<span style="color:var(--red)">[검토 중: ${esc(UI.view.name)} 숙제 ${UI.view.hw}]</span> <button onclick="closeHwView()">내 데이터로 돌아가기</button> `:'')+(S.scn?`[교육 시나리오 ${esc(S.scn.code)}]`:'');
+  const pg={dash:pageDash,camps:pageCamps,camp:pageCamp,group:pageGroup,create:pageCreate,adv:pageAdv,perm:pagePerm,scn:pageScn,review:pageReview,guide:pageGuide}[V.p]||pageDash;
+  const v0=V;const html=pg()||'';if(V===v0)document.getElementById('main').innerHTML=html;
+  document.querySelectorAll('input[data-ind]').forEach(i=>i.indeterminate=true);
+}
+document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+render();
+</script>
+</body>
+</html>
